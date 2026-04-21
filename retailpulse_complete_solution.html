@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailPulse — Complete End-to-End Data Engineering Solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f0e;
+  --bg2:#141714;
+  --bg3:#1a1d1a;
+  --bg4:#212421;
+  --surface:#252825;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --border3:rgba(255,255,255,0.22);
+  --text:#e8ebe5;
+  --muted:#8a9188;
+  --hint:#4f5450;
+  --bronze:#c4743a;
+  --bronze-bg:rgba(196,116,58,0.10);
+  --bronze-border:rgba(196,116,58,0.25);
+  --silver:#8baab8;
+  --silver-bg:rgba(139,170,184,0.10);
+  --silver-border:rgba(139,170,184,0.25);
+  --gold:#c9a84c;
+  --gold-bg:rgba(201,168,76,0.10);
+  --gold-border:rgba(201,168,76,0.25);
+  --green:#4a9e6b;
+  --green-bg:rgba(74,158,107,0.10);
+  --green-border:rgba(74,158,107,0.25);
+  --blue:#4a86c8;
+  --blue-bg:rgba(74,134,200,0.10);
+  --blue-border:rgba(74,134,200,0.25);
+  --red:#c45a4a;
+  --red-bg:rgba(196,90,74,0.10);
+  --red-border:rgba(196,90,74,0.25);
+  --amber:#c9943a;
+  --amber-bg:rgba(201,148,58,0.10);
+  --amber-border:rgba(201,148,58,0.25);
+  --purple:#8a6ec4;
+  --r:8px;--rl:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+
+/* ── LAYOUT ── */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:var(--bg2);border-right:0.5px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:50;display:flex;flex-direction:column}
+.main{margin-left:260px;flex:1;min-width:0}
+
+/* ── SIDEBAR ── */
+.sb-top{padding:24px 20px 20px;border-bottom:0.5px solid var(--border)}
+.sb-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--hint);margin-bottom:8px}
+.sb-title{font-family:'Fraunces',serif;font-size:20px;font-weight:300;line-height:1.2;color:var(--text)}
+.sb-title em{font-style:italic;color:var(--gold)}
+.sb-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px;background:var(--green-bg);border:0.5px solid var(--green-border);color:var(--green);margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
+
+.sb-nav{padding:12px 0;flex:1}
+.sb-section-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--hint);padding:14px 20px 6px}
+.sb-link{display:flex;align-items:center;gap:9px;padding:8px 20px;font-size:12.5px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;user-select:none}
+.sb-link:hover{color:var(--text);background:var(--bg3)}
+.sb-link.active{color:var(--text);border-left-color:var(--gold);background:rgba(201,168,76,0.05)}
+.sb-link .lnum{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--hint);min-width:18px}
+.sb-link.bronze-link.active{border-left-color:var(--bronze);color:var(--bronze)}
+.sb-link.silver-link.active{border-left-color:var(--silver);color:var(--silver)}
+.sb-link.gold-link.active{border-left-color:var(--gold);color:var(--gold)}
+
+.sb-footer{padding:16px 20px;border-top:0.5px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--hint);line-height:1.8}
+
+/* ── HERO ── */
+.hero{padding:60px 60px 48px;border-bottom:0.5px solid var(--border);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:0;right:0;width:400px;height:100%;background:radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);pointer-events:none}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--bg3);border:0.5px solid var(--border2);border-radius:20px;padding:5px 14px;margin-bottom:20px}
+.hero-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Fraunces',serif;font-size:46px;font-weight:300;line-height:1.08;max-width:700px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--muted);max-width:600px;margin-top:14px;line-height:1.7}
+.hero-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.stack-pill{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:4px 11px;border-radius:4px;border:0.5px solid var(--border2);background:var(--bg3);color:var(--muted);letter-spacing:.04em}
+.stack-pill.hi{border-color:var(--gold-border);background:var(--gold-bg);color:var(--gold)}
+
+/* ── SECTION ── */
+.section{padding:52px 60px;border-bottom:0.5px solid var(--border)}
+.section:last-child{border-bottom:none}
+.sec-header{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--hint)}
+.sec-title{font-family:'Fraunces',serif;font-size:26px;font-weight:300;color:var(--text)}
+.sec-title em{font-style:italic}
+.sec-line{flex:1;height:0.5px;background:var(--border)}
+.sec-sub{font-size:13px;color:var(--muted);max-width:780px;line-height:1.75;margin-bottom:24px}
+.sec-sub strong{color:var(--text);font-weight:500}
+
+/* ── CALLOUT ── */
+.callout{border-left:2px solid var(--blue);background:var(--blue-bg);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.callout strong{color:var(--text);font-weight:500}
+.callout.green{border-left-color:var(--green);background:var(--green-bg)}
+.callout.amber{border-left-color:var(--amber);background:var(--amber-bg)}
+.callout.gold{border-left-color:var(--gold);background:var(--gold-bg)}
+.callout.bronze{border-left-color:var(--bronze);background:var(--bronze-bg)}
+.callout.silver{border-left-color:var(--silver);background:var(--silver-bg)}
+.callout.red{border-left-color:var(--red);background:var(--red-bg)}
+
+/* ── PHASE BADGE ── */
+.phase-badge{display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:4px;border:0.5px solid var(--border2);background:var(--bg3);color:var(--muted);margin-bottom:20px}
+
+/* ── STEP BLOCKS ── */
+.step-list{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:20px;padding:20px 0;border-bottom:0.5px solid var(--border);position:relative}
+.step-item:last-child{border-bottom:none}
+.step-left{display:flex;flex-direction:column;align-items:center;gap:0;width:36px;flex-shrink:0}
+.step-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;flex-shrink:0;position:relative;z-index:1}
+.step-circle.bronze{background:var(--bronze-bg);border:1.5px solid var(--bronze);color:var(--bronze)}
+.step-circle.silver{background:var(--silver-bg);border:1.5px solid var(--silver);color:var(--silver)}
+.step-circle.gold{background:var(--gold-bg);border:1.5px solid var(--gold);color:var(--gold)}
+.step-circle.green{background:var(--green-bg);border:1.5px solid var(--green);color:var(--green)}
+.step-circle.blue{background:var(--blue-bg);border:1.5px solid var(--blue);color:var(--blue)}
+.step-circle.amber{background:var(--amber-bg);border:1.5px solid var(--amber);color:var(--amber)}
+.step-line{flex:1;width:1px;background:var(--border2);margin-top:4px}
+.step-body{flex:1;padding-top:4px}
+.step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.step-desc strong{color:var(--text);font-weight:500}
+
+/* ── CODE BLOCKS ── */
+.code-wrap{position:relative;margin-top:10px}
+.code-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--hint);padding:8px 14px;background:var(--bg4);border:0.5px solid var(--border);border-bottom:none;border-radius:var(--r) var(--r) 0 0;display:flex;justify-content:space-between;align-items:center}
+.code-label span{color:var(--muted)}
+.copy-btn{font-family:'IBM Plex Mono',monospace;font-size:9px;padding:3px 9px;border-radius:3px;border:0.5px solid var(--border2);background:transparent;color:var(--hint);cursor:pointer;transition:all .15s;letter-spacing:.06em}
+.copy-btn:hover{border-color:var(--gold-border);color:var(--gold)}
+.copy-btn.ok{color:var(--green);border-color:var(--green-border)}
+pre{background:var(--bg4);border:0.5px solid var(--border);border-radius:0 0 var(--r) var(--r);padding:16px 18px;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.85;color:#c8cfc5}
+pre.standalone{border-radius:var(--r)}
+.kw{color:#7eb8a4}
+.fn{color:#c4a35c}
+.st{color:#9db87a}
+.cm{color:#4f5f52;font-style:italic}
+.dt{color:#c47a5c}
+.nm{color:#a8c4e0}
+.op{color:#8a8a8a}
+.hl{background:rgba(201,168,76,0.08);display:block;margin:0 -18px;padding:0 18px}
+
+/* ── LAYER HEADER ── */
+.layer-header{padding:18px 22px;border-radius:var(--rl) var(--rl) 0 0;margin-bottom:0;display:flex;align-items:center;gap:14px}
+.layer-header.bronze-h{background:var(--bronze-bg);border:1px solid var(--bronze-border);border-bottom:none}
+.layer-header.silver-h{background:var(--silver-bg);border:1px solid var(--silver-border);border-bottom:none}
+.layer-header.gold-h{background:var(--gold-bg);border:1px solid var(--gold-border);border-bottom:none}
+.layer-icon{font-size:22px}
+.layer-name{font-family:'Fraunces',serif;font-size:20px;font-weight:300}
+.layer-name.bronze-t{color:var(--bronze)}
+.layer-name.silver-t{color:var(--silver)}
+.layer-name.gold-t{color:var(--gold)}
+.layer-body{background:var(--bg3);border:1px solid var(--border2);border-top:none;border-radius:0 0 var(--rl) var(--rl);padding:20px 22px;margin-bottom:28px}
+
+/* ── INLINE FLOW ── */
+.flow-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.flow-node{padding:4px 10px;border-radius:4px;background:var(--bg4);border:0.5px solid var(--border2);color:var(--muted)}
+.flow-node.src{border-color:var(--blue-border);background:var(--blue-bg);color:var(--blue)}
+.flow-node.bronze-n{border-color:var(--bronze-border);background:var(--bronze-bg);color:var(--bronze)}
+.flow-node.silver-n{border-color:var(--silver-border);background:var(--silver-bg);color:var(--silver)}
+.flow-node.gold-n{border-color:var(--gold-border);background:var(--gold-bg);color:var(--gold)}
+.flow-arrow{color:var(--hint);font-size:13px}
+
+/* ── TABLE ── */
+.dtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.dtable th{text-align:left;padding:9px 13px;background:var(--bg4);border:0.5px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.dtable td{padding:9px 13px;border:0.5px solid var(--border);color:var(--text);vertical-align:top}
+.dtable tr:nth-child(even) td{background:var(--bg3)}
+.tag-b{color:var(--bronze);font-weight:600;font-size:11px}
+.tag-s{color:var(--silver);font-weight:600;font-size:11px}
+.tag-g{color:var(--gold);font-weight:600;font-size:11px}
+.tag-green{color:var(--green);font-weight:600;font-size:11px}
+
+/* ── CARDS ── */
+.card-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--rl);padding:16px 18px}
+.card-icon{font-size:18px;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px}
+.card-body{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .hero,.section{padding:36px 24px}
+  .hero h1{font-size:32px}
+}
+.mob-btn{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--bg3);border:0.5px solid var(--border2);border-radius:6px;padding:7px 12px;cursor:pointer;color:var(--text);font-size:16px}
+@media(max-width:900px){.mob-btn{display:block}}
+</style>
+</head>
+<body>
+<button class="mob-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<div class="shell">
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="sb-top">
+    <div class="sb-eyebrow">Complete Solution Guide</div>
+    <div class="sb-title">Retail<em>Pulse</em><br>Data Platform</div>
+    <span class="sb-badge">Production Ready</span>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section-label">Setup &amp; Infrastructure</div>
+    <a class="sb-link" href="#phase0" onclick="sa(this)"><span class="lnum">00</span>Project Structure</a>
+    <a class="sb-link" href="#phase1" onclick="sa(this)"><span class="lnum">01</span>Azure Infrastructure</a>
+    <a class="sb-link" href="#phase2" onclick="sa(this)"><span class="lnum">02</span>Key Vault &amp; Secrets</a>
+    <a class="sb-link" href="#phase3" onclick="sa(this)"><span class="lnum">03</span>ADLS Gen2 Setup</a>
+    <a class="sb-link" href="#phase4" onclick="sa(this)"><span class="lnum">04</span>Azure SQL Setup</a>
+    <a class="sb-link" href="#phase5" onclick="sa(this)"><span class="lnum">05</span>Databricks Setup</a>
+    <a class="sb-link" href="#phase6" onclick="sa(this)"><span class="lnum">06</span>ADF Linked Services</a>
+
+    <div class="sb-section-label">Source Data</div>
+    <a class="sb-link" href="#sources" onclick="sa(this)"><span class="lnum">07</span>Source Files (Local)</a>
+
+    <div class="sb-section-label">ADF Pipelines</div>
+    <a class="sb-link" href="#adf-master" onclick="sa(this)"><span class="lnum">08</span>Master Orchestrator</a>
+    <a class="sb-link" href="#adf-sap" onclick="sa(this)"><span class="lnum">09</span>SAP Ingestion Pipeline</a>
+    <a class="sb-link" href="#adf-sf" onclick="sa(this)"><span class="lnum">10</span>Salesforce Pipeline</a>
+    <a class="sb-link" href="#adf-pg" onclick="sa(this)"><span class="lnum">11</span>PostgreSQL Pipeline</a>
+    <a class="sb-link" href="#adf-stream" onclick="sa(this)"><span class="lnum">12</span>Streaming Pipeline</a>
+
+    <div class="sb-section-label">Bronze Layer</div>
+    <a class="sb-link bronze-link" href="#bronze-nb" onclick="sa(this)"><span class="lnum">13</span>Bronze Notebook (PySpark)</a>
+    <a class="sb-link bronze-link" href="#bronze-schema" onclick="sa(this)"><span class="lnum">14</span>Bronze Schema + Audit Cols</a>
+
+    <div class="sb-section-label">Silver Layer</div>
+    <a class="sb-link silver-link" href="#silver-nb" onclick="sa(this)"><span class="lnum">15</span>Silver Notebook (PySpark)</a>
+    <a class="sb-link silver-link" href="#silver-dq" onclick="sa(this)"><span class="lnum">16</span>Data Quality Framework</a>
+
+    <div class="sb-section-label">Gold Layer</div>
+    <a class="sb-link gold-link" href="#gold-rfm" onclick="sa(this)"><span class="lnum">17</span>Gold — RFM Scoring</a>
+    <a class="sb-link gold-link" href="#gold-kpi" onclick="sa(this)"><span class="lnum">18</span>Gold — Sales KPIs</a>
+    <a class="sb-link gold-link" href="#gold-inv" onclick="sa(this)"><span class="lnum">19</span>Gold — Inventory</a>
+
+    <div class="sb-section-label">Production</div>
+    <a class="sb-link" href="#monitoring" onclick="sa(this)"><span class="lnum">20</span>Monitoring &amp; Alerts</a>
+    <a class="sb-link" href="#cicd" onclick="sa(this)"><span class="lnum">21</span>CI/CD Pipeline</a>
+    <a class="sb-link" href="#folder" onclick="sa(this)"><span class="lnum">22</span>Folder Structure</a>
+  </nav>
+  <div class="sb-footer">
+    Production-Grade Guide<br>
+    ADF · Databricks · Delta Lake<br>
+    PySpark · Key Vault · ADLS Gen2
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-chip">End-to-End Implementation Guide</div>
+  <h1>Complete <em>Production</em><br>Solution — RetailPulse</h1>
+  <p class="hero-sub">Every line of code, every ADF pipeline configuration, every Databricks notebook, and every infrastructure setup step — from raw source files to Gold-layer Power BI-ready tables. Exactly as done in real enterprise organisations.</p>
+  <div class="hero-stack">
+    <span class="stack-pill hi">Azure Data Factory</span>
+    <span class="stack-pill hi">Databricks + PySpark</span>
+    <span class="stack-pill hi">Delta Lake</span>
+    <span class="stack-pill hi">ADLS Gen2</span>
+    <span class="stack-pill hi">Key Vault</span>
+    <span class="stack-pill">Azure SQL</span>
+    <span class="stack-pill">Event Hub</span>
+    <span class="stack-pill">Logic Apps</span>
+    <span class="stack-pill">GitHub CI/CD</span>
+    <span class="stack-pill">Unity Catalog</span>
+  </div>
+</div>
+
+<!-- ══ SECTION 00: PROJECT STRUCTURE ══ -->
+<div class="section" id="phase0">
+  <div class="sec-header"><span class="sec-num">00</span><span class="sec-title">Project <em>Structure</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">In real organisations, every data platform project has a strict folder structure in the Git repository. ADF publishes its ARM templates here. Databricks notebooks are stored here. Config files, schemas, and CI/CD workflows all live in version control. <strong>Nothing exists only in Azure UI.</strong></p>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>Repository Layout — retailpulse-data-platform/</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre>retailpulse-data-platform/
+<span class="kw">├── adf/</span>                          <span class="cm"># ADF ARM templates (auto-published by ADF)</span>
+<span class="kw">│   ├── pipeline/</span>                 <span class="cm"># One JSON per pipeline</span>
+<span class="kw">│   ├── linkedService/</span>            <span class="cm"># All linked service configs</span>
+<span class="kw">│   ├── dataset/</span>                  <span class="cm"># All dataset definitions</span>
+<span class="kw">│   ├── trigger/</span>                  <span class="cm"># Schedule + event triggers</span>
+<span class="kw">│   └── factory/</span>                  <span class="cm"># Factory-level settings</span>
+<span class="kw">│</span>
+<span class="kw">├── databricks/</span>
+<span class="kw">│   ├── notebooks/</span>
+<span class="kw">│   │   ├── bronze/</span>
+<span class="kw">│   │   │   ├── 01_land_raw_sales.py</span>
+<span class="kw">│   │   │   ├── 02_land_raw_customers.py</span>
+<span class="kw">│   │   │   └── 03_land_raw_loyalty.py</span>
+<span class="kw">│   │   ├── silver/</span>
+<span class="kw">│   │   │   ├── 01_silver_sales.py</span>
+<span class="kw">│   │   │   ├── 02_silver_customers.py</span>
+<span class="kw">│   │   │   └── 03_silver_loyalty.py</span>
+<span class="kw">│   │   ├── gold/</span>
+<span class="kw">│   │   │   ├── 01_gold_rfm_scoring.py</span>
+<span class="kw">│   │   │   ├── 02_gold_sales_kpi.py</span>
+<span class="kw">│   │   │   └── 03_gold_inventory.py</span>
+<span class="kw">│   │   └── utils/</span>
+<span class="kw">│   │       ├── common_functions.py</span>
+<span class="kw">│   │       └── data_quality.py</span>
+<span class="kw">│   └── config/</span>
+<span class="kw">│       └── cluster_config.json</span>
+<span class="kw">│</span>
+<span class="kw">├── sql/</span>
+<span class="kw">│   ├── ddl/</span>
+<span class="kw">│   │   ├── 01_watermark_control.sql</span>
+<span class="kw">│   │   ├── 02_gold_serving_tables.sql</span>
+<span class="kw">│   │   └── 03_incident_log.sql</span>
+<span class="kw">│   └── stored_procedures/</span>
+<span class="kw">│       └── sp_update_watermark.sql</span>
+<span class="kw">│</span>
+<span class="kw">├── source_data/</span>                  <span class="cm"># Local CSV/JSON files for dev/testing</span>
+<span class="kw">│   ├── sales_transactions.csv</span>
+<span class="kw">│   ├── customer_master.json</span>
+<span class="kw">│   ├── loyalty_events.csv</span>
+<span class="kw">│   ├── product_catalog.csv</span>
+<span class="kw">│   └── store_master.csv</span>
+<span class="kw">│</span>
+<span class="kw">├── .github/</span>
+<span class="kw">│   └── workflows/</span>
+<span class="kw">│       ├── deploy-adf.yml</span>
+<span class="kw">│       └── deploy-databricks.yml</span>
+<span class="kw">│</span>
+<span class="kw">└── README.md</span></pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 01: AZURE INFRA ══ -->
+<div class="section" id="phase1">
+  <div class="sec-header"><span class="sec-num">01</span><span class="sec-title">Azure <em>Infrastructure</em> Setup</span><span class="sec-line"></span></div>
+  <p class="sec-sub">Everything starts in one <strong>Resource Group</strong>. In real organisations, production, UAT, and development have separate resource groups. We use <strong>retailpulse-rg-prod</strong> here. All services go in the same region for low-latency data movement — <strong>Central India</strong> for this project.</p>
+
+  <div class="callout green"><strong>Real Organisation Rule:</strong> All resources in the same region. Use naming convention: &lt;company&gt;-&lt;service-short&gt;-&lt;env&gt;. Every resource has mandatory tags: Environment, CostCenter, Owner, Project.</div>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">01</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Resource Group</div>
+        <div class="step-desc">Name: <strong>retailpulse-rg-prod</strong> | Region: Central India | Tags: Environment=prod, Project=RetailPulse-DataPlatform, Owner=DataEngTeam</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">02</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Storage Account (ADLS Gen2)</div>
+        <div class="step-desc">Name: <strong>retailpulsedatalake</strong> | Enable Hierarchical Namespace: YES (this makes it Gen2) | Replication: LRS (dev) / GRS (prod) | Access Tier: Hot | TLS: 1.2 minimum</div>
+        <div class="code-wrap">
+          <div class="code-label"><span>Azure CLI</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+          <pre>az storage account create \
+  --name retailpulsedatalake \
+  --resource-group retailpulse-rg-prod \
+  --location centralindia \
+  --sku Standard_LRS \
+  --kind StorageV2 \
+  --enable-hierarchical-namespace true \
+  --min-tls-version TLS1_2</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">03</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Azure Data Factory</div>
+        <div class="step-desc">Name: <strong>retailpulse-adf-prod</strong> | Enable Git Integration: YES (connect to GitHub repo) | Managed Identity: System Assigned (used to authenticate to Key Vault)</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">04</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Azure Databricks Workspace</div>
+        <div class="step-desc">Name: <strong>retailpulse-dbx-prod</strong> | Pricing Tier: Premium (required for Unity Catalog and Secret Scopes) | VNet Injection: Yes for production | Region: Same as resource group</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">05</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Azure SQL Database</div>
+        <div class="step-desc">Server: <strong>retailpulse-sql-prod.database.windows.net</strong> | DB Name: <strong>retailpulse_gold_db</strong> | Tier: General Purpose 2 vCores | Backup: LRS | Allow Azure services: YES</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">06</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Azure Key Vault</div>
+        <div class="step-desc">Name: <strong>retailpulse-kv-prod</strong> | Soft Delete: YES (90 days) | Purge Protection: YES | Access Model: RBAC (not Vault Access Policy — RBAC is the modern standard)</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle green">07</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Azure Event Hub Namespace</div>
+        <div class="step-desc">Namespace: <strong>retailpulse-eh-prod</strong> | Tier: Standard | Throughput Units: 2 | Hub Name: <strong>pos-events</strong> | Partitions: 4 | Retention: 7 days</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 02: KEY VAULT ══ -->
+<div class="section" id="phase2">
+  <div class="sec-header"><span class="sec-num">02</span><span class="sec-title">Key Vault &amp; <em>Secrets</em> Setup</span><span class="sec-line"></span></div>
+  <p class="sec-sub">In production, <strong>zero credentials are stored in ADF pipeline JSON, Databricks notebooks, or any Git file.</strong> Everything goes into Key Vault. ADF accesses KV via its Managed Identity. Databricks accesses via a Secret Scope backed by the same Key Vault.</p>
+
+  <div class="callout red"><strong>Hard Rule:</strong> Never store connection strings, passwords, or API keys in: pipeline parameters, notebook variables, environment variables in code, Git files, or Azure Portal UI text fields that aren't Key Vault references. Violation = security incident.</div>
+
+  <p class="sec-sub" style="margin-top:16px">Store these secrets in Key Vault:</p>
+  <table class="dtable" style="margin-bottom:24px">
+    <thead><tr><th>Secret Name</th><th>Value Description</th><th>Used By</th></tr></thead>
+    <tbody>
+      <tr><td>sap-oracle-jdbc-url</td><td>jdbc:oracle:thin:@//sap-host:1521/ERPDB</td><td>ADF Linked Service</td></tr>
+      <tr><td>sap-oracle-username</td><td>SAP DB service account username</td><td>ADF Linked Service</td></tr>
+      <tr><td>sap-oracle-password</td><td>SAP DB service account password</td><td>ADF Linked Service</td></tr>
+      <tr><td>salesforce-client-id</td><td>Connected App client ID</td><td>ADF Linked Service</td></tr>
+      <tr><td>salesforce-client-secret</td><td>Connected App client secret</td><td>ADF Linked Service</td></tr>
+      <tr><td>postgres-connection-string</td><td>postgresql://user:pass@host:5432/lms_db</td><td>ADF Linked Service</td></tr>
+      <tr><td>azure-sql-connection-string</td><td>Full ADO.NET connection string</td><td>ADF + Databricks</td></tr>
+      <tr><td>adls-account-key</td><td>Storage account access key (or use SAS)</td><td>Databricks Secret Scope</td></tr>
+      <tr><td>eventhub-connection-string</td><td>Event Hub namespace connection string</td><td>Databricks Secret Scope</td></tr>
+    </tbody>
+  </table>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">A</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Grant ADF Managed Identity access to Key Vault</div>
+        <div class="step-desc">In Key Vault → Access Control (IAM) → Add role assignment → Role: <strong>Key Vault Secrets User</strong> → Assign to: ADF Managed Identity (retailpulse-adf-prod). This allows ADF to read secrets at runtime.</div>
+        <div class="code-wrap">
+          <div class="code-label"><span>Azure CLI</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+          <pre><span class="cm"># Get ADF principal ID first</span>
+ADF_PRINCIPAL=$(az datafactory show \
+  --name retailpulse-adf-prod \
+  --resource-group retailpulse-rg-prod \
+  --query identity.principalId -o tsv)
+
+<span class="cm"># Grant Key Vault Secrets User role</span>
+az role assignment create \
+  --role "Key Vault Secrets User" \
+  --assignee $ADF_PRINCIPAL \
+  --scope /subscriptions/&lt;SUB_ID&gt;/resourceGroups/retailpulse-rg-prod/providers/Microsoft.KeyVault/vaults/retailpulse-kv-prod</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">B</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Create Databricks Secret Scope backed by Key Vault</div>
+        <div class="step-desc">In Databricks UI → navigate to <strong>https://&lt;workspace&gt;.azuredatabricks.net/#secrets/createScope</strong> → Name: <strong>retailpulse-kv-scope</strong> → DNS Name: Key Vault URI → Resource ID: Key Vault Resource ID. Now notebooks can call <code>dbutils.secrets.get(scope="retailpulse-kv-scope", key="secret-name")</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 03: ADLS SETUP ══ -->
+<div class="section" id="phase3">
+  <div class="sec-header"><span class="sec-num">03</span><span class="sec-title">ADLS Gen2 <em>Container Structure</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">In real organisations, each Medallion layer is a <strong>separate container</strong> in ADLS Gen2 with its own ACL (Access Control List). This prevents any process from accidentally writing to the wrong layer, and allows different permission policies per zone.</p>
+
+  <div class="callout amber"><strong>Production Pattern:</strong> Bronze = append-only, read access to ADF + Databricks. Silver = Databricks read/write only. Gold = Databricks write, ADF + Power BI read. Raw data in Bronze is NEVER modified — treat it like an immutable audit log.</div>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>Azure CLI — Create containers + folder structure</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># Create the three Medallion containers</span>
+<span class="kw">for</span> container <span class="kw">in</span> bronze silver gold; <span class="kw">do</span>
+  az storage fs create \
+    --name $container \
+    --account-name retailpulsedatalake \
+    --auth-mode login
+<span class="kw">done</span>
+
+<span class="cm"># Create folder structure inside bronze</span>
+<span class="kw">for</span> folder <span class="kw">in</span> sales customers loyalty products stores pos_stream; <span class="kw">do</span>
+  az storage fs directory create \
+    --name $folder \
+    --file-system bronze \
+    --account-name retailpulsedatalake
+<span class="kw">done</span>
+
+<span class="cm"># Create folder structure inside silver</span>
+<span class="kw">for</span> folder <span class="kw">in</span> silver_sales silver_customers silver_loyalty silver_products silver_stores; <span class="kw">do</span>
+  az storage fs directory create \
+    --name $folder \
+    --file-system silver \
+    --account-name retailpulsedatalake
+<span class="kw">done</span>
+
+<span class="cm"># Create folder structure inside gold</span>
+<span class="kw">for</span> folder <span class="kw">in</span> rfm_scores sales_kpi inventory_status channel_attribution; <span class="kw">do</span>
+  az storage fs directory create \
+    --name $folder \
+    --file-system gold \
+    --account-name retailpulsedatalake
+<span class="kw">done</span></pre>
+  </div>
+
+  <p class="sec-sub" style="margin-top:20px">The final ADLS path structure that Databricks and ADF will reference:</p>
+  <div class="code-wrap">
+    <div class="code-label"><span>ADLS Gen2 — Path Reference</span></div>
+    <pre>abfss://bronze@retailpulsedatalake.dfs.core.windows.net/
+  ├── sales/dt=2025-04-18/           <span class="cm"># Parquet files from ADF Copy</span>
+  ├── customers/dt=2025-04-18/
+  ├── loyalty/dt=2025-04-18/
+  ├── products/dt=2025-04-18/
+  ├── stores/dt=2025-04-18/
+  └── pos_stream/dt=2025-04-18/hr=14/ <span class="cm"># Streaming writes, hourly partition</span>
+
+abfss://silver@retailpulsedatalake.dfs.core.windows.net/
+  ├── silver_sales/                   <span class="cm"># Delta table (not partitioned by date)</span>
+  ├── silver_customers/               <span class="cm"># Delta table — full upsert via MERGE</span>
+  ├── silver_loyalty/
+  ├── silver_products/
+  └── silver_stores/
+
+abfss://gold@retailpulsedatalake.dfs.core.windows.net/
+  ├── rfm_scores/                     <span class="cm"># Delta table — daily snapshot + history</span>
+  ├── sales_kpi/                      <span class="cm"># Partitioned by kpi_date</span>
+  ├── inventory_status/               <span class="cm"># Updated every 30 min</span>
+  └── channel_attribution/</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 04: AZURE SQL SETUP ══ -->
+<div class="section" id="phase4">
+  <div class="sec-header"><span class="sec-num">04</span><span class="sec-title">Azure SQL <em>Setup</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">Azure SQL serves two purposes: <strong>control plane</strong> (watermark tables, pipeline run logs) and <strong>serving layer</strong> (Gold tables for Power BI). These are kept in separate schemas for clarity.</p>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>sql/ddl/01_watermark_control.sql</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm">-- Control schema for pipeline orchestration</span>
+<span class="kw">CREATE SCHEMA</span> control;
+<span class="kw">GO</span>
+
+<span class="kw">CREATE TABLE</span> control.watermark_control (
+    source_name          <span class="dt">VARCHAR</span>(100)   <span class="kw">PRIMARY KEY</span>,
+    table_name           <span class="dt">VARCHAR</span>(200)   <span class="kw">NOT NULL</span>,
+    watermark_column     <span class="dt">VARCHAR</span>(100)   <span class="kw">NOT NULL</span>,
+    last_loaded_ts       <span class="dt">DATETIME2</span>(7)  <span class="kw">NOT NULL</span>,
+    last_run_rows_loaded <span class="dt">INT</span>            <span class="kw">DEFAULT</span> 0,
+    last_pipeline_run_id <span class="dt">VARCHAR</span>(200)   <span class="kw">NULL</span>,
+    last_run_status      <span class="dt">VARCHAR</span>(20)    <span class="kw">DEFAULT</span> <span class="st">'PENDING'</span>,
+    updated_at           <span class="dt">DATETIME2</span>      <span class="kw">DEFAULT</span> <span class="fn">GETDATE</span>()
+);
+<span class="kw">GO</span>
+
+<span class="cm">-- Seed data — initial watermarks</span>
+<span class="kw">INSERT INTO</span> control.watermark_control VALUES
+(<span class="st">'SAP_SALES'</span>, <span class="st">'VBRK JOIN VBRP'</span>, <span class="st">'updated_at'</span>, <span class="st">'2025-04-17 23:59:59'</span>, 0, <span class="kw">NULL</span>, <span class="st">'PENDING'</span>, <span class="fn">GETDATE</span>()),
+(<span class="st">'SALESFORCE_CUSTOMERS'</span>, <span class="st">'Contact'</span>, <span class="st">'LastModifiedDate'</span>, <span class="st">'2025-04-17 23:59:59'</span>, 0, <span class="kw">NULL</span>, <span class="st">'PENDING'</span>, <span class="fn">GETDATE</span>()),
+(<span class="st">'POSTGRES_LOYALTY'</span>, <span class="st">'loyalty_events'</span>, <span class="st">'created_at'</span>, <span class="st">'2025-04-17 23:59:59'</span>, 0, <span class="kw">NULL</span>, <span class="st">'PENDING'</span>, <span class="fn">GETDATE</span>()),
+(<span class="st">'SAP_PRODUCTS'</span>, <span class="st">'MARA JOIN MAKT'</span>, <span class="st">'LAEDA'</span>, <span class="st">'2025-04-13 23:59:59'</span>, 0, <span class="kw">NULL</span>, <span class="st">'PENDING'</span>, <span class="fn">GETDATE</span>());
+<span class="kw">GO</span></pre>
+  </div>
+
+  <div class="code-wrap" style="margin-top:14px">
+    <div class="code-label"><span>sql/stored_procedures/sp_update_watermark.sql</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="kw">CREATE PROCEDURE</span> <span class="fn">control.sp_update_watermark</span>
+    <span class="nm">@source_name</span>       <span class="dt">VARCHAR</span>(100),
+    <span class="nm">@new_watermark_ts</span>  <span class="dt">DATETIME2</span>,
+    <span class="nm">@rows_loaded</span>       <span class="dt">INT</span>,
+    <span class="nm">@pipeline_run_id</span>   <span class="dt">VARCHAR</span>(200),
+    <span class="nm">@status</span>            <span class="dt">VARCHAR</span>(20)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">UPDATE</span> control.watermark_control
+    <span class="kw">SET</span>
+        last_loaded_ts       = <span class="nm">@new_watermark_ts</span>,
+        last_run_rows_loaded = <span class="nm">@rows_loaded</span>,
+        last_pipeline_run_id = <span class="nm">@pipeline_run_id</span>,
+        last_run_status      = <span class="nm">@status</span>,
+        updated_at           = <span class="fn">GETDATE</span>()
+    <span class="kw">WHERE</span> source_name = <span class="nm">@source_name</span>;
+<span class="kw">END</span>
+<span class="kw">GO</span>
+
+<span class="cm">-- Incident log for pipeline failures</span>
+<span class="kw">CREATE TABLE</span> control.incident_log (
+    incident_id      <span class="dt">INT</span>             <span class="kw">IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+    pipeline_name    <span class="dt">VARCHAR</span>(200)    <span class="kw">NOT NULL</span>,
+    run_id           <span class="dt">VARCHAR</span>(200),
+    failed_activity  <span class="dt">VARCHAR</span>(200),
+    error_message    <span class="dt">NVARCHAR</span>(<span class="dt">MAX</span>),
+    failure_ts       <span class="dt">DATETIME2</span>       <span class="kw">DEFAULT</span> <span class="fn">GETDATE</span>(),
+    resolved_ts      <span class="dt">DATETIME2</span>       <span class="kw">NULL</span>,
+    resolution_notes <span class="dt">NVARCHAR</span>(500)   <span class="kw">NULL</span>
+);</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 05: DATABRICKS SETUP ══ -->
+<div class="section" id="phase5">
+  <div class="sec-header"><span class="sec-num">05</span><span class="sec-title">Databricks <em>Cluster &amp; Config</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">In production Databricks, you create dedicated job clusters (not interactive clusters) for ADF-triggered notebooks. Job clusters start on demand, run the notebook, then terminate — saving cost. You also configure ADLS Gen2 access via Service Principal or storage key from Secret Scope.</p>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/config/cluster_config.json — Job Cluster</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre>{
+  <span class="st">"cluster_name"</span>: <span class="st">"retailpulse-batch-job"</span>,
+  <span class="st">"spark_version"</span>: <span class="st">"14.3.x-scala2.12"</span>,
+  <span class="st">"node_type_id"</span>: <span class="st">"Standard_DS3_v2"</span>,
+  <span class="st">"autoscale"</span>: {
+    <span class="st">"min_workers"</span>: 2,
+    <span class="st">"max_workers"</span>: 6
+  },
+  <span class="st">"spark_conf"</span>: {
+    <span class="st">"spark.databricks.delta.optimizeWrite.enabled"</span>: <span class="st">"true"</span>,
+    <span class="st">"spark.databricks.delta.autoCompact.enabled"</span>: <span class="st">"true"</span>,
+    <span class="st">"spark.sql.adaptive.enabled"</span>: <span class="st">"true"</span>,
+    <span class="st">"spark.sql.adaptive.coalescePartitions.enabled"</span>: <span class="st">"true"</span>
+  },
+  <span class="st">"cluster_log_conf"</span>: {
+    <span class="st">"dbfs"</span>: { <span class="st">"destination"</span>: <span class="st">"dbfs:/cluster-logs/retailpulse"</span> }
+  },
+  <span class="st">"autotermination_minutes"</span>: 30
+}</pre>
+  </div>
+
+  <div class="code-wrap" style="margin-top:14px">
+    <div class="code-label"><span>databricks/notebooks/utils/common_functions.py — Utility notebook (run at top of every notebook)</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># Databricks notebook — %run this from every bronze/silver/gold notebook</span>
+<span class="kw">from</span> pyspark.sql <span class="kw">import</span> SparkSession
+<span class="kw">from</span> pyspark.sql <span class="kw">import</span> functions <span class="kw">as</span> F
+<span class="kw">from</span> pyspark.sql.types <span class="kw">import</span> *
+<span class="kw">from</span> delta.tables <span class="kw">import</span> DeltaTable
+<span class="kw">import</span> logging, datetime
+
+<span class="cm"># ── ADLS Gen2 access via Secret Scope ──</span>
+SCOPE = <span class="st">"retailpulse-kv-scope"</span>
+
+adls_key = dbutils.secrets.get(scope=SCOPE, key=<span class="st">"adls-account-key"</span>)
+spark.conf.set(
+    <span class="st">"fs.azure.account.key.retailpulsedatalake.dfs.core.windows.net"</span>,
+    adls_key
+)
+
+<span class="cm"># ── Path constants ──</span>
+BRONZE = <span class="st">"abfss://bronze@retailpulsedatalake.dfs.core.windows.net"</span>
+SILVER = <span class="st">"abfss://silver@retailpulsedatalake.dfs.core.windows.net"</span>
+GOLD   = <span class="st">"abfss://gold@retailpulsedatalake.dfs.core.windows.net"</span>
+
+<span class="cm"># ── ADF passes run_date as widget parameter ──</span>
+<span class="kw">try</span>:
+    RUN_DATE = dbutils.widgets.get(<span class="st">"run_date"</span>)
+<span class="kw">except</span>:
+    RUN_DATE = datetime.date.today().strftime(<span class="st">"%Y-%m-%d"</span>)
+
+<span class="fn">print</span>(<span class="fn">f"[CONFIG] RUN_DATE={RUN_DATE} | ADLS connected"</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 06: ADF LINKED SERVICES ══ -->
+<div class="section" id="phase6">
+  <div class="sec-header"><span class="sec-num">06</span><span class="sec-title">ADF <em>Linked Services</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">Linked Services in ADF are the connection definitions. In production, every connection string field references Key Vault — never a hardcoded value. Create these in ADF Studio → Manage → Linked Services.</p>
+
+  <table class="dtable">
+    <thead><tr><th>Linked Service Name</th><th>Type</th><th>Auth Method</th><th>Secret Reference</th></tr></thead>
+    <tbody>
+      <tr><td>LS_ADLS_Bronze</td><td>Azure Data Lake Storage Gen2</td><td>Managed Identity</td><td>No secret needed (MI auth)</td></tr>
+      <tr><td>LS_ADLS_Silver</td><td>Azure Data Lake Storage Gen2</td><td>Managed Identity</td><td>No secret needed</td></tr>
+      <tr><td>LS_ADLS_Gold</td><td>Azure Data Lake Storage Gen2</td><td>Managed Identity</td><td>No secret needed</td></tr>
+      <tr><td>LS_AzureSQL_Control</td><td>Azure SQL Database</td><td>SQL Auth</td><td>KV: azure-sql-connection-string</td></tr>
+      <tr><td>LS_OracleDB_SAP</td><td>Oracle</td><td>Basic</td><td>KV: sap-oracle-jdbc-url, sap-oracle-username, sap-oracle-password</td></tr>
+      <tr><td>LS_Salesforce</td><td>Salesforce</td><td>OAuth2</td><td>KV: salesforce-client-id, salesforce-client-secret</td></tr>
+      <tr><td>LS_PostgreSQL_LMS</td><td>PostgreSQL</td><td>Basic</td><td>KV: postgres-connection-string</td></tr>
+      <tr><td>LS_Databricks</td><td>Azure Databricks</td><td>Managed Identity</td><td>Cluster: Job Cluster (new per run)</td></tr>
+      <tr><td>LS_KeyVault</td><td>Azure Key Vault</td><td>Managed Identity</td><td>Used by all other LS as secret source</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:20px"><strong>ADF + Key Vault pattern:</strong> In each Linked Service, for any credential field click "Azure Key Vault" → select LS_KeyVault → enter secret name. ADF fetches the secret at pipeline runtime using its Managed Identity. The secret value is never stored in the ADF ARM template — safe to commit to Git.</div>
+</div>
+
+<!-- ══ SECTION 07: SOURCE FILES ══ -->
+<div class="section" id="sources">
+  <div class="sec-header"><span class="sec-num">07</span><span class="sec-title">Upload <em>Source Files</em> to ADLS</span><span class="sec-line"></span></div>
+  <p class="sec-sub">For this portfolio project, you've generated CSV/JSON files locally using the ChatGPT prompts from the case study document. Now upload them to ADLS Bronze as the "source landing zone" — simulating what ADF Copy Activity would do when pulling from real SAP/Salesforce.</p>
+
+  <div class="callout amber"><strong>In Real Organisations:</strong> ADF Copy Activity reads directly from SAP Oracle / Salesforce REST API / PostgreSQL and writes to the ADLS Bronze path. For this portfolio project, you upload files manually to simulate the ingested raw data, then run Bronze notebooks as if ADF had already landed them.</div>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>Azure CLI — Upload source files to Bronze</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre>RUN_DATE="2025-04-18"
+
+<span class="cm"># Upload sales transactions</span>
+az storage fs file upload \
+  --source "./source_data/sales_transactions.csv" \
+  --path "sales/dt=${RUN_DATE}/sales_transactions.csv" \
+  --file-system bronze \
+  --account-name retailpulsedatalake
+
+<span class="cm"># Upload customer master</span>
+az storage fs file upload \
+  --source "./source_data/customer_master.json" \
+  --path "customers/dt=${RUN_DATE}/customer_master.json" \
+  --file-system bronze \
+  --account-name retailpulsedatalake
+
+<span class="cm"># Upload loyalty events</span>
+az storage fs file upload \
+  --source "./source_data/loyalty_events.csv" \
+  --path "loyalty/dt=${RUN_DATE}/loyalty_events.csv" \
+  --file-system bronze \
+  --account-name retailpulsedatalake
+
+<span class="cm"># Upload product catalog (weekly full load)</span>
+az storage fs file upload \
+  --source "./source_data/product_catalog.csv" \
+  --path "products/dt=${RUN_DATE}/product_catalog.csv" \
+  --file-system bronze \
+  --account-name retailpulsedatalake
+
+<span class="cm"># Upload store master</span>
+az storage fs file upload \
+  --source "./source_data/store_master.csv" \
+  --path "stores/dt=${RUN_DATE}/store_master.csv" \
+  --file-system bronze \
+  --account-name retailpulsedatalake</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 08: ADF MASTER PIPELINE ══ -->
+<div class="section" id="adf-master">
+  <div class="sec-header"><span class="sec-num">08</span><span class="sec-title">ADF — <em>Master Orchestrator</em> Pipeline</span><span class="sec-line"></span></div>
+  <p class="sec-sub">The Master Orchestrator is the entry point. ADF Schedule Trigger fires it daily at 1:00 AM IST. It reads watermarks, triggers ingestion pipelines, then triggers Databricks transformation notebooks in sequence. <strong>This is the only pipeline with a Schedule Trigger.</strong> All sub-pipelines are called via Execute Pipeline activity.</p>
+
+  <div class="flow-line">
+    <span class="flow-node">Schedule Trigger (1 AM)</span><span class="flow-arrow">→</span>
+    <span class="flow-node src">Lookup: Get Watermarks</span><span class="flow-arrow">→</span>
+    <span class="flow-node src">ForEach: Ingest Sources</span><span class="flow-arrow">→</span>
+    <span class="flow-node src">If: All Success?</span><span class="flow-arrow">→</span>
+    <span class="flow-node bronze-n">DBX: Bronze→Silver</span><span class="flow-arrow">→</span>
+    <span class="flow-node silver-n">DBX: Silver→Gold</span><span class="flow-arrow">→</span>
+    <span class="flow-node gold-n">Copy: Gold→SQL</span><span class="flow-arrow">→</span>
+    <span class="flow-node src">SP: Update Watermarks</span>
+  </div>
+
+  <div class="callout gold"><strong>ADF Activity Configuration — Master Pipeline:</strong><br>
+  1. Lookup "Get_Watermarks" → Source: LS_AzureSQL_Control → Query: SELECT * FROM control.watermark_control<br>
+  2. ForEach "Ingest_All_Sources" → Items: @activity('Get_Watermarks').output.value → Batch Count: 3 (parallel)<br>
+  3. Inside ForEach → Execute Pipeline activity for PL_Ingest_SAP_Sales, PL_Ingest_Salesforce, PL_Ingest_Loyalty<br>
+  4. If Condition → Expression: @equals(activity('Ingest_All_Sources').Status, 'Succeeded')<br>
+  5. Databricks Notebook "Run_Bronze_to_Silver" → Notebook path: /databricks/notebooks/silver/01_silver_sales<br>
+  6. Databricks Notebook "Run_Silver_to_Gold" → Parallel: RFM + KPI notebooks run simultaneously<br>
+  7. Copy "Gold_to_AzureSQL" → Source: Gold Delta tables → Sink: LS_AzureSQL_Control gold schema<br>
+  8. Stored Procedure "Update_Watermarks" → SP: control.sp_update_watermark</div>
+
+  <p class="sec-sub" style="margin-top:8px"><strong>Pipeline Parameters:</strong></p>
+  <table class="dtable">
+    <thead><tr><th>Parameter</th><th>Type</th><th>Default Value</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>p_run_date</td><td>String</td><td>@formatDateTime(utcNow(),'yyyy-MM-dd')</td><td>Passed to all Databricks notebooks</td></tr>
+      <tr><td>p_pipeline_run_id</td><td>String</td><td>@pipeline().RunId</td><td>Used for watermark update + incident logging</td></tr>
+      <tr><td>p_environment</td><td>String</td><td>prod</td><td>Switches config in notebooks between dev/prod</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ SECTION 09: ADF SAP PIPELINE ══ -->
+<div class="section" id="adf-sap">
+  <div class="sec-header"><span class="sec-num">09</span><span class="sec-title">ADF — <em>SAP Sales</em> Ingestion Pipeline</span><span class="sec-line"></span></div>
+  <p class="sec-sub">Pipeline name: <strong>PL_Ingest_SAP_Sales</strong>. Connects to SAP Oracle via Self-Hosted Integration Runtime (SHIR) since SAP is on-premises. Uses watermark-based incremental loading.</p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle amber">01</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Activity: Lookup — Get SAP Watermark</div>
+        <div class="step-desc">Linked Service: LS_AzureSQL_Control | Query: <code>SELECT last_loaded_ts FROM control.watermark_control WHERE source_name = 'SAP_SALES'</code> | Store result as: <code>@activity('Get_SAP_Watermark').output.firstRow.last_loaded_ts</code></div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle amber">02</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Activity: Copy Data — Oracle to ADLS Bronze</div>
+        <div class="step-desc">Source: LS_OracleDB_SAP via SHIR | Sink: LS_ADLS_Bronze | Format: Parquet (snappy compression)</div>
+        <div class="code-wrap">
+          <div class="code-label"><span>ADF Source Query — Oracle VBRK JOIN VBRP</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+          <pre>SELECT
+    h.VBELN        AS billing_doc_id,
+    i.POSNR        AS billing_item_id,
+    h.KUNRG        AS customer_id,
+    i.MATNR        AS product_id,
+    h.WERKS        AS store_id,
+    h.FKDAT        AS billing_date,
+    h.FKART        AS billing_type,
+    i.FKIMG        AS quantity,
+    i.NETWR / i.FKIMG AS unit_price,
+    i.NETWR        AS net_amount,
+    i.MWSBP        AS tax_amount,
+    h.WAERK        AS currency,
+    h.VTWEG        AS channel,
+    h.ZLSCH        AS payment_method,
+    h.VKORG        AS region,
+    h.ERDAT || ' ' || h.ERZET AS updated_at
+FROM SAPERP.VBRK h
+JOIN SAPERP.VBRP i ON h.VBELN = i.VBELN
+WHERE h.ERDAT >= TO_DATE('@{activity('Get_SAP_Watermark').output.firstRow.last_loaded_ts}','YYYY-MM-DD HH24:MI:SS')
+  AND h.ERDAT &lt;  TO_DATE('@{formatDateTime(utcNow(),'yyyy-MM-dd HH:mm:ss')}','YYYY-MM-DD HH24:MI:SS')</pre>
+        </div>
+        <div class="code-wrap" style="margin-top:10px">
+          <div class="code-label"><span>ADF Sink Path — Dynamic</span></div>
+          <pre>Sink container: bronze
+Sink folder:    sales/dt=@{formatDateTime(utcNow(),'yyyy-MM-dd')}
+File name:      sales_@{pipeline().RunId}.parquet
+Compression:    snappy</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle amber">03</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Activity: Set Variable — Capture Row Count</div>
+        <div class="step-desc">Variable: <code>v_sap_rows</code> | Value: <code>@activity('Copy_SAP_to_Bronze').output.rowsCopied</code></div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle amber">04</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Activity: If Condition — Volume Check</div>
+        <div class="step-desc">Expression: <code>@greater(variables('v_sap_rows'), 0)</code><br>True branch → continue to next pipeline<br>False branch → Web Activity to Log Analytics: "Zero rows from SAP — possible source issue"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 10: SALESFORCE ══ -->
+<div class="section" id="adf-sf">
+  <div class="sec-header"><span class="sec-num">10</span><span class="sec-title">ADF — <em>Salesforce</em> Customer Pipeline</span><span class="sec-line"></span></div>
+  <p class="sec-sub">Pipeline name: <strong>PL_Ingest_Salesforce_Customers</strong>. Uses ADF's native Salesforce connector which handles OAuth2 token refresh internally when you configure client_id + client_secret from Key Vault.</p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">01</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Activity: Copy Data — Salesforce to ADLS Bronze</div>
+        <div class="step-desc">Source: LS_Salesforce | Object API Name: Contact | SOQL Filter applied</div>
+        <div class="code-wrap">
+          <div class="code-label"><span>SOQL Query — Watermark-filtered customer export</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+          <pre>SELECT
+    Id AS salesforce_id,
+    RetailPulse_Customer_ID__c AS customer_id,
+    Name AS full_name,
+    Email AS email,
+    Phone AS phone,
+    MailingCity AS city,
+    MailingState AS state,
+    MailingCountry AS country,
+    CreatedDate AS registration_date,
+    Customer_Segment__c AS segment,
+    Preferred_Channel__c AS preferred_channel,
+    Loyalty_Tier__c AS loyalty_tier,
+    LastModifiedDate AS last_modified
+FROM Contact
+WHERE LastModifiedDate >= @{activity('Get_SF_Watermark').output.firstRow.last_loaded_ts}
+ORDER BY LastModifiedDate ASC</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">02</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Sink: ADLS Bronze — JSON Lines format</div>
+        <div class="step-desc">Path: <code>bronze/customers/dt=@{formatDateTime(utcNow(),'yyyy-MM-dd')}/customers_@{pipeline().RunId}.json</code> | Format: JSON | File pattern: Array of objects</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 11: POSTGRESQL ══ -->
+<div class="section" id="adf-pg">
+  <div class="sec-header"><span class="sec-num">11</span><span class="sec-title">ADF — <em>PostgreSQL</em> Loyalty Pipeline</span><span class="sec-line"></span></div>
+  <p class="sec-sub">Pipeline name: <strong>PL_Ingest_Loyalty_Events</strong>. PostgreSQL is on-premises, so it also uses the Self-Hosted Integration Runtime. The query uses <code>created_at</code> as the watermark column.</p>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>ADF Source Query — PostgreSQL loyalty_events</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre>SELECT
+    event_id, customer_id, event_type,
+    points_delta, balance_after, event_ts,
+    transaction_ref, campaign_id, created_at
+FROM public.loyalty_events
+WHERE created_at >= '@{activity('Get_PG_Watermark').output.firstRow.last_loaded_ts}'::timestamp
+  AND created_at &lt;  '@{formatDateTime(utcNow(),'yyyy-MM-dd HH:mm:ss')}'::timestamp
+ORDER BY created_at ASC</pre>
+  </div>
+  <div class="callout" style="margin-top:14px"><strong>Sink:</strong> bronze/loyalty/dt={run_date}/loyalty_{run_id}.parquet | Parquet + snappy | Partition by created_at date in notebook (not in ADF)</div>
+</div>
+
+<!-- ══ SECTION 12: STREAMING ══ -->
+<div class="section" id="adf-stream">
+  <div class="sec-header"><span class="sec-num">12</span><span class="sec-title">ADF — <em>Streaming</em> POS Pipeline</span><span class="sec-line"></span></div>
+  <p class="sec-sub">The streaming pipeline is different. <strong>ADF does not consume the stream</strong> — Databricks does that continuously. ADF's role here is to trigger the 30-minute inventory aggregation notebook via a <strong>Tumbling Window Trigger</strong>.</p>
+
+  <div class="callout amber"><strong>Architecture:</strong> Databricks Structured Streaming job runs always-on (not triggered by ADF). ADF only triggers the downstream aggregation notebook that reads the freshly written Bronze streaming Delta table every 30 minutes.</div>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>Databricks Streaming Notebook — Event Hub consumer (always-on job)</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># databricks/notebooks/bronze/03_stream_pos_events.py</span>
+<span class="cm"># This is a LONG-RUNNING job — not triggered by ADF</span>
+<span class="cm"># Run as: Databricks Job → Streaming → Continuous</span>
+
+<span class="kw">from</span> pyspark.sql.functions <span class="kw">import</span> from_json, col, explode, lit, current_timestamp
+<span class="kw">from</span> pyspark.sql.types <span class="kw">import</span> *
+
+<span class="cm"># ── Event Hub connection via Secret Scope ──</span>
+eh_conn_str = dbutils.secrets.get(scope=<span class="st">"retailpulse-kv-scope"</span>, key=<span class="st">"eventhub-connection-string"</span>)
+
+eh_conf = {
+    <span class="st">"eventhubs.connectionString"</span>: sc._jvm.org.apache.spark.eventhubs.EventHubsUtils.encrypt(eh_conn_str),
+    <span class="st">"eventhubs.consumerGroup"</span>: <span class="st">"$Default"</span>,
+    <span class="st">"eventhubs.startingPosition"</span>: <span class="fn">json.dumps</span>({<span class="st">"offset"</span>: <span class="st">"-1"</span>, <span class="st">"seqNo"</span>: -1, <span class="st">"enqueuedTime"</span>: <span class="kw">None</span>, <span class="st">"isInclusive"</span>: <span class="kw">True</span>})
+}
+
+<span class="cm"># ── Message schema ──</span>
+pos_schema = StructType([
+    StructField(<span class="st">"event_id"</span>,       StringType()),
+    StructField(<span class="st">"event_ts"</span>,       StringType()),
+    StructField(<span class="st">"store_id"</span>,       StringType()),
+    StructField(<span class="st">"terminal_id"</span>,    StringType()),
+    StructField(<span class="st">"event_type"</span>,     StringType()),
+    StructField(<span class="st">"items"</span>, ArrayType(StructType([
+        StructField(<span class="st">"product_id"</span>, StringType()),
+        StructField(<span class="st">"quantity"</span>,   DoubleType()),
+        StructField(<span class="st">"unit_price"</span>, DoubleType()),
+        StructField(<span class="st">"line_total"</span>, DoubleType()),
+    ]))),
+    StructField(<span class="st">"total_amount"</span>,   DoubleType()),
+    StructField(<span class="st">"payment_method"</span>, StringType()),
+    StructField(<span class="st">"customer_id"</span>,    StringType()),
+])
+
+<span class="cm"># ── Read stream from Event Hub ──</span>
+raw_stream = (spark.readStream
+    .format(<span class="st">"eventhubs"</span>)
+    .options(**eh_conf)
+    .load())
+
+<span class="cm"># ── Parse + explode items ──</span>
+parsed = (raw_stream
+    .select(from_json(col(<span class="st">"body"</span>).cast(<span class="st">"string"</span>), pos_schema).alias(<span class="st">"d"</span>))
+    .select(<span class="st">"d.*"</span>)
+    .filter(col(<span class="st">"event_id"</span>).isNotNull())  <span class="cm"># drop malformed</span>
+    .withColumn(<span class="st">"item"</span>, explode(col(<span class="st">"items"</span>)))
+    .select(
+        <span class="st">"event_id"</span>, <span class="st">"event_ts"</span>, <span class="st">"store_id"</span>, <span class="st">"terminal_id"</span>,
+        <span class="st">"event_type"</span>, <span class="st">"total_amount"</span>, <span class="st">"payment_method"</span>, <span class="st">"customer_id"</span>,
+        col(<span class="st">"item.product_id"</span>).alias(<span class="st">"product_id"</span>),
+        col(<span class="st">"item.quantity"</span>).alias(<span class="st">"quantity"</span>),
+        col(<span class="st">"item.unit_price"</span>).alias(<span class="st">"unit_price"</span>),
+        col(<span class="st">"item.line_total"</span>).alias(<span class="st">"line_total"</span>),
+    )
+    .withColumn(<span class="st">"ingestion_ts"</span>, current_timestamp())
+    .withColumn(<span class="st">"source_system"</span>, lit(<span class="st">"EVENT_HUB_POS"</span>))
+)
+
+<span class="cm"># ── Write to Bronze Delta (30-min micro-batch) ──</span>
+query = (parsed.writeStream
+    .format(<span class="st">"delta"</span>)
+    .outputMode(<span class="st">"append"</span>)
+    .option(<span class="st">"checkpointLocation"</span>, <span class="fn">f"{BRONZE}/pos_stream/_checkpoint"</span>)
+    .trigger(processingTime=<span class="st">"30 minutes"</span>)
+    .partitionBy(<span class="st">"store_id"</span>)
+    .start(<span class="fn">f"{BRONZE}/pos_stream"</span>)
+)
+query.awaitTermination()</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 13: BRONZE NOTEBOOK ══ -->
+<div class="section" id="bronze-nb">
+  <div class="sec-header"><span class="sec-num">13</span><span class="sec-title"><span style="color:var(--bronze)">Bronze</span> — <em>PySpark Landing Notebook</em></span><span class="sec-line"></span></div>
+
+  <div class="layer-header bronze-h">
+    <div class="layer-icon">🥉</div>
+    <div>
+      <div class="layer-name bronze-t">Bronze Layer — Raw Zone</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">What happens here: Read raw Parquet/JSON from Bronze ADLS path → Add audit columns → Write as Delta table → Register in Unity Catalog. NEVER transform data. NEVER filter rows. Keep exactly what came from source.</div>
+    </div>
+  </div>
+  <div class="layer-body">
+
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/notebooks/bronze/01_land_raw_sales.py</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># ════════════════════════════════════════════
+# BRONZE — Sales Transactions
+# Purpose: Convert raw Parquet → Delta, add audit cols
+# Called by: ADF Databricks Notebook Activity
+# Input:  abfss://bronze/.../sales/dt={run_date}/
+# Output: abfss://bronze/delta/sales/ (Delta table)
+# ════════════════════════════════════════════</span>
+
+<span class="cm">## %run ../utils/common_functions</span>
+
+dbutils.widgets.text(<span class="st">"run_date"</span>, <span class="st">""</span>)
+RUN_DATE = dbutils.widgets.get(<span class="st">"run_date"</span>)
+
+<span class="cm"># ── 1. Read raw Parquet files ──</span>
+raw_path = <span class="fn">f"{BRONZE}/sales/dt={RUN_DATE}/"</span>
+
+df_raw = (spark.read
+    .option(<span class="st">"mergeSchema"</span>, <span class="st">"true"</span>)   <span class="cm"># handles new columns gracefully</span>
+    .parquet(raw_path)
+)
+
+<span class="fn">print</span>(<span class="fn">f"[BRONZE] Raw rows read: {df_raw.count()}"</span>)
+
+<span class="cm"># ── 2. Add mandatory audit columns ──</span>
+<span class="cm"># In production, EVERY Bronze table has these 4 columns</span>
+df_bronze = (df_raw
+    .withColumn(<span class="st">"_ingestion_ts"</span>,      F.current_timestamp())
+    .withColumn(<span class="st">"_source_system"</span>,     F.lit(<span class="st">"SAP_ORACLE"</span>))
+    .withColumn(<span class="st">"_pipeline_run_id"</span>,   F.lit(dbutils.widgets.get(<span class="st">"pipeline_run_id"</span>)))
+    .withColumn(<span class="st">"_run_date"</span>,          F.lit(RUN_DATE))
+)
+
+<span class="cm"># ── 3. Write as Delta table (append mode for Bronze) ──</span>
+<span class="cm"># Bronze = APPEND only. Never overwrite. Never merge.</span>
+bronze_delta_path = <span class="fn">f"{BRONZE}/delta/sales"</span>
+
+(df_bronze.write
+    .format(<span class="st">"delta"</span>)
+    .mode(<span class="st">"append"</span>)
+    .partitionBy(<span class="st">"_run_date"</span>)
+    .option(<span class="st">"mergeSchema"</span>, <span class="st">"true"</span>)
+    .save(bronze_delta_path)
+)
+
+<span class="cm"># ── 4. Register in Unity Catalog ──</span>
+spark.sql(<span class="fn">f"""
+    CREATE TABLE IF NOT EXISTS retailpulse_catalog.bronze.sales
+    USING DELTA LOCATION '{bronze_delta_path}'
+"""</span>)
+
+<span class="cm"># ── 5. Return row count to ADF (shown in pipeline monitoring) ──</span>
+row_count = df_bronze.count()
+dbutils.notebook.exit(<span class="fn">str</span>(row_count))</pre>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 14: BRONZE SCHEMA ══ -->
+<div class="section" id="bronze-schema">
+  <div class="sec-header"><span class="sec-num">14</span><span class="sec-title"><span style="color:var(--bronze)">Bronze</span> — <em>Schema &amp; Audit Columns</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">Every Bronze Delta table has exactly 4 system columns prefixed with <code>_</code> added on top of the raw source columns. These columns are <strong>never present in the source</strong> — Databricks adds them at landing time.</p>
+
+  <table class="dtable">
+    <thead><tr><th>Column</th><th>Type</th><th>Value</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>_ingestion_ts</td><td>TIMESTAMP</td><td>current_timestamp()</td><td>When this row was written to Bronze</td></tr>
+      <tr><td>_source_system</td><td>STRING</td><td>Literal: "SAP_ORACLE" / "SALESFORCE" etc.</td><td>Traceability — where did this row come from</td></tr>
+      <tr><td>_pipeline_run_id</td><td>STRING</td><td>ADF pipeline().RunId</td><td>Links row to exact ADF run for debugging</td></tr>
+      <tr><td>_run_date</td><td>STRING</td><td>run_date parameter</td><td>Partition column — enables date-based pruning</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout bronze" style="margin-top:16px"><strong>Bronze Rule:</strong> Bronze = raw + audit. That is all. No filtering. No type casting. No joins. No business logic. If the source sends garbage, Bronze accepts it. Silver cleans it. This is the principle of <strong>Append-Only Raw Zone</strong> in every production Medallion implementation.</div>
+</div>
+
+<!-- ══ SECTION 15: SILVER NOTEBOOK ══ -->
+<div class="section" id="silver-nb">
+  <div class="sec-header"><span class="sec-num">15</span><span class="sec-title"><span style="color:var(--silver)">Silver</span> — <em>Transformation Notebook</em></span><span class="sec-line"></span></div>
+
+  <div class="layer-header silver-h">
+    <div class="layer-icon">🥈</div>
+    <div>
+      <div class="layer-name silver-t">Silver Layer — Clean Zone</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">What happens here: Read Bronze Delta → Deduplicate → Cast types → Handle nulls → Validate business rules → Delta MERGE upsert into Silver. Output: one clean row per business key. No aggregations yet.</div>
+    </div>
+  </div>
+  <div class="layer-body">
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/notebooks/silver/01_silver_sales.py</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># ════════════════════════════════════════════
+# SILVER — Sales Transactions
+# Purpose: Deduplicate, type-cast, validate, MERGE into Silver Delta
+# Input:  bronze.sales (Delta table, latest _run_date partition)
+# Output: silver.silver_sales (Delta — upserted, clean)
+# ════════════════════════════════════════════</span>
+
+<span class="cm">## %run ../utils/common_functions</span>
+<span class="cm">## %run ../utils/data_quality</span>
+
+RUN_DATE = dbutils.widgets.get(<span class="st">"run_date"</span>)
+
+<span class="cm"># ── 1. Read only today's Bronze partition ──</span>
+df_bronze = spark.read.format(<span class="st">"delta"</span>) \
+    .load(<span class="fn">f"{BRONZE}/delta/sales"</span>) \
+    .filter(F.col(<span class="st">"_run_date"</span>) == RUN_DATE)
+
+<span class="fn">print</span>(<span class="fn">f"[SILVER] Bronze rows to process: {df_bronze.count()}"</span>)
+
+<span class="cm"># ── 2. Cast and rename columns ──</span>
+df_typed = (df_bronze
+    .select(
+        F.col(<span class="st">"billing_doc_id"</span>).cast(StringType()),
+        F.col(<span class="st">"billing_item_id"</span>).cast(StringType()),
+        F.col(<span class="st">"customer_id"</span>).cast(StringType()),
+        F.col(<span class="st">"product_id"</span>).cast(StringType()),
+        F.col(<span class="st">"store_id"</span>).cast(StringType()),
+        F.to_date(F.col(<span class="st">"billing_date"</span>), <span class="st">"yyyy-MM-dd"</span>).alias(<span class="st">"billing_date"</span>),
+        F.col(<span class="st">"billing_type"</span>).cast(StringType()),
+        F.col(<span class="st">"quantity"</span>).cast(DecimalType(10, 3)),
+        F.col(<span class="st">"unit_price"</span>).cast(DecimalType(12, 2)),
+        F.col(<span class="st">"net_amount"</span>).cast(DecimalType(14, 2)),
+        F.col(<span class="st">"tax_amount"</span>).cast(DecimalType(12, 2)),
+        F.upper(F.col(<span class="st">"currency"</span>)).alias(<span class="st">"currency"</span>),
+        F.upper(F.col(<span class="st">"channel"</span>)).alias(<span class="st">"channel"</span>),
+        F.upper(F.col(<span class="st">"payment_method"</span>)).alias(<span class="st">"payment_method"</span>),
+        F.upper(F.col(<span class="st">"region"</span>)).alias(<span class="st">"region"</span>),
+        F.to_timestamp(F.col(<span class="st">"updated_at"</span>), <span class="st">"yyyy-MM-dd HH:mm:ss"</span>).alias(<span class="st">"updated_at"</span>),
+        F.col(<span class="st">"_ingestion_ts"</span>),
+        F.col(<span class="st">"_source_system"</span>),
+    )
+)
+
+<span class="cm"># ── 3. Deduplicate — keep latest record per (billing_doc_id, billing_item_id) ──</span>
+<span class="kw">from</span> pyspark.sql.window <span class="kw">import</span> Window
+dedup_window = Window.partitionBy(<span class="st">"billing_doc_id"</span>, <span class="st">"billing_item_id"</span>) \
+                     .orderBy(F.col(<span class="st">"updated_at"</span>).desc())
+
+df_deduped = (df_typed
+    .withColumn(<span class="st">"row_num"</span>, F.row_number().over(dedup_window))
+    .filter(F.col(<span class="st">"row_num"</span>) == 1)
+    .drop(<span class="st">"row_num"</span>)
+)
+
+<span class="cm"># ── 4. Null handling rules ──</span>
+df_clean = (df_deduped
+    .withColumn(<span class="st">"payment_method"</span>, F.coalesce(F.col(<span class="st">"payment_method"</span>), F.lit(<span class="st">"UNKNOWN"</span>)))
+    .withColumn(<span class="st">"channel"</span>,        F.coalesce(F.col(<span class="st">"channel"</span>),         F.lit(<span class="st">"UNKNOWN"</span>)))
+    .filter(F.col(<span class="st">"billing_doc_id"</span>).isNotNull())   <span class="cm"># drop rows with no PK</span>
+    .filter(F.col(<span class="st">"billing_date"</span>).isNotNull())     <span class="cm"># drop rows with no date</span>
+)
+
+<span class="cm"># ── 5. Add Silver audit columns ──</span>
+df_silver = (df_clean
+    .withColumn(<span class="st">"_silver_ts"</span>,     F.current_timestamp())
+    .withColumn(<span class="st">"_silver_run_date"</span>, F.lit(RUN_DATE))
+    .withColumn(<span class="st">"is_return"</span>,       F.col(<span class="st">"billing_type"</span>) == <span class="st">"RE"</span>)  <span class="cm"># derived flag</span>
+)
+
+<span class="cm"># ── 6. MERGE into Silver Delta (UPSERT) ──</span>
+<span class="cm"># This is the key pattern: idempotent upsert</span>
+<span class="cm"># If row with same (billing_doc_id, billing_item_id) exists → UPDATE</span>
+<span class="cm"># If not → INSERT</span>
+silver_path = <span class="fn">f"{SILVER}/silver_sales"</span>
+
+<span class="kw">if</span> DeltaTable.isDeltaTable(spark, silver_path):
+    delta_table = DeltaTable.forPath(spark, silver_path)
+    (delta_table.alias(<span class="st">"tgt"</span>)
+        .merge(
+            df_silver.alias(<span class="st">"src"</span>),
+            <span class="st">"tgt.billing_doc_id = src.billing_doc_id AND tgt.billing_item_id = src.billing_item_id"</span>
+        )
+        .whenMatchedUpdateAll()
+        .whenNotMatchedInsertAll()
+        .execute()
+    )
+<span class="kw">else</span>:
+    <span class="cm"># First run — create table</span>
+    df_silver.write.format(<span class="st">"delta"</span>).mode(<span class="st">"overwrite"</span>).save(silver_path)
+
+<span class="cm"># ── 7. Register in Unity Catalog ──</span>
+spark.sql(<span class="fn">f"""
+    CREATE TABLE IF NOT EXISTS retailpulse_catalog.silver.silver_sales
+    USING DELTA LOCATION '{silver_path}'
+"""</span>)
+
+final_count = spark.read.format(<span class="st">"delta"</span>).load(silver_path).count()
+<span class="fn">print</span>(<span class="fn">f"[SILVER] Total rows in silver_sales: {final_count}"</span>)
+dbutils.notebook.exit(<span class="fn">str</span>(df_silver.count()))</pre>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 16: DATA QUALITY ══ -->
+<div class="section" id="silver-dq">
+  <div class="sec-header"><span class="sec-num">16</span><span class="sec-title"><span style="color:var(--silver)">Silver</span> — <em>Data Quality Framework</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">In production, data quality is not ad-hoc — it's a framework. The <code>data_quality.py</code> utility notebook runs checks on every Silver dataset and logs results to Azure SQL. Failed checks don't crash the pipeline — they log a warning and let downstream continue (fail-safe), or halt entirely (fail-fast) based on severity.</p>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/notebooks/utils/data_quality.py</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># ── Data Quality Framework ──</span>
+<span class="cm"># Usage: dq_check(df, "silver_sales", checks_list)</span>
+
+<span class="kw">def</span> <span class="fn">run_dq_checks</span>(df, table_name, run_date):
+    results = []
+
+    <span class="cm"># 1. Null checks on critical columns</span>
+    critical_cols = {
+        <span class="st">"silver_sales"</span>:     [<span class="st">"billing_doc_id"</span>, <span class="st">"customer_id"</span>, <span class="st">"billing_date"</span>, <span class="st">"net_amount"</span>],
+        <span class="st">"silver_customers"</span>: [<span class="st">"customer_id"</span>, <span class="st">"full_name"</span>],
+        <span class="st">"silver_loyalty"</span>:   [<span class="st">"event_id"</span>, <span class="st">"customer_id"</span>, <span class="st">"event_type"</span>],
+    }
+    <span class="kw">for</span> col_name <span class="kw">in</span> critical_cols.get(table_name, []):
+        null_count = df.filter(F.col(col_name).isNull()).count()
+        results.append({<span class="st">"check"</span>: <span class="fn">f"null_{col_name}"</span>, <span class="st">"value"</span>: null_count,
+                        <span class="st">"status"</span>: <span class="st">"PASS"</span> <span class="kw">if</span> null_count == 0 <span class="kw">else</span> <span class="st">"WARN"</span>})
+
+    <span class="cm"># 2. Duplicate check on primary key</span>
+    pk_map = {<span class="st">"silver_sales"</span>: [<span class="st">"billing_doc_id"</span>,<span class="st">"billing_item_id"</span>],
+              <span class="st">"silver_customers"</span>: [<span class="st">"customer_id"</span>],
+              <span class="st">"silver_loyalty"</span>: [<span class="st">"event_id"</span>]}
+    pks = pk_map.get(table_name, [])
+    <span class="kw">if</span> pks:
+        dup_count = df.count() - df.dropDuplicates(pks).count()
+        results.append({<span class="st">"check"</span>: <span class="st">"pk_duplicates"</span>, <span class="st">"value"</span>: dup_count,
+                        <span class="st">"status"</span>: <span class="st">"PASS"</span> <span class="kw">if</span> dup_count == 0 <span class="kw">else</span> <span class="st">"FAIL"</span>})
+
+    <span class="cm"># 3. Row count check (must have at least 1 row)</span>
+    row_count = df.count()
+    results.append({<span class="st">"check"</span>: <span class="st">"row_count_gt_zero"</span>, <span class="st">"value"</span>: row_count,
+                    <span class="st">"status"</span>: <span class="st">"PASS"</span> <span class="kw">if</span> row_count > 0 <span class="kw">else</span> <span class="st">"FAIL"</span>})
+
+    <span class="cm"># 4. Allowed values check</span>
+    <span class="kw">if</span> table_name == <span class="st">"silver_sales"</span>:
+        bad_types = df.filter(~F.col(<span class="st">"billing_type"</span>).isin([<span class="st">"F2"</span>,<span class="st">"RE"</span>,<span class="st">"G2"</span>])).count()
+        results.append({<span class="st">"check"</span>: <span class="st">"billing_type_valid"</span>, <span class="st">"value"</span>: bad_types,
+                        <span class="st">"status"</span>: <span class="st">"PASS"</span> <span class="kw">if</span> bad_types == 0 <span class="kw">else</span> <span class="st">"WARN"</span>})
+
+    <span class="cm"># ── Log results to Azure SQL ──</span>
+    <span class="kw">import</span> pandas <span class="kw">as</span> pd
+    results_df = spark.createDataFrame(pd.DataFrame(results)) \
+        .withColumn(<span class="st">"table_name"</span>, F.lit(table_name)) \
+        .withColumn(<span class="st">"check_ts"</span>,   F.current_timestamp()) \
+        .withColumn(<span class="st">"run_date"</span>,   F.lit(run_date))
+
+    (results_df.write
+        .format(<span class="st">"jdbc"</span>)
+        .option(<span class="st">"url"</span>,      dbutils.secrets.get(<span class="st">"retailpulse-kv-scope"</span>, <span class="st">"azure-sql-jdbc-url"</span>))
+        .option(<span class="st">"dbtable"</span>, <span class="st">"control.dq_results"</span>)
+        .mode(<span class="st">"append"</span>)
+        .save()
+    )
+
+    <span class="cm"># Raise if any FAIL exists</span>
+    fails = [r <span class="kw">for</span> r <span class="kw">in</span> results <span class="kw">if</span> r[<span class="st">"status"</span>] == <span class="st">"FAIL"</span>]
+    <span class="kw">if</span> fails:
+        <span class="kw">raise</span> Exception(<span class="fn">f"[DQ FAIL] {table_name}: {fails}"</span>)
+
+    <span class="fn">print</span>(<span class="fn">f"[DQ] {table_name}: {len(results)} checks | {len(fails)} failures"</span>)
+    <span class="kw">return</span> results</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 17: GOLD RFM ══ -->
+<div class="section" id="gold-rfm">
+  <div class="sec-header"><span class="sec-num">17</span><span class="sec-title"><span style="color:var(--gold)">Gold</span> — <em>RFM Customer Scoring</em></span><span class="sec-line"></span></div>
+
+  <div class="layer-header gold-h">
+    <div class="layer-icon">🥇</div>
+    <div>
+      <div class="layer-name gold-t">Gold Layer — Serving Zone</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">What happens here: Aggregate Silver tables → Compute business metrics → Publish business-named tables → Copy to Azure SQL for Power BI. No raw data. No system column names. Business columns only.</div>
+    </div>
+  </div>
+  <div class="layer-body">
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/notebooks/gold/01_gold_rfm_scoring.py</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># ════════════════════════════════════════════
+# GOLD — RFM Customer Scoring
+# Recency: days since last purchase
+# Frequency: total number of distinct purchases
+# Monetary: total net spend
+# Output: gold.rfm_scores (MERGE — daily upsert)
+# ════════════════════════════════════════════</span>
+
+<span class="cm">## %run ../utils/common_functions</span>
+
+RUN_DATE = dbutils.widgets.get(<span class="st">"run_date"</span>)
+
+<span class="cm"># ── 1. Read Silver sales (only F2 = actual sales, exclude returns) ──</span>
+df_sales = (spark.read.format(<span class="st">"delta"</span>)
+    .load(<span class="fn">f"{SILVER}/silver_sales"</span>)
+    .filter(F.col(<span class="st">"billing_type"</span>) == <span class="st">"F2"</span>)
+    .filter(F.col(<span class="st">"net_amount"</span>) > 0)
+)
+
+<span class="cm"># ── 2. Compute RFM raw scores ──</span>
+today = F.to_date(F.lit(RUN_DATE))
+
+rfm_raw = (df_sales
+    .groupBy(<span class="st">"customer_id"</span>)
+    .agg(
+        F.datediff(today, F.max(<span class="st">"billing_date"</span>)).alias(<span class="st">"recency_days"</span>),
+        F.countDistinct(<span class="st">"billing_doc_id"</span>).alias(<span class="st">"frequency"</span>),
+        F.round(F.sum(<span class="st">"net_amount"</span>), 2).alias(<span class="st">"monetary_inr"</span>),
+        F.max(<span class="st">"billing_date"</span>).alias(<span class="st">"last_purchase_date"</span>),
+        F.min(<span class="st">"billing_date"</span>).alias(<span class="st">"first_purchase_date"</span>),
+    )
+)
+
+<span class="cm"># ── 3. Score each dimension 1-5 using percentile bins ──</span>
+<span class="kw">from</span> pyspark.ml.feature <span class="kw">import</span> QuantileDiscretizer
+
+<span class="cm"># Recency: lower = better (score inverted)</span>
+r_disc = QuantileDiscretizer(numBuckets=5, inputCol=<span class="st">"recency_days"</span>, outputCol=<span class="st">"r_raw"</span>)
+rfm_r  = r_disc.fit(rfm_raw).transform(rfm_raw)
+rfm_r  = rfm_r.withColumn(<span class="st">"r_score"</span>, (5 - F.col(<span class="st">"r_raw"</span>)).cast(IntegerType()))
+
+<span class="cm"># Frequency: higher = better</span>
+f_disc = QuantileDiscretizer(numBuckets=5, inputCol=<span class="st">"frequency"</span>, outputCol=<span class="st">"f_score"</span>)
+rfm_f  = f_disc.fit(rfm_r).transform(rfm_r)
+
+<span class="cm"># Monetary: higher = better</span>
+m_disc = QuantileDiscretizer(numBuckets=5, inputCol=<span class="st">"monetary_inr"</span>, outputCol=<span class="st">"m_score"</span>)
+rfm_m  = m_disc.fit(rfm_f).transform(rfm_f)
+
+<span class="cm"># ── 4. Compute composite score + segment label ──</span>
+rfm_scored = (rfm_m
+    .withColumn(<span class="st">"rfm_score"</span>, (F.col(<span class="st">"r_score"</span>) + F.col(<span class="st">"f_score"</span>) + F.col(<span class="st">"m_score"</span>)).cast(IntegerType()))
+    .withColumn(<span class="st">"customer_segment"</span>,
+        F.when(F.col(<span class="st">"rfm_score"</span>) >= 13, <span class="st">"Champions"</span>)
+        .when(F.col(<span class="st">"rfm_score"</span>) >= 10, <span class="st">"Loyal Customers"</span>)
+        .when(F.col(<span class="st">"rfm_score"</span>) >= 7,  <span class="st">"Potential Loyalists"</span>)
+        .when(F.col(<span class="st">"rfm_score"</span>) >= 5,  <span class="st">"At Risk"</span>)
+        .otherwise(<span class="st">"Lost"</span>)
+    )
+    .withColumn(<span class="st">"score_date"</span>,   F.lit(RUN_DATE).cast(DateType()))
+    .withColumn(<span class="st">"_gold_ts"</span>,     F.current_timestamp())
+    .drop(<span class="st">"r_raw"</span>)
+)
+
+<span class="cm"># ── 5. MERGE into Gold Delta ──</span>
+gold_path = <span class="fn">f"{GOLD}/rfm_scores"</span>
+
+<span class="kw">if</span> DeltaTable.isDeltaTable(spark, gold_path):
+    DeltaTable.forPath(spark, gold_path).alias(<span class="st">"tgt"</span>) \
+        .merge(rfm_scored.alias(<span class="st">"src"</span>), <span class="st">"tgt.customer_id = src.customer_id"</span>) \
+        .whenMatchedUpdateAll() \
+        .whenNotMatchedInsertAll() \
+        .execute()
+<span class="kw">else</span>:
+    rfm_scored.write.format(<span class="st">"delta"</span>).mode(<span class="st">"overwrite"</span>).save(gold_path)
+
+<span class="cm"># Register in Unity Catalog</span>
+spark.sql(<span class="fn">f"CREATE TABLE IF NOT EXISTS retailpulse_catalog.gold.rfm_scores USING DELTA LOCATION '{gold_path}'"</span>)
+<span class="fn">print</span>(<span class="fn">f"[GOLD] RFM scored customers: {rfm_scored.count()}"</span>)
+dbutils.notebook.exit(<span class="fn">str</span>(rfm_scored.count()))</pre>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 18: GOLD KPI ══ -->
+<div class="section" id="gold-kpi">
+  <div class="sec-header"><span class="sec-num">18</span><span class="sec-title"><span style="color:var(--gold)">Gold</span> — <em>Sales KPI Aggregates</em></span><span class="sec-line"></span></div>
+
+  <div class="layer-body" style="border-radius:var(--rl);border:1px solid var(--gold-border)">
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/notebooks/gold/02_gold_sales_kpi.py</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># ════════════════════════════════════════════
+# GOLD — Sales KPI Table
+# Granularity: one row per (kpi_date, store_id, category_l1, channel)
+# Output: gold.sales_kpi (MERGE on composite key)
+# ════════════════════════════════════════════</span>
+
+<span class="cm">## %run ../utils/common_functions</span>
+
+RUN_DATE = dbutils.widgets.get(<span class="st">"run_date"</span>)
+
+<span class="cm"># Read Silver tables</span>
+df_sales    = spark.read.format(<span class="st">"delta"</span>).load(<span class="fn">f"{SILVER}/silver_sales"</span>)
+df_products = spark.read.format(<span class="st">"delta"</span>).load(<span class="fn">f"{SILVER}/silver_products"</span>)
+df_stores   = spark.read.format(<span class="st">"delta"</span>).load(<span class="fn">f"{SILVER}/silver_stores"</span>)
+
+<span class="cm"># ── Enrich sales with product category and store region ──</span>
+df_enriched = (df_sales
+    .filter(F.col(<span class="st">"billing_type"</span>) == <span class="st">"F2"</span>)  <span class="cm"># actual sales only</span>
+    .join(df_products.select(<span class="st">"product_id"</span>, <span class="st">"category_l1"</span>, <span class="st">"category_l2"</span>, <span class="st">"brand"</span>),
+          on=<span class="st">"product_id"</span>, how=<span class="st">"left"</span>)
+    .join(df_stores.select(<span class="st">"store_id"</span>, <span class="st">"store_type"</span>, <span class="st">"country"</span>),
+          on=<span class="st">"store_id"</span>, how=<span class="st">"left"</span>)
+)
+
+<span class="cm"># ── Aggregate KPIs ──</span>
+df_kpi = (df_enriched
+    .groupBy(<span class="st">"billing_date"</span>, <span class="st">"store_id"</span>, <span class="st">"category_l1"</span>, <span class="st">"channel"</span>, <span class="st">"region"</span>, <span class="st">"country"</span>)
+    .agg(
+        F.sum(<span class="st">"net_amount"</span>).alias(<span class="st">"total_revenue"</span>),
+        F.sum(<span class="st">"tax_amount"</span>).alias(<span class="st">"total_tax"</span>),
+        F.count(<span class="st">"billing_doc_id"</span>).alias(<span class="st">"transaction_count"</span>),
+        F.countDistinct(<span class="st">"customer_id"</span>).alias(<span class="st">"unique_customers"</span>),
+        F.sum(<span class="st">"quantity"</span>).alias(<span class="st">"units_sold"</span>),
+        F.avg(<span class="st">"net_amount"</span>).alias(<span class="st">"avg_order_value"</span>),
+    )
+    .withColumnRenamed(<span class="st">"billing_date"</span>, <span class="st">"kpi_date"</span>)
+    .withColumn(<span class="st">"_gold_ts"</span>, F.current_timestamp())
+)
+
+<span class="cm"># ── MERGE into Gold (idempotent on composite key) ──</span>
+gold_path = <span class="fn">f"{GOLD}/sales_kpi"</span>
+merge_condition = <span class="st">"""
+    tgt.kpi_date = src.kpi_date AND
+    tgt.store_id = src.store_id AND
+    tgt.category_l1 = src.category_l1 AND
+    tgt.channel = src.channel
+"""</span>
+
+<span class="kw">if</span> DeltaTable.isDeltaTable(spark, gold_path):
+    DeltaTable.forPath(spark, gold_path).alias(<span class="st">"tgt"</span>) \
+        .merge(df_kpi.alias(<span class="st">"src"</span>), merge_condition) \
+        .whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()
+<span class="kw">else</span>:
+    df_kpi.write.format(<span class="st">"delta"</span>).partitionBy(<span class="st">"kpi_date"</span>).mode(<span class="st">"overwrite"</span>).save(gold_path)
+
+spark.sql(<span class="fn">f"CREATE TABLE IF NOT EXISTS retailpulse_catalog.gold.sales_kpi USING DELTA LOCATION '{gold_path}'"</span>)
+dbutils.notebook.exit(<span class="fn">str</span>(df_kpi.count()))</pre>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 19: GOLD INVENTORY ══ -->
+<div class="section" id="gold-inv">
+  <div class="sec-header"><span class="sec-num">19</span><span class="sec-title"><span style="color:var(--gold)">Gold</span> — <em>Inventory Intelligence</em> (30-min)</span><span class="sec-line"></span></div>
+  <p class="sec-sub">This notebook is triggered by an ADF <strong>Tumbling Window Trigger</strong> every 30 minutes during 8 AM – 10 PM. It reads the last 30 minutes of Bronze streaming POS events and computes inventory depletion per SKU per store.</p>
+
+  <div class="layer-body" style="border-radius:var(--rl);border:1px solid var(--gold-border)">
+  <div class="code-wrap">
+    <div class="code-label"><span>databricks/notebooks/gold/03_gold_inventory.py</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre><span class="cm"># ════════════════════════════════════════════
+# GOLD — Inventory Depletion (runs every 30 min)
+# Input:  bronze/pos_stream (last 30-min window)
+# Output: gold/inventory_status (MERGE per product+store)
+# ════════════════════════════════════════════</span>
+
+<span class="cm">## %run ../utils/common_functions</span>
+
+<span class="cm"># ADF Tumbling Window passes window_start and window_end</span>
+WINDOW_START = dbutils.widgets.get(<span class="st">"window_start"</span>)  <span class="cm"># e.g. 2025-04-18T14:00:00Z</span>
+WINDOW_END   = dbutils.widgets.get(<span class="st">"window_end"</span>)
+
+<span class="cm"># ── Read Bronze streaming Delta — this 30-min window only ──</span>
+df_pos = (spark.read.format(<span class="st">"delta"</span>)
+    .load(<span class="fn">f"{BRONZE}/pos_stream"</span>)
+    .filter(
+        (F.col(<span class="st">"event_ts"</span>) >= WINDOW_START) &
+        (F.col(<span class="st">"event_ts"</span>) &lt;  WINDOW_END) &
+        (F.col(<span class="st">"event_type"</span>) == <span class="st">"SALE"</span>)       <span class="cm"># only deplete on sales</span>
+    )
+)
+
+<span class="cm"># ── Aggregate units sold per product per store ──</span>
+df_depleted = (df_pos
+    .groupBy(<span class="st">"store_id"</span>, <span class="st">"product_id"</span>)
+    .agg(F.sum(<span class="st">"quantity"</span>).alias(<span class="st">"units_sold_window"</span>))
+    .withColumn(<span class="st">"window_start"</span>, F.lit(WINDOW_START).cast(TimestampType()))
+    .withColumn(<span class="st">"window_end"</span>,   F.lit(WINDOW_END).cast(TimestampType()))
+    .withColumn(<span class="st">"last_updated"</span>, F.current_timestamp())
+)
+
+<span class="cm"># ── MERGE into Gold inventory table ──</span>
+<span class="cm"># The inventory table holds cumulative depletion</span>
+<span class="cm"># MERGE updates units_sold if row exists, inserts if new product/store combo</span>
+gold_inv_path = <span class="fn">f"{GOLD}/inventory_status"</span>
+
+<span class="kw">if</span> DeltaTable.isDeltaTable(spark, gold_inv_path):
+    DeltaTable.forPath(spark, gold_inv_path).alias(<span class="st">"tgt"</span>) \
+        .merge(
+            df_depleted.alias(<span class="st">"src"</span>),
+            <span class="st">"tgt.store_id = src.store_id AND tgt.product_id = src.product_id"</span>
+        ) \
+        .whenMatchedUpdate(set={
+            <span class="st">"units_sold_today"</span>: <span class="st">"tgt.units_sold_today + src.units_sold_window"</span>,
+            <span class="st">"last_updated"</span>:    <span class="st">"src.last_updated"</span>
+        }) \
+        .whenNotMatchedInsert(values={
+            <span class="st">"store_id"</span>:         <span class="st">"src.store_id"</span>,
+            <span class="st">"product_id"</span>:       <span class="st">"src.product_id"</span>,
+            <span class="st">"units_sold_today"</span>: <span class="st">"src.units_sold_window"</span>,
+            <span class="st">"last_updated"</span>:    <span class="st">"src.last_updated"</span>
+        }) \
+        .execute()
+<span class="kw">else</span>:
+    df_depleted.write.format(<span class="st">"delta"</span>).mode(<span class="st">"overwrite"</span>).save(gold_inv_path)
+
+spark.sql(<span class="fn">f"CREATE TABLE IF NOT EXISTS retailpulse_catalog.gold.inventory_status USING DELTA LOCATION '{gold_inv_path}'"</span>)
+<span class="fn">print</span>(<span class="fn">f"[GOLD] Inventory updated for {df_depleted.count()} SKU-store combos"</span>)
+dbutils.notebook.exit(<span class="fn">str</span>(df_depleted.count()))</pre>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 20: MONITORING ══ -->
+<div class="section" id="monitoring">
+  <div class="sec-header"><span class="sec-num">20</span><span class="sec-title">Monitoring &amp; <em>Alerting</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">In production, monitoring is non-negotiable. The on-call engineer must know about a pipeline failure within 5 minutes, even at 3 AM. This is set up via Azure Monitor alert rules + Logic Apps.</p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">01</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Azure Monitor — ADF Pipeline Failure Alert</div>
+        <div class="step-desc">In Azure Monitor → Alerts → Create alert rule → Target: ADF instance → Signal: PipelineFailedRuns → Threshold: &gt; 0 in last 5 min → Severity: 1 (Critical) → Action Group: <strong>retailpulse-oncall-ag</strong></div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">02</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">Logic App — Teams Notification</div>
+        <div class="step-desc">Trigger: When HTTP request received (from Action Group) → Parse JSON (pipeline_name, run_id, error_message, failed_activity, failure_time) → Post Teams message → Insert into Azure SQL incident_log</div>
+        <div class="code-wrap">
+          <div class="code-label"><span>Logic App — Teams message template</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+          <pre>🚨 *ADF Pipeline FAILED*
+Pipeline:   @{triggerBody()?['data']?['context']?['activityName']}
+Run ID:     @{triggerBody()?['data']?['context']?['pipelineRunId']}
+Error:      @{triggerBody()?['data']?['context']?['output']?['errors']?[0]?['message']}
+Time:       @{triggerBody()?['data']?['context']?['activityRunEnd']}
+Action:     https://portal.azure.com → ADF → Monitor → Run ID above</pre>
+        </div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left"><div class="step-circle blue">03</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-title">ADF Diagnostic Settings → Log Analytics</div>
+        <div class="step-desc">ADF → Diagnostic Settings → Send to Log Analytics Workspace → Enable: PipelineRuns, ActivityRuns, TriggerRuns. Now you can run KQL queries for SLA tracking.</div>
+        <div class="code-wrap">
+          <div class="code-label"><span>KQL — Daily SLA tracking query</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+          <pre>ADFPipelineRun
+| where PipelineName == "PL_Master_Orchestrator"
+| where Status in ("Succeeded", "Failed")
+| extend duration_min = datetime_diff('minute', End, Start)
+| project TimeGenerated, Status, duration_min, RunId
+| order by TimeGenerated desc</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 21: CI/CD ══ -->
+<div class="section" id="cicd">
+  <div class="sec-header"><span class="sec-num">21</span><span class="sec-title">CI/CD — <em>GitHub Actions</em></span><span class="sec-line"></span></div>
+  <p class="sec-sub">In real organisations, no engineer manually exports ADF ARM templates or uploads notebooks to Databricks. Everything is deployed via CI/CD. Push to <code>main</code> branch → GitHub Actions → deploy to production.</p>
+
+  <div class="code-wrap">
+    <div class="code-label"><span>.github/workflows/deploy-adf.yml</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre>name: Deploy ADF to Production
+
+on:
+  push:
+    branches: [main]
+    paths: [adf/**]
+
+jobs:
+  deploy-adf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy ADF ARM Template
+        uses: azure/arm-deploy@v1
+        with:
+          resourceGroupName: retailpulse-rg-prod
+          template: adf/ARMTemplateForFactory.json
+          parameters: adf/ARMTemplateParametersForFactory.json</pre>
+  </div>
+
+  <div class="code-wrap" style="margin-top:14px">
+    <div class="code-label"><span>.github/workflows/deploy-databricks.yml</span><button class="copy-btn" onclick="cp(this)">COPY</button></div>
+    <pre>name: Deploy Databricks Notebooks
+
+on:
+  push:
+    branches: [main]
+    paths: [databricks/**]
+
+jobs:
+  deploy-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Databricks CLI
+        run: pip install databricks-cli
+
+      - name: Configure Databricks
+        run: |
+          databricks configure --token &lt;&lt;EOF
+          ${{ secrets.DATABRICKS_HOST }}
+          ${{ secrets.DATABRICKS_TOKEN }}
+          EOF
+
+      - name: Import notebooks to workspace
+        run: |
+          databricks workspace import_dir \
+            databricks/notebooks \
+            /retailpulse/notebooks \
+            --overwrite</pre>
+  </div>
+</div>
+
+<!-- ══ SECTION 22: FOLDER STRUCTURE FINAL ══ -->
+<div class="section" id="folder">
+  <div class="sec-header"><span class="sec-num">22</span><span class="sec-title">Final <em>Folder Structure</em> &amp; Layer Summary</span><span class="sec-line"></span></div>
+  <p class="sec-sub">This is the complete picture of where everything lives in a real production deployment. This is what you show an interviewer when they ask "how did you structure this project?"</p>
+
+  <table class="dtable" style="margin-bottom:24px">
+    <thead><tr><th>Layer</th><th>Storage Location</th><th>Write Mode</th><th>Who Writes</th><th>Who Reads</th><th>Retention</th></tr></thead>
+    <tbody>
+      <tr><td class="tag-b">Bronze</td><td>abfss://bronze/delta/</td><td>Append only</td><td>ADF Copy → Databricks converts to Delta</td><td>Silver notebooks</td><td>7 years (cold after 90d)</td></tr>
+      <tr><td class="tag-s">Silver</td><td>abfss://silver/</td><td>Delta MERGE (upsert)</td><td>Databricks Silver notebooks (ADF-triggered)</td><td>Gold notebooks, ML Engineer</td><td>3 years</td></tr>
+      <tr><td class="tag-g">Gold</td><td>abfss://gold/</td><td>Delta MERGE</td><td>Databricks Gold notebooks (ADF-triggered)</td><td>ADF Copy to Azure SQL</td><td>5 years</td></tr>
+      <tr><td class="tag-green">Serving</td><td>Azure SQL gold schema</td><td>TRUNCATE+INSERT (KPI) / Upsert (customer)</td><td>ADF Copy Activity</td><td>Power BI, ML API</td><td>2 years</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout gold">
+    <strong>What makes this production-grade:</strong><br>
+    ✓ Zero hardcoded credentials — everything from Key Vault<br>
+    ✓ Idempotent writes — Delta MERGE on every Silver/Gold table<br>
+    ✓ Audit trail — _ingestion_ts, _source_system, _pipeline_run_id on every Bronze row<br>
+    ✓ Schema evolution handled — mergeSchema:true on Bronze reads<br>
+    ✓ Data quality framework — DQ checks logged to Azure SQL before Gold writes<br>
+    ✓ Failure alerting — Azure Monitor + Logic Apps + Teams notification &lt; 5 min<br>
+    ✓ Version control — all ADF + Databricks code in GitHub, deployed via CI/CD<br>
+    ✓ Unity Catalog — all Delta tables registered, lineage tracked<br>
+    ✓ Streaming + Batch coexist — Event Hub stream writes same Bronze Delta as batch
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function sa(el){
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+}
+function cp(btn){
+  const pre=btn.closest('.code-wrap').querySelector('pre');
+  const txt=pre.innerText||pre.textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='COPIED!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='COPY';btn.classList.remove('ok')},2000);
+  }).catch(()=>{
+    const t=document.createElement('textarea');
+    t.value=txt;document.body.appendChild(t);t.select();
+    document.execCommand('copy');document.body.removeChild(t);
+    btn.textContent='COPIED!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='COPY';btn.classList.remove('ok')},2000);
+  });
+}
+// Scroll spy
+const allSections=document.querySelectorAll('.section[id]');
+const allLinks=document.querySelectorAll('.sb-link');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  allSections.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
+  allLinks.forEach(l=>{
+    l.classList.remove('active');
+    if(l.getAttribute('href')==='#'+cur)l.classList.add('active');
+  });
+},{passive:true});
+</script>
+</body>
+</html>

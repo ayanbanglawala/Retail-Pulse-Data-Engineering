@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailPulse Analytics Platform — Data Engineering Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg2: #f5f4f0;
+  --bg3: #eceae4;
+  --text: #1a1a18;
+  --muted: #5c5b55;
+  --hint: #9c9a92;
+  --border: rgba(0,0,0,0.10);
+  --border2: rgba(0,0,0,0.18);
+  --accent-blue: #185FA5;
+  --accent-teal: #0F6E56;
+  --accent-amber: #BA7517;
+  --accent-coral: #993C1D;
+  --accent-purple: #534AB7;
+  --accent-green: #3B6D11;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1a;
+    --bg2: #242422;
+    --bg3: #2c2c29;
+    --text: #e8e6df;
+    --muted: #a8a69f;
+    --hint: #6e6d68;
+    --border: rgba(255,255,255,0.09);
+    --border2: rgba(255,255,255,0.16);
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 0.5px solid var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 24px 20px 20px;
+  border-bottom: 0.5px solid var(--border);
+}
+.sidebar-brand-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--hint);
+  margin-bottom: 6px;
+}
+.sidebar-brand-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--text);
+  line-height: 1.2;
+}
+.sidebar-brand-name em { font-style: italic; color: var(--accent-blue); }
+
+.sidebar-nav {
+  padding: 16px 0;
+  flex: 1;
+}
+.nav-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--hint);
+  padding: 12px 20px 6px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.nav-link:hover { background: var(--bg3); color: var(--text); border-left-color: var(--border2); }
+.nav-link.active { color: var(--accent-blue); border-left-color: var(--accent-blue); background: rgba(24,95,165,0.07); font-weight: 500; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--border2); flex-shrink: 0;
+}
+.nav-link.active .nav-dot { background: var(--accent-blue); }
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 0.5px solid var(--border);
+  font-size: 11px;
+  color: var(--hint);
+  line-height: 1.5;
+}
+
+/* ── MAIN CONTENT ── */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 60px 64px 48px;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: 'RETAILPULSE';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: 'DM Serif Display', serif;
+  font-size: 120px;
+  color: var(--border);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: -4px;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1.5px;
+  background: var(--accent-blue);
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 400;
+  max-width: 640px;
+}
+.hero h1 em { font-style: italic; color: var(--accent-blue); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 580px;
+  margin-top: 16px;
+  line-height: 1.65;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.hero-tag {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border2);
+  background: var(--bg2);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.hero-tag.blue { background: rgba(24,95,165,0.08); border-color: rgba(24,95,165,0.25); color: var(--accent-blue); }
+.hero-tag.teal { background: rgba(15,110,86,0.08); border-color: rgba(15,110,86,0.25); color: var(--accent-teal); }
+.hero-tag.amber { background: rgba(186,117,23,0.08); border-color: rgba(186,117,23,0.25); color: var(--accent-amber); }
+
+/* ── SECTIONS ── */
+.content-section {
+  padding: 56px 64px;
+  border-bottom: 0.5px solid var(--border);
+}
+.content-section:last-child { border-bottom: none; }
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--hint);
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+}
+.section-line {
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+.prose {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+.prose strong { color: var(--text); font-weight: 500; }
+
+/* ── PROBLEM BLOCKS ── */
+.problem-block {
+  border-left: 2.5px solid var(--accent-coral);
+  padding: 16px 22px;
+  background: var(--bg2);
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 14px;
+}
+.problem-block.purple { border-left-color: var(--accent-purple); }
+.problem-block.amber { border-left-color: var(--accent-amber); }
+.problem-block.teal { border-left-color: var(--accent-teal); }
+.problem-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.problem-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  background: var(--bg2);
+  border-left: 2.5px solid var(--accent-blue);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 22px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.callout strong { color: var(--text); font-weight: 500; }
+.callout.teal { border-left-color: var(--accent-teal); }
+.callout.amber { border-left-color: var(--accent-amber); }
+.callout.green { border-left-color: var(--accent-green); }
+
+/* ── CARDS ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.card-icon { font-size: 20px; margin-bottom: 12px; }
+.card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.card-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── TECH PILLS ── */
+.tech-group { margin-bottom: 20px; }
+.tech-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--hint);
+  margin-bottom: 10px;
+}
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 0.5px solid var(--border2);
+  background: var(--bg2);
+  color: var(--text);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot-blue { background: #185FA5; }
+.dot-teal { background: #0F6E56; }
+.dot-amber { background: #BA7517; }
+.dot-coral { background: #993C1D; }
+.dot-purple { background: #534AB7; }
+.dot-gray { background: #888780; }
+
+/* ── TABLES ── */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+.data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+.data-table td {
+  padding: 10px 14px;
+  border: 0.5px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+.data-table tr:nth-child(even) td { background: var(--bg2); }
+.priority-high { color: var(--accent-coral); font-weight: 600; }
+.priority-med { color: var(--accent-amber); font-weight: 600; }
+
+/* ── PIPELINE BLOCKS ── */
+.pipeline {
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.pipeline-header {
+  padding: 16px 20px;
+  background: var(--bg2);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.pipeline-header:hover { background: var(--bg3); }
+.pipeline-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pipeline-name { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+.pipeline-chevron { color: var(--hint); font-size: 12px; transition: transform 0.2s; }
+.pipeline-chevron.open { transform: rotate(180deg); }
+
+.pipeline-body { display: none; padding: 20px; }
+.pipeline-body.open { display: block; }
+
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  position: relative;
+}
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 15px; top: 34px; bottom: -16px;
+  width: 0.5px;
+  background: var(--border2);
+}
+.step-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  font-size: 14px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.step-body { flex: 1; padding-top: 3px; }
+.step-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.step-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.6; }
+.step-flow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-teal);
+  background: rgba(15,110,86,0.07);
+  border: 0.5px solid rgba(15,110,86,0.2);
+  border-radius: 4px;
+  padding: 4px 10px;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.solution-bar {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-left: 2.5px solid var(--accent-blue);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.solution-bar strong { color: var(--accent-blue); font-weight: 600; }
+
+/* ── FILE SCHEMA CARDS ── */
+.file-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.file-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.file-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-teal);
+}
+.file-type-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  color: var(--muted);
+}
+.schema-block {
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.9;
+  background: var(--bg3);
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 0.5px solid var(--border);
+  color: var(--muted);
+}
+.col-pk { color: var(--accent-amber); }
+.col-fk { color: var(--accent-coral); }
+.col-type { color: var(--hint); }
+
+/* ── PROMPT SECTION ── */
+.prompt-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.prompt-card-header {
+  padding: 14px 20px;
+  background: var(--bg3);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.prompt-file-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-teal);
+  background: rgba(15,110,86,0.08);
+  border: 0.5px solid rgba(15,110,86,0.2);
+  border-radius: 4px;
+  padding: 3px 9px;
+}
+.prompt-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+.prompt-copy-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 0.5px solid var(--border2);
+  background: var(--bg2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.prompt-copy-btn:hover { background: var(--bg); color: var(--text); border-color: var(--accent-blue); }
+.prompt-copy-btn.copied { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+.prompt-body {
+  padding: 20px;
+}
+.prompt-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--bg3);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.prompt-text .kw { color: var(--accent-blue); font-weight: 500; }
+.prompt-text .val { color: var(--accent-amber); }
+.prompt-text .comment { color: var(--hint); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 0.5px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── MOBILE TOGGLE ── */
+.mobile-menu-btn {
+  display: none;
+  position: fixed;
+  top: 16px; left: 16px;
+  z-index: 200;
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .mobile-menu-btn { display: block; }
+  .hero, .content-section { padding: 40px 24px; }
+  .hero h1 { font-size: 36px; }
+  .hero::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<button class="mobile-menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<div class="layout">
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-label">Portfolio Project</div>
+    <div class="sidebar-brand-name">Retail<em>Pulse</em><br>Analytics</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Case Study</div>
+    <a class="nav-link active" href="#background" onclick="setActive(this)"><span class="nav-dot"></span>Company Background</a>
+    <a class="nav-link" href="#problem" onclick="setActive(this)"><span class="nav-dot"></span>Business Problem</a>
+    <a class="nav-link" href="#mandate" onclick="setActive(this)"><span class="nav-dot"></span>Project Mandate</a>
+    <a class="nav-link" href="#questions" onclick="setActive(this)"><span class="nav-dot"></span>Engineering Questions</a>
+
+    <div class="nav-section-label">Architecture</div>
+    <a class="nav-link" href="#techstack" onclick="setActive(this)"><span class="nav-dot"></span>Tech Stack</a>
+    <a class="nav-link" href="#requirements" onclick="setActive(this)"><span class="nav-dot"></span>Requirements</a>
+    <a class="nav-link" href="#sources" onclick="setActive(this)"><span class="nav-dot"></span>Source File Schemas</a>
+
+    <div class="nav-section-label">Pipeline Design</div>
+    <a class="nav-link" href="#pipelines" onclick="setActive(this)"><span class="nav-dot"></span>Pipeline Hierarchy</a>
+    <a class="nav-link" href="#medallion" onclick="setActive(this)"><span class="nav-dot"></span>Medallion Layers</a>
+
+    <div class="nav-section-label">Practice Data</div>
+    <a class="nav-link" href="#csvprompts" onclick="setActive(this)"><span class="nav-dot"></span>ChatGPT CSV Prompts</a>
+  </nav>
+  <div class="sidebar-footer">
+    1.5 Years Experience Level<br>
+    Azure · ADF · Databricks · PySpark
+  </div>
+</aside>
+
+<!-- ════ MAIN CONTENT ════ -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Enterprise Data Engineering · Portfolio Project</div>
+  <h1>RetailPulse <em>Analytics</em> Platform</h1>
+  <p class="hero-sub">A production-grade, end-to-end Azure Data Engineering project simulating a real enterprise retail analytics system. Multi-source ingestion, Medallion Architecture, ADF orchestration, Databricks PySpark transformation, Key Vault security, and Gold-layer serving to Power BI.</p>
+  <div class="hero-tags">
+    <span class="hero-tag blue">1.5 Yrs Experience Level</span>
+    <span class="hero-tag teal">Medallion Architecture</span>
+    <span class="hero-tag amber">ADF + Databricks</span>
+    <span class="hero-tag">Azure Data Lake Gen2</span>
+    <span class="hero-tag">Delta Lake</span>
+    <span class="hero-tag">PySpark</span>
+    <span class="hero-tag">Key Vault</span>
+    <span class="hero-tag">Event Hub</span>
+    <span class="hero-tag">Azure SQL</span>
+    <span class="hero-tag">CI/CD GitHub</span>
+  </div>
+</div>
+
+<!-- ════ SECTION 1: COMPANY BACKGROUND ════ -->
+<div class="content-section" id="background">
+  <div class="section-eyebrow">
+    <span class="section-num">01</span>
+    <span class="section-title">Company Background</span>
+    <span class="section-line"></span>
+  </div>
+
+  <p class="prose"><strong>RetailPulse Pvt. Ltd.</strong> is a mid-sized omnichannel retail company operating across <strong>India, UAE, and Singapore</strong>. They run a network of 120+ physical stores, a growing e-commerce platform, and a B2B wholesale arm. The company generates approximately <strong>₹3,200 crore in annual revenue</strong> with plans to expand to Southeast Asia within 18 months.</p>
+
+  <p class="prose">RetailPulse sells across 5 product categories: Electronics, Fashion, Home Decor, Grocery, and Personal Care. Their customer base spans retail consumers (B2C), small business owners (B2B), and corporate bulk buyers across three countries.</p>
+
+  <p class="prose">Operationally, the company uses <strong>SAP S/4HANA</strong> as their ERP, <strong>Salesforce</strong> as their CRM, a homegrown e-commerce platform on AWS, and a <strong>Loyalty Management System (LMS)</strong> built on PostgreSQL. Each system operates in complete isolation — <strong>there is no unified analytics layer</strong>. The analytics team of 6 people spends 4–5 days every month just collecting and aligning data before any analysis begins.</p>
+
+  <div class="card-grid" style="margin-top: 24px;">
+    <div class="card"><div class="card-icon">🏪</div><div class="card-title">120+ Physical Stores</div><div class="card-body">India (96), UAE (18), Singapore (8). Each store has POS terminals feeding real-time transaction events.</div></div>
+    <div class="card"><div class="card-icon">🌐</div><div class="card-title">E-Commerce Platform</div><div class="card-body">AWS-hosted. Generates ~200 clickstream log files/day. Session data, cart abandonment, conversion events.</div></div>
+    <div class="card"><div class="card-icon">🏢</div><div class="card-title">B2B Wholesale Arm</div><div class="card-body">Bulk orders from 3,000+ registered business customers. Different pricing tiers, credit terms, invoicing cycles.</div></div>
+    <div class="card"><div class="card-icon">⭐</div><div class="card-title">Loyalty Program</div><div class="card-body">4.2M enrolled members. Points earn/redeem/expire events tracked in PostgreSQL LMS. Tier system: Gold/Silver/Bronze.</div></div>
+  </div>
+</div>
+
+<!-- ════ SECTION 2: BUSINESS PROBLEM ════ -->
+<div class="content-section" id="problem">
+  <div class="section-eyebrow">
+    <span class="section-num">02</span>
+    <span class="section-title">The Business Problem</span>
+    <span class="section-line"></span>
+  </div>
+
+  <p class="prose">The leadership team is entering their <strong>Q4 planning cycle</strong> — the most revenue-critical quarter. The CRO, Chief Supply Chain Officer, and CMO have all raised serious concerns about the company's <strong>inability to make data-driven decisions at the speed of business.</strong></p>
+
+  <div class="problem-block">
+    <div class="problem-title">Problem 1 — No Single Source of Truth</div>
+    <div class="problem-desc">Sales data lives in SAP. Customer data lives in Salesforce. Web behavior data is in AWS S3 logs. Loyalty points are in PostgreSQL. Inventory is in SAP WMS. No single report can combine all of these. The analytics team spends 4–5 days each month just collecting and aligning data before any analysis can begin. Decisions are made on stale, incomplete data.</div>
+  </div>
+
+  <div class="problem-block">
+    <div class="problem-title">Problem 2 — Stale Inventory Intelligence</div>
+    <div class="problem-desc">The Supply Chain team makes restocking decisions based on reports that are 3–5 days old. During peak events like Diwali, Eid, or Mega Sale weekends, this lag causes stockouts on fast-moving SKUs and excess inventory on slow ones — costing the company an estimated <strong>₹180 crore in lost revenue and holding costs annually.</strong></div>
+  </div>
+
+  <div class="problem-block">
+    <div class="problem-title">Problem 3 — Customer Segmentation is Manual</div>
+    <div class="problem-desc">The CRM team manually segments customers into buckets (High Value, At-Risk, Lapsed) using Excel, once per quarter. There is no automated RFM (Recency-Frequency-Monetary) scoring. Personalization campaigns are therefore generic, underperforming, and late. Churn prediction does not exist. The Loyalty team has no idea who is about to reach Gold tier.</div>
+  </div>
+
+  <div class="problem-block">
+    <div class="problem-title">Problem 4 — No Channel Attribution</div>
+    <div class="problem-desc">When a customer sees an Instagram ad, browses the website, visits a store, and purchases on the app — there is no way to track this journey. Marketing spends ₹45 crore/year on campaigns but cannot distinguish which channels drive actual revenue vs. which ones are wasted spend. Every campaign ROI calculation is guesswork.</div>
+  </div>
+
+  <div class="problem-block">
+    <div class="problem-title">Problem 5 — Compliance and Audit Risk</div>
+    <div class="problem-desc">RetailPulse's auditors flagged that transaction data modifications are not tracked with lineage. If an SAP record is corrected, there is no history of what changed, when, and by whom. SEBI reporting and GST compliance both require audit trails. The current architecture has zero data versioning capability — a serious regulatory risk.</div>
+  </div>
+</div>
+
+<!-- ════ SECTION 3: MANDATE ════ -->
+<div class="content-section" id="mandate">
+  <div class="section-eyebrow">
+    <span class="section-num">03</span>
+    <span class="section-title">Project Mandate</span>
+    <span class="section-line"></span>
+  </div>
+
+  <p class="prose">In January 2025, the RetailPulse board approved a <strong>₹12 crore investment</strong> in building a centralized Azure-based Data Platform. The mandate: ingest all operational data, process it through a governed Medallion Architecture, and serve curated, trustworthy data to BI tools, ML models, and operational dashboards — <strong>within 6 months.</strong></p>
+
+  <div class="callout">
+    <strong>Your Role:</strong> You are the Data Engineer on this project, working under a Lead Architect and alongside a Data Analyst and ML Engineer. You are responsible for designing and implementing the ingestion pipelines (ADF), transformation logic (Databricks PySpark), storage architecture (ADLS Gen2 Delta Lake), security layer (Key Vault), monitoring (Azure Monitor + Logic Apps), and the Gold serving layer (Azure SQL → Power BI). You own pipeline reliability, incremental loading logic, schema evolution handling, and CI/CD deployment.
+  </div>
+</div>
+
+<!-- ════ SECTION 4: ENGINEERING QUESTIONS ════ -->
+<div class="content-section" id="questions">
+  <div class="section-eyebrow">
+    <span class="section-num">04</span>
+    <span class="section-title">Engineering Questions You Must Answer</span>
+    <span class="section-line"></span>
+  </div>
+
+  <p class="prose">These are the real questions that come up in enterprise data engineering projects. Your design decisions must answer all of these — this is what separates a junior engineer from a 1.5-year experienced one.</p>
+
+  <div class="problem-block purple"><div class="problem-title">Q1 — Incremental Loading from SAP Oracle</div><div class="problem-desc">SAP tables have millions of rows. Full loads are not feasible. How do you identify changed records since the last run? What column do you use as watermark? What if there's no reliable updated_at timestamp? How do you handle late-arriving records?</div></div>
+  <div class="problem-block purple"><div class="problem-title">Q2 — Pipeline Failure at 3 AM</div><div class="problem-desc">The pipeline runs at 1 AM and fails at step 4 of 9. When re-run at 3 AM, does it create duplicate records? How do you ensure idempotency? How does the on-call engineer get alerted? What's the recovery playbook?</div></div>
+  <div class="problem-block purple"><div class="problem-title">Q3 — Schema Changes in Source Systems</div><div class="problem-desc">SAP releases a patch adding 3 new columns to the VBRP billing items table. Your Bronze layer pipeline breaks. How does your pipeline detect and handle this without full human intervention? How do you prevent downstream Silver/Gold failures?</div></div>
+  <div class="problem-block purple"><div class="problem-title">Q4 — Secrets Management Across 6 Systems</div><div class="problem-desc">You have connection strings for SAP Oracle, Salesforce API keys, PostgreSQL passwords, Event Hub connection strings, and Azure SQL credentials. Where do you store them? How do ADF and Databricks access them at runtime? What happens when a secret is rotated?</div></div>
+  <div class="problem-block purple"><div class="problem-title">Q5 — RFM Scoring Without Breaking Silver Contract</div><div class="problem-desc">ML Engineer needs RFM scores updated daily. Marketing team needs historical RFM trend preserved. How do you design the Gold layer so both consumers get what they need — without duplicating data or creating two separate pipelines?</div></div>
+  <div class="problem-block purple"><div class="problem-title">Q6 — Near Real-Time Inventory from Batch Architecture</div><div class="problem-desc">Supply Chain dashboard needs inventory levels every 30 minutes during business hours. Your main Databricks batch jobs run once a day. What architecture change do you propose? What Azure service handles the streaming layer? How do batch and stream writes coexist on the same Delta table?</div></div>
+</div>
+
+<!-- ════ SECTION 5: TECH STACK ════ -->
+<div class="content-section" id="techstack">
+  <div class="section-eyebrow">
+    <span class="section-num">05</span>
+    <span class="section-title">Technology Stack</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="card-grid" style="margin-bottom: 32px;">
+    <div class="card"><div class="card-icon">📦</div><div class="card-title">ADLS Gen2</div><div class="card-body">Bronze / Silver / Gold Delta Lake zones. Hierarchical namespace. ACL-based access per zone. Lifecycle management for cold archival after 90 days.</div></div>
+    <div class="card"><div class="card-icon">🔁</div><div class="card-title">Azure Data Factory</div><div class="card-body">Orchestration backbone. 5+ pipelines. Copy Activities, Lookup, ForEach, If-Condition, Databricks Notebook Activity, Stored Procedure. ADF orchestrates — never transforms.</div></div>
+    <div class="card"><div class="card-icon">⚡</div><div class="card-title">Azure Databricks</div><div class="card-body">PySpark transformation engine. Delta Lake ACID writes. Unity Catalog governance. Structured Streaming for POS events. Bronze→Silver→Gold notebooks.</div></div>
+    <div class="card"><div class="card-icon">🗃️</div><div class="card-title">Azure SQL Database</div><div class="card-body">Gold serving layer for Power BI. Watermark control tables. Incident log tables. Stored procedures for watermark updates. DirectQuery + Import mode refresh.</div></div>
+    <div class="card"><div class="card-icon">🔐</div><div class="card-title">Azure Key Vault</div><div class="card-body">All secrets centralized here. ADF Linked Services reference KV at runtime. Databricks uses Secret Scope backed by KV. Zero hardcoded credentials anywhere.</div></div>
+    <div class="card"><div class="card-icon">📡</div><div class="card-title">Azure Event Hub</div><div class="card-body">Streaming ingestion for real-time POS events. Databricks Structured Streaming consumer. 4 partitions. Exactly-once semantics via Delta Lake checkpointing.</div></div>
+    <div class="card"><div class="card-icon">🚨</div><div class="card-title">Azure Monitor + Logic Apps</div><div class="card-body">Alert rules on pipeline failures. Logic Apps send Teams notifications with run context. Incident logging to Azure SQL. KQL dashboards in Log Analytics.</div></div>
+    <div class="card"><div class="card-icon">🐙</div><div class="card-title">GitHub CI/CD</div><div class="card-body">ADF ARM templates version-controlled. Databricks notebooks in repo. GitHub Actions deploys DEV → UAT → PROD using service principal auth. No manual exports.</div></div>
+  </div>
+
+  <div class="tech-group">
+    <div class="tech-group-label">Ingestion Layer</div>
+    <div class="tech-pills">
+      <span class="tech-pill"><span class="dot dot-blue"></span>ADF Copy Activity</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Watermark Pattern</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Oracle Connector (SAP)</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Salesforce REST Connector</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>PostgreSQL Connector</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Event Hub Streaming</span>
+      <span class="tech-pill"><span class="dot dot-blue"></span>Self-Hosted IR</span>
+    </div>
+  </div>
+  <div class="tech-group">
+    <div class="tech-group-label">Transformation Layer</div>
+    <div class="tech-pills">
+      <span class="tech-pill"><span class="dot dot-teal"></span>PySpark DataFrames</span>
+      <span class="tech-pill"><span class="dot dot-teal"></span>Delta Lake (ACID)</span>
+      <span class="tech-pill"><span class="dot dot-teal"></span>Delta MERGE Upsert</span>
+      <span class="tech-pill"><span class="dot dot-teal"></span>Window Functions</span>
+      <span class="tech-pill"><span class="dot dot-teal"></span>Custom UDFs</span>
+      <span class="tech-pill"><span class="dot dot-teal"></span>Structured Streaming</span>
+      <span class="tech-pill"><span class="dot dot-teal"></span>Data Quality Checks</span>
+    </div>
+  </div>
+  <div class="tech-group">
+    <div class="tech-group-label">Orchestration</div>
+    <div class="tech-pills">
+      <span class="tech-pill"><span class="dot dot-amber"></span>ADF Schedule Trigger</span>
+      <span class="tech-pill"><span class="dot dot-amber"></span>Tumbling Window Trigger</span>
+      <span class="tech-pill"><span class="dot dot-amber"></span>Event-Based Trigger</span>
+      <span class="tech-pill"><span class="dot dot-amber"></span>ForEach + Variables</span>
+      <span class="tech-pill"><span class="dot dot-amber"></span>If Condition Activity</span>
+      <span class="tech-pill"><span class="dot dot-amber"></span>Databricks Notebook Activity</span>
+    </div>
+  </div>
+  <div class="tech-group">
+    <div class="tech-group-label">Security &amp; Governance</div>
+    <div class="tech-pills">
+      <span class="tech-pill"><span class="dot dot-coral"></span>Key Vault</span>
+      <span class="tech-pill"><span class="dot dot-coral"></span>Managed Identity</span>
+      <span class="tech-pill"><span class="dot dot-coral"></span>Databricks Secret Scope</span>
+      <span class="tech-pill"><span class="dot dot-coral"></span>ADLS ACL / RBAC</span>
+      <span class="tech-pill"><span class="dot dot-coral"></span>Unity Catalog</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SECTION 6: REQUIREMENTS ════ -->
+<div class="content-section" id="requirements">
+  <div class="section-eyebrow">
+    <span class="section-num">06</span>
+    <span class="section-title">Requirements</span>
+    <span class="section-line"></span>
+  </div>
+
+  <h3 style="font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 16px;">Functional Requirements</h3>
+  <table class="data-table" style="margin-bottom: 36px;">
+    <thead>
+      <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>FR-01</td><td>Ingest daily transaction data from SAP Oracle (VBRK, VBRP tables) incrementally using watermark-based loading</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-02</td><td>Ingest customer master data from Salesforce CRM via REST API, handling pagination and rate limits</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-03</td><td>Ingest loyalty events from on-prem PostgreSQL via Self-Hosted Integration Runtime</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-04</td><td>Ingest real-time POS events from Azure Event Hub via Databricks Structured Streaming</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-05</td><td>Land all raw data in Bronze (ADLS Gen2 Delta) with audit columns: ingestion_ts, source_system, pipeline_run_id</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-06</td><td>Bronze → Silver: deduplicate, standardize types, null handling, referential integrity checks</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-07</td><td>Silver → Gold: RFM customer scoring table updated daily</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-08</td><td>Silver → Gold: Inventory intelligence table with SKU-level stock status (updated every 30 min)</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-09</td><td>Silver → Gold: Sales KPI aggregates by store, region, category (daily/weekly/monthly)</td><td class="priority-med">Medium</td></tr>
+      <tr><td>FR-10</td><td>Publish Gold tables to Azure SQL for Power BI consumption</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-11</td><td>All Silver and Gold writes must use Delta MERGE for idempotency</td><td class="priority-high">High</td></tr>
+      <tr><td>FR-12</td><td>All credentials stored in Key Vault; zero hardcoded secrets anywhere in code or pipeline config</td><td class="priority-high">High</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 16px;">Non-Functional Requirements</h3>
+  <table class="data-table" style="margin-bottom: 36px;">
+    <thead>
+      <tr><th>ID</th><th>NFR</th><th>Target SLA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>NFR-01</td><td>Daily batch pipeline completes before 6:30 AM IST (business users begin at 9 AM)</td><td>≤ 5.5 hrs total</td></tr>
+      <tr><td>NFR-02</td><td>Pipeline failure triggers alert to on-call engineer</td><td>&lt; 5 min MTTA</td></tr>
+      <tr><td>NFR-03</td><td>Re-running any pipeline on same date must not create duplicates</td><td>100% idempotent</td></tr>
+      <tr><td>NFR-04</td><td>Bronze layer retains raw data for 7 years (compliance)</td><td>Cold tier after 90 days</td></tr>
+      <tr><td>NFR-05</td><td>Schema evolution in source must not cause pipeline crash</td><td>Auto-detect, log, fail gracefully</td></tr>
+      <tr><td>NFR-06</td><td>All pipeline code version-controlled and deployable via CI/CD</td><td>Git-based; no manual exports</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 16px;">Data Sources</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>Source</th><th>System</th><th>Load Type</th><th>Frequency</th><th>Volume / Day</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sales Transactions</td><td>SAP Oracle (VBRK/VBRP)</td><td>Incremental</td><td>Daily 1 AM</td><td>~400K rows</td></tr>
+      <tr><td>Customer Master</td><td>Salesforce REST API</td><td>Incremental (delta)</td><td>Daily 2 AM</td><td>~15K changed records</td></tr>
+      <tr><td>Loyalty Events</td><td>On-prem PostgreSQL</td><td>Incremental</td><td>Daily 2:30 AM</td><td>~90K rows</td></tr>
+      <tr><td>Product / SKU Catalog</td><td>SAP Oracle (MARA/MAKT)</td><td>Full (small table)</td><td>Weekly Sunday</td><td>~18K rows</td></tr>
+      <tr><td>Store Master</td><td>Azure SQL (Ops DB)</td><td>Full (small table)</td><td>Weekly Sunday</td><td>~130 rows</td></tr>
+      <tr><td>POS Events</td><td>Azure Event Hub</td><td>Streaming</td><td>Continuous</td><td>~12K events/hr peak</td></tr>
+      <tr><td>Web Clickstream</td><td>ADLS Gen2 (from AWS S3)</td><td>File Append</td><td>Hourly</td><td>~200 files/day</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════ SECTION 7: SOURCE FILE SCHEMAS ════ -->
+<div class="content-section" id="sources">
+  <div class="section-eyebrow">
+    <span class="section-num">07</span>
+    <span class="section-title">Source File Schemas</span>
+    <span class="section-line"></span>
+  </div>
+  <p class="prose">These are the exact schemas for the local CSV/JSON files you'll create to simulate enterprise source systems. Columns marked in <span style="color:var(--accent-amber); font-weight:600;">amber</span> are primary keys, <span style="color:var(--accent-coral);font-weight:600;">coral</span> are foreign keys, and <span style="color:var(--hint);">gray</span> shows data types.</p>
+
+  <div class="file-card">
+    <div class="file-header">
+      <span class="file-name">sales_transactions.csv</span>
+      <span class="file-type-badge">CSV · SAP VBRK+VBRP · ~400K rows/day</span>
+    </div>
+    <div class="schema-block"><span class="col-pk">billing_doc_id</span>   <span class="col-type">STRING (PK)</span>
+<span class="col-pk">billing_item_id</span>  <span class="col-type">STRING (PK composite)</span>
+<span class="col-fk">customer_id</span>      <span class="col-type">STRING (FK → customer_master)</span>
+<span class="col-fk">product_id</span>       <span class="col-type">STRING (FK → product_catalog)</span>
+<span class="col-fk">store_id</span>         <span class="col-type">STRING (FK → store_master)</span>
+billing_date      <span class="col-type">DATE (YYYY-MM-DD)</span>
+billing_type      <span class="col-type">STRING  — F2=Standard | RE=Return | G2=Credit Note</span>
+quantity          <span class="col-type">DECIMAL(10,3)</span>
+unit_price        <span class="col-type">DECIMAL(12,2)</span>
+net_amount        <span class="col-type">DECIMAL(14,2)</span>
+tax_amount        <span class="col-type">DECIMAL(12,2)</span>
+currency          <span class="col-type">STRING  — INR | AED | SGD</span>
+channel           <span class="col-type">STRING  — STORE | ECOMM | B2B | APP</span>
+payment_method    <span class="col-type">STRING  — CASH | CARD | UPI | CREDIT</span>
+region            <span class="col-type">STRING  — NORTH | SOUTH | WEST | EAST | UAE | SG</span>
+updated_at        <span class="col-type">TIMESTAMP  ← watermark column</span></div>
+  </div>
+
+  <div class="file-card">
+    <div class="file-header">
+      <span class="file-name">customer_master.json</span>
+      <span class="file-type-badge">JSON Array · Salesforce CRM Export</span>
+    </div>
+    <div class="schema-block"><span class="col-pk">customer_id</span>       <span class="col-type">STRING (PK)</span>
+salesforce_id      <span class="col-type">STRING (Salesforce record ID)</span>
+full_name          <span class="col-type">STRING</span>
+email              <span class="col-type">STRING</span>
+phone              <span class="col-type">STRING</span>
+city               <span class="col-type">STRING</span>
+state              <span class="col-type">STRING</span>
+country            <span class="col-type">STRING</span>
+registration_date  <span class="col-type">DATE</span>
+segment            <span class="col-type">STRING  — PREMIUM | REGULAR | B2B</span>
+preferred_channel  <span class="col-type">STRING  — STORE | APP | WEBSITE</span>
+loyalty_tier       <span class="col-type">STRING  — GOLD | SILVER | BRONZE | NONE</span>
+last_modified      <span class="col-type">TIMESTAMP  ← watermark column</span></div>
+  </div>
+
+  <div class="file-card">
+    <div class="file-header">
+      <span class="file-name">loyalty_events.csv</span>
+      <span class="file-type-badge">CSV · PostgreSQL LMS Export</span>
+    </div>
+    <div class="schema-block"><span class="col-pk">event_id</span>          <span class="col-type">STRING (PK — UUID)</span>
+<span class="col-fk">customer_id</span>       <span class="col-type">STRING (FK)</span>
+event_type         <span class="col-type">STRING  — EARN | REDEEM | EXPIRE | BONUS</span>
+points_delta       <span class="col-type">INT  (positive=earn, negative=redeem/expire)</span>
+balance_after      <span class="col-type">INT</span>
+event_ts           <span class="col-type">TIMESTAMP</span>
+<span class="col-fk">transaction_ref</span>   <span class="col-type">STRING (FK → billing_doc_id, nullable)</span>
+campaign_id        <span class="col-type">STRING (nullable)</span>
+created_at         <span class="col-type">TIMESTAMP  ← watermark column</span></div>
+  </div>
+
+  <div class="file-card">
+    <div class="file-header">
+      <span class="file-name">product_catalog.csv</span>
+      <span class="file-type-badge">CSV · SAP MARA/MAKT tables · ~18K rows</span>
+    </div>
+    <div class="schema-block"><span class="col-pk">product_id</span>       <span class="col-type">STRING (PK — SAP Material Number)</span>
+product_name      <span class="col-type">STRING</span>
+category_l1       <span class="col-type">STRING  — Electronics | Fashion | Home Decor | Grocery | Personal Care</span>
+category_l2       <span class="col-type">STRING</span>
+brand             <span class="col-type">STRING</span>
+unit_of_measure   <span class="col-type">STRING  — EA | KG | LTR | PKT</span>
+cost_price        <span class="col-type">DECIMAL(12,2)</span>
+mrp               <span class="col-type">DECIMAL(12,2)</span>
+is_active         <span class="col-type">BOOLEAN</span>
+launch_date       <span class="col-type">DATE</span></div>
+  </div>
+
+  <div class="file-card">
+    <div class="file-header">
+      <span class="file-name">store_master.csv</span>
+      <span class="file-type-badge">CSV · Azure SQL Ops DB · ~130 rows</span>
+    </div>
+    <div class="schema-block"><span class="col-pk">store_id</span>         <span class="col-type">STRING (PK)</span>
+store_name        <span class="col-type">STRING</span>
+store_type        <span class="col-type">STRING  — FLAGSHIP | STANDARD | EXPRESS | OUTLET</span>
+city              <span class="col-type">STRING</span>
+state             <span class="col-type">STRING</span>
+country           <span class="col-type">STRING  — IND | UAE | SGP</span>
+region            <span class="col-type">STRING</span>
+open_date         <span class="col-type">DATE</span>
+is_active         <span class="col-type">BOOLEAN</span>
+area_sqft         <span class="col-type">INT</span></div>
+  </div>
+</div>
+
+<!-- ════ SECTION 8: PIPELINE DESIGN ════ -->
+<div class="content-section" id="pipelines">
+  <div class="section-eyebrow">
+    <span class="section-num">08</span>
+    <span class="section-title">Pipeline Hierarchy</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="callout">
+    <strong>Design Rule:</strong> ADF is the conductor — it moves, triggers, and monitors. Databricks is the transformer — it processes, cleans, and enriches. These two never overlap. Key Vault is always the secrets source. Click any pipeline to expand the activity hierarchy.
+  </div>
+
+  <!-- PL-01 -->
+  <div class="pipeline">
+    <div class="pipeline-header" onclick="togglePipeline('pl1')">
+      <span class="pipeline-badge">PL-01</span>
+      <span class="pipeline-name">Master Orchestrator Pipeline</span>
+      <span class="pipeline-chevron" id="chev-pl1">▼</span>
+    </div>
+    <div class="pipeline-body" id="body-pl1">
+      <div class="step"><div class="step-icon">🔍</div><div class="step-body"><div class="step-title">Lookup Activity — Get Watermark Config</div><div class="step-desc">Queries watermark_control table in Azure SQL. Returns last_loaded_ts for each source system.</div></div></div>
+      <div class="step"><div class="step-icon">🔁</div><div class="step-body"><div class="step-title">ForEach Activity — Iterate Over Sources</div><div class="step-desc">Loops over source configs (SAP, Salesforce, PostgreSQL). Triggers corresponding ingestion sub-pipeline (PL-02 to PL-04) passing watermark as parameter.</div></div></div>
+      <div class="step"><div class="step-icon">⚖️</div><div class="step-body"><div class="step-title">If Condition — Ingestion Success Gate</div><div class="step-desc">If any ingestion pipeline failed → trigger Logic App alert (PL-05). If all succeeded → proceed to transformation.</div></div></div>
+      <div class="step"><div class="step-icon">⚡</div><div class="step-body"><div class="step-title">Databricks Notebook Activity — Bronze → Silver</div><div class="step-desc">Triggers PySpark notebook. Passes run_date as parameter. Dedup, type casting, null handling, referential integrity checks, Delta MERGE writes.</div></div></div>
+      <div class="step"><div class="step-icon">⚡</div><div class="step-body"><div class="step-title">Databricks Notebook Activity — Silver → Gold (Parallel)</div><div class="step-desc">Triggers RFM scoring, Sales KPI, and Channel Attribution notebooks in parallel using ADF parallel execution on ForEach.</div></div></div>
+      <div class="step"><div class="step-icon">📤</div><div class="step-body"><div class="step-title">Copy Activity — Gold Delta → Azure SQL Serving Tables</div><div class="step-desc">Copies final Gold Delta tables from ADLS Gen2 to Azure SQL for Power BI. Uses TRUNCATE + INSERT for KPI tables. Upsert for customer Gold tables.</div><span class="step-flow">adls://gold/rfm/ → Azure SQL: gold_rfm_scores</span></div></div>
+      <div class="step"><div class="step-icon">🔄</div><div class="step-body"><div class="step-title">Stored Procedure Activity — Update Watermarks</div><div class="step-desc">Calls Azure SQL stored procedure sp_update_watermarks. Updates last_loaded_ts for each source. Only runs after full success.</div></div></div>
+      <div class="solution-bar"><strong>High Level:</strong> Scheduled daily at 1 AM IST → reads watermarks from Azure SQL → loops over 3 batch sources → ingests raw to Bronze (ADLS Gen2) → triggers Databricks Bronze→Silver notebook → triggers Databricks Silver→Gold notebooks in parallel → copies Gold to Azure SQL → updates watermarks → Logic App fires on any failure.</div>
+    </div>
+  </div>
+
+  <!-- PL-02 -->
+  <div class="pipeline">
+    <div class="pipeline-header" onclick="togglePipeline('pl2')">
+      <span class="pipeline-badge">PL-02</span>
+      <span class="pipeline-name">SAP Sales Ingestion Pipeline (Oracle → Bronze)</span>
+      <span class="pipeline-chevron" id="chev-pl2">▼</span>
+    </div>
+    <div class="pipeline-body" id="body-pl2">
+      <div class="step"><div class="step-icon">🔑</div><div class="step-body"><div class="step-title">Key Vault Reference — SAP Oracle Credentials</div><div class="step-desc">ADF Linked Service fetches Oracle JDBC connection string from Key Vault at runtime via Managed Identity. Zero hardcoded credentials.</div></div></div>
+      <div class="step"><div class="step-icon">📋</div><div class="step-body"><div class="step-title">Copy Activity — Oracle (VBRK JOIN VBRP) → ADLS Bronze</div><div class="step-desc">Source query: SELECT * FROM VBRK JOIN VBRP WHERE updated_at &gt; @watermark AND updated_at &lt;= @run_ts. Sink: Bronze partition folder partitioned by run_date. Format: Parquet.</div><span class="step-flow">SAP Oracle VBRK JOIN VBRP → adls://bronze/sales/dt=YYYY-MM-DD/</span></div></div>
+      <div class="step"><div class="step-icon">🔢</div><div class="step-body"><div class="step-title">Set Variable — Capture Row Count</div><div class="step-desc">Stores rows_copied from Copy Activity output into pipeline variable for downstream validation.</div></div></div>
+      <div class="step"><div class="step-icon">⚖️</div><div class="step-body"><div class="step-title">If Condition — Zero-Row &amp; Volume Anomaly Check</div><div class="step-desc">rows == 0 → log warning, skip downstream. rows &gt; 600K (1.5x expected) → log anomaly alert to Log Analytics. Both continue without failing pipeline.</div></div></div>
+      <div class="solution-bar"><strong>High Level:</strong> Connect to SAP Oracle via Self-Hosted IR with credentials from Key Vault → watermark-filtered SQL query on VBRK JOIN VBRP → write Parquet to ADLS Gen2 Bronze partitioned by run date → validate row count → return control to master orchestrator.</div>
+    </div>
+  </div>
+
+  <!-- PL-03 -->
+  <div class="pipeline">
+    <div class="pipeline-header" onclick="togglePipeline('pl3')">
+      <span class="pipeline-badge">PL-03</span>
+      <span class="pipeline-name">Salesforce Customer Ingestion Pipeline</span>
+      <span class="pipeline-chevron" id="chev-pl3">▼</span>
+    </div>
+    <div class="pipeline-body" id="body-pl3">
+      <div class="step"><div class="step-icon">🌐</div><div class="step-body"><div class="step-title">Web Activity — Salesforce OAuth2 Token Refresh</div><div class="step-desc">Calls Salesforce token endpoint using client_id + client_secret from Key Vault. Fresh access token stored in pipeline variable for use in Copy Activity.</div></div></div>
+      <div class="step"><div class="step-icon">📋</div><div class="step-body"><div class="step-title">Copy Activity — Salesforce API (SOQL) → ADLS Bronze</div><div class="step-desc">SOQL: SELECT all fields FROM Contact WHERE LastModifiedDate &gt; @watermark. ADF handles Salesforce pagination automatically. Sink: JSON lines format in bronze/customers/.</div><span class="step-flow">Salesforce REST API (SOQL) → adls://bronze/customers/dt=YYYY-MM-DD/</span></div></div>
+      <div class="step"><div class="step-icon">🔁</div><div class="step-body"><div class="step-title">ForEach — Paginated Batch Handling</div><div class="step-desc">If changed_records &gt; 10K, splits into 5K batches. Each iteration is a separate Copy Activity call with OFFSET. Implements exponential backoff on HTTP 429 (rate limit) responses.</div></div></div>
+      <div class="solution-bar"><strong>High Level:</strong> Refresh Salesforce OAuth token → SOQL query with LastModifiedDate watermark filter → write JSON Lines to ADLS Bronze → handle pagination and API rate limits via batched ForEach with retry.</div>
+    </div>
+  </div>
+
+  <!-- PL-04 -->
+  <div class="pipeline">
+    <div class="pipeline-header" onclick="togglePipeline('pl4')">
+      <span class="pipeline-badge">PL-04</span>
+      <span class="pipeline-name">Streaming POS Events Pipeline (Event Hub → Bronze)</span>
+      <span class="pipeline-chevron" id="chev-pl4">▼</span>
+    </div>
+    <div class="pipeline-body" id="body-pl4">
+      <div class="step"><div class="step-icon">📡</div><div class="step-body"><div class="step-title">Databricks Structured Streaming — Event Hub Consumer</div><div class="step-desc">Databricks notebook reads from Event Hub using connection string from Secret Scope (backed by Key Vault). Reads all 4 partitions. Always-on streaming job.</div></div></div>
+      <div class="step"><div class="step-icon">🔄</div><div class="step-body"><div class="step-title">PySpark — Parse JSON, Explode Items Array, Schema Validation</div><div class="step-desc">Parses nested JSON message. Explodes items array (one row per item sold). Validates against expected schema. Malformed messages go to dead-letter path in ADLS.</div></div></div>
+      <div class="step"><div class="step-icon">💾</div><div class="step-body"><div class="step-title">Delta Lake Streaming Write — Bronze Streaming Layer</div><div class="step-desc">writeStream with trigger(processingTime="30 minutes"). Checkpoint in ADLS for fault tolerance. Exactly-once via Delta Lake. Partitioned by event_date + store_region.</div><span class="step-flow">Event Hub → Databricks Streaming → adls://bronze/pos_stream/dt=YYYY-MM-DD/</span></div></div>
+      <div class="step"><div class="step-icon">⏱️</div><div class="step-body"><div class="step-title">ADF Tumbling Window Trigger → Inventory Aggregation Notebook</div><div class="step-desc">ADF Tumbling Window trigger fires every 30 minutes (8 AM – 10 PM window). Each trigger runs Databricks notebook that reads last 30-min streaming Bronze data and MERGE-updates Gold inventory table.</div></div></div>
+      <div class="solution-bar"><strong>High Level:</strong> POS terminals → Azure Event Hub → Databricks Structured Streaming reads continuously → writes Bronze Delta (30-min micro-batches) → ADF Tumbling Window fires every 30 min → Databricks aggregates inventory depletion → updates Gold inventory table → Power BI supply chain dashboard auto-refreshes.</div>
+    </div>
+  </div>
+
+  <!-- PL-05 -->
+  <div class="pipeline">
+    <div class="pipeline-header" onclick="togglePipeline('pl5')">
+      <span class="pipeline-badge">PL-05</span>
+      <span class="pipeline-name">Failure Alerting &amp; Monitoring Pipeline</span>
+      <span class="pipeline-chevron" id="chev-pl5">▼</span>
+    </div>
+    <div class="pipeline-body" id="body-pl5">
+      <div class="step"><div class="step-icon">🚨</div><div class="step-body"><div class="step-title">Azure Monitor Alert Rule — ADF Run Status = Failed</div><div class="step-desc">Alert fires when any ADF pipeline run status changes to Failed. Routes to Action Group linked to Logic App. Fires within 2–3 minutes of failure detection.</div></div></div>
+      <div class="step"><div class="step-icon">🤖</div><div class="step-body"><div class="step-title">Logic App — Teams Notification + Incident Logging</div><div class="step-desc">Receives alert payload → composes Teams message with pipeline_name, run_id, failed_activity_name, error_message, failure_time → posts to #data-eng-alerts → inserts record to Azure SQL incident_log table.</div></div></div>
+      <div class="step"><div class="step-icon">🔁</div><div class="step-body"><div class="step-title">ADF Retry Policy — Transient Failure Auto-Recovery</div><div class="step-desc">All Copy Activities: retry_count=3, retry_interval=120s. Handles Oracle DB timeouts, Salesforce API 503s, transient network blips automatically without human intervention.</div></div></div>
+      <div class="solution-bar"><strong>High Level:</strong> Azure Monitor watches all ADF pipeline runs → Logic App fires on failure → Teams alert sent to on-call engineer with full context (pipeline, activity, error) → incident logged to Azure SQL → Copy Activities retry transient failures 3x automatically.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SECTION 9: MEDALLION ════ -->
+<div class="content-section" id="medallion">
+  <div class="section-eyebrow">
+    <span class="section-num">09</span>
+    <span class="section-title">Medallion Architecture Layers</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="callout teal">
+    <strong>Bronze → Silver → Gold</strong> is not just a naming convention — each layer has a strict contract. Bronze = raw fidelity. Silver = clean, validated, enriched. Gold = business-ready aggregates. Databricks PySpark handles all transformations between layers.
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="border-left: 2.5px solid var(--accent-coral);">
+      <div class="card-icon">🥉</div>
+      <div class="card-title">Bronze Layer — Raw Zone</div>
+      <div class="card-body">
+        <strong>Contract:</strong> Never modify raw data. Append-only or idempotent Delta writes.<br><br>
+        <strong>What goes here:</strong> Exact copy of source data. Parquet/JSON converted to Delta. Audit columns added (ingestion_ts, source_system, pipeline_run_id).<br><br>
+        <strong>Tables:</strong> bronze_sales_raw, bronze_customers_raw, bronze_loyalty_raw, bronze_pos_stream_raw<br><br>
+        <strong>Retention:</strong> 7 years. Cold tier after 90 days.
+      </div>
+    </div>
+    <div class="card" style="border-left: 2.5px solid var(--accent-amber);">
+      <div class="card-icon">🥈</div>
+      <div class="card-title">Silver Layer — Clean Zone</div>
+      <div class="card-body">
+        <strong>Contract:</strong> Every row is valid, typed, deduped, and referentially sound.<br><br>
+        <strong>What happens here:</strong> Deduplication by PK. Type standardization (dates, decimals). Null handling rules. Referential integrity checks. Delta MERGE upsert.<br><br>
+        <strong>Tables:</strong> silver_sales, silver_customers, silver_loyalty, silver_products, silver_stores<br><br>
+        <strong>Consumers:</strong> Gold notebooks, ML Engineer feature engineering.
+      </div>
+    </div>
+    <div class="card" style="border-left: 2.5px solid var(--accent-teal);">
+      <div class="card-icon">🥇</div>
+      <div class="card-title">Gold Layer — Serving Zone</div>
+      <div class="card-body">
+        <strong>Contract:</strong> Business-ready aggregates. Named for business concepts, not technical ones.<br><br>
+        <strong>Tables:</strong><br>
+        gold_rfm_scores — Customer RFM daily<br>
+        gold_sales_kpi — By store/region/category<br>
+        gold_inventory_status — Updated every 30 min<br>
+        gold_channel_attribution — Campaign ROI<br><br>
+        <strong>Consumers:</strong> Power BI, Azure SQL serving layer, ML models.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SECTION 10: CHATGPT CSV PROMPTS ════ -->
+<div class="content-section" id="csvprompts">
+  <div class="section-eyebrow">
+    <span class="section-num">10</span>
+    <span class="section-title">ChatGPT Prompts — Generate Practice CSV Files</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="callout green">
+    <strong>How to use these prompts:</strong> Copy each prompt below and paste it into ChatGPT (GPT-4 recommended). It will generate realistic CSV/JSON data that matches the exact schemas of this project. Download the output, save it locally, and use it as your source files when building the pipelines. Each prompt generates data with intentional real-world quirks: duplicates, nulls, type mismatches, and late-arriving records — just like production data.
+  </div>
+
+  <!-- Prompt 1: Sales Transactions -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">sales_transactions.csv</span>
+      <span class="prompt-title">SAP Sales Transactions — Main Source File</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p1', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p1">Generate a realistic CSV file named sales_transactions.csv with exactly 500 rows simulating SAP billing data for a retail company called RetailPulse. Use the following exact column names and rules:
+
+COLUMNS:
+billing_doc_id, billing_item_id, customer_id, product_id, store_id, billing_date, billing_type, quantity, unit_price, net_amount, tax_amount, currency, channel, payment_method, region, updated_at
+
+RULES:
+1. billing_doc_id format: "BILL-YYYYMMDD-XXXXX" (e.g. BILL-20250418-00012)
+2. billing_item_id: same billing_doc_id can have 1-4 rows with item suffix (e.g. BILL-20250418-00012-01)
+3. customer_id format: "CUST-XXXXX" (5-digit number, range 10001-10500)
+4. product_id format: "PROD-XXXXX" (range 50001-50200)
+5. store_id format: "STR-XXX" (range 001-130)
+6. billing_date: random dates between 2025-04-01 and 2025-04-18 (format: YYYY-MM-DD)
+7. billing_type: 85% = "F2", 10% = "RE" (returns, negative quantities), 5% = "G2"
+8. quantity: positive decimal for F2/G2, negative for RE. Range 1.000 to 50.000
+9. unit_price: realistic prices between 49.99 and 89999.00 (vary by product)
+10. net_amount: quantity * unit_price (use negative for returns)
+11. tax_amount: 18% of abs(net_amount) for INR, 5% for AED/SGD
+12. currency: 75% INR, 15% AED, 10% SGD
+13. channel: 40% STORE, 30% ECOMM, 20% APP, 10% B2B
+14. payment_method: 30% UPI, 25% CARD, 20% CASH, 15% CREDIT, 10% NETBANKING
+15. region: NORTH(20%), SOUTH(25%), WEST(20%), EAST(15%), UAE(15%), SG(5%)
+16. updated_at: TIMESTAMP in format "YYYY-MM-DD HH:MM:SS", between 2025-04-17 22:00:00 and 2025-04-18 23:59:59
+
+INTENTIONAL DATA QUALITY ISSUES (make it realistic):
+- 3 rows should have NULL in payment_method
+- 2 rows should have billing_type "F2" but negative net_amount (data error)
+- 1 row should have updated_at as "2025-04-17 00:30:00" (late-arriving record from previous day)
+- 5 rows should be exact duplicates of existing rows (same billing_item_id, different ingestion time)
+
+Output ONLY the CSV content. Include a header row. No explanation text before or after.</div>
+    </div>
+  </div>
+
+  <!-- Prompt 2: Customer Master -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">customer_master.json</span>
+      <span class="prompt-title">Salesforce Customer Master — JSON Format</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p2', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p2">Generate a realistic JSON file named customer_master.json containing an array of 200 customer records simulating a Salesforce CRM export for RetailPulse retail company.
+
+Each record must have these exact fields:
+customer_id, salesforce_id, full_name, email, phone, city, state, country, registration_date, segment, preferred_channel, loyalty_tier, last_modified
+
+RULES:
+1. customer_id: "CUST-XXXXX" format (range 10001-10500, use subset of 200 unique IDs)
+2. salesforce_id: "SF-" + 15 character alphanumeric string (e.g. SF-003Ax000001aB2c)
+3. full_name: realistic Indian names (60%), Arabic names (25%), Chinese/Singaporean names (15%)
+4. email: firstname.lastname@gmail.com or firstname@yahoo.com (lowercase, no spaces)
+5. phone: Indian (+91-XXXXXXXXXX), UAE (+971-XXXXXXXXX), Singapore (+65-XXXXXXXX) matching country
+6. city: Indian cities for India, Dubai/Abu Dhabi/Sharjah for UAE, Singapore for SG
+7. state: appropriate states for India, "Dubai" / "Abu Dhabi" for UAE, "Singapore" for SG
+8. country: IND (60%), UAE (25%), SGP (15%)
+9. registration_date: between 2019-01-01 and 2024-12-31 (format: YYYY-MM-DD)
+10. segment: PREMIUM(20%), REGULAR(65%), B2B(15%)
+11. preferred_channel: STORE(40%), APP(35%), WEBSITE(25%)
+12. loyalty_tier: GOLD(10%), SILVER(25%), BRONZE(40%), NONE(25%)
+13. last_modified: TIMESTAMP "YYYY-MM-DDTHH:MM:SSZ" between 2025-04-15T00:00:00Z and 2025-04-18T23:59:59Z
+
+INTENTIONAL DATA QUALITY ISSUES:
+- 5 records should have NULL email
+- 3 records should have loyalty_tier="GOLD" but segment="REGULAR" (inconsistency to handle in Silver)
+- 2 records should be duplicates (same customer_id, slightly different last_modified — simulate Salesforce sync duplicate)
+- 4 records should have phone numbers in wrong format for their country
+
+Output ONLY the raw JSON array. No markdown code fences. No explanation text.</div>
+    </div>
+  </div>
+
+  <!-- Prompt 3: Loyalty Events -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">loyalty_events.csv</span>
+      <span class="prompt-title">PostgreSQL Loyalty Events</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p3', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p3">Generate a realistic CSV file named loyalty_events.csv with 300 rows simulating a loyalty management system (LMS) PostgreSQL export for RetailPulse.
+
+COLUMNS:
+event_id, customer_id, event_type, points_delta, balance_after, event_ts, transaction_ref, campaign_id, created_at
+
+RULES:
+1. event_id: UUID format "EVT-" + 8 hex chars (e.g. EVT-a1b2c3d4)
+2. customer_id: "CUST-XXXXX" (range 10001-10500, use same IDs as customer_master.json)
+3. event_type: EARN(55%), REDEEM(25%), EXPIRE(10%), BONUS(10%)
+4. points_delta:
+   - EARN: positive integer, 10 to 5000 points (proportional to purchase value)
+   - REDEEM: negative integer, -50 to -2000
+   - EXPIRE: negative integer, -10 to -500
+   - BONUS: positive integer, 100 to 1000 (flat campaign bonus)
+5. balance_after: running balance must be logically consistent per customer (positive, never below 0)
+6. event_ts: TIMESTAMP "YYYY-MM-DD HH:MM:SS" between 2025-04-01 and 2025-04-18
+7. transaction_ref: present (FK to billing_doc_id like "BILL-20250415-00023") for EARN events, NULL for EXPIRE and BONUS, sometimes NULL for REDEEM
+8. campaign_id: present for BONUS events as "CAMP-XXXX" (range 1001-1020), NULL for others (20% of EARN also have campaign_id)
+9. created_at: same as event_ts + 0-5 seconds (watermark column)
+
+INTENTIONAL DATA QUALITY ISSUES:
+- 3 REDEEM events where balance_after would go negative (business rule violation to catch in Silver)
+- 2 rows with duplicate event_id (different customer_id — simulates a sync bug)
+- 5 EARN events with transaction_ref pointing to a non-existent billing_doc_id (referential integrity issue)
+- 1 row with event_type = "VOID" (unexpected value not in allowed list)
+
+Output ONLY the CSV. Include header row. No explanation.</div>
+    </div>
+  </div>
+
+  <!-- Prompt 4: Product Catalog -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">product_catalog.csv</span>
+      <span class="prompt-title">SAP Product Catalog (MARA/MAKT)</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p4', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p4">Generate a realistic CSV file named product_catalog.csv with 150 rows simulating an SAP MARA/MAKT product master export for RetailPulse, a multi-category retail company.
+
+COLUMNS:
+product_id, product_name, category_l1, category_l2, brand, unit_of_measure, cost_price, mrp, is_active, launch_date
+
+RULES:
+1. product_id: "PROD-XXXXX" format (range 50001-50200, use 150 unique IDs)
+2. product_name: realistic retail product names (e.g., "Samsung Galaxy S24 128GB", "Levis 511 Slim Jeans Navy 32x32", "Basmati Rice Premium 5kg", "L'Oreal Revitalift Anti-Aging Serum")
+3. category_l1: Electronics(20%), Fashion(25%), Home Decor(20%), Grocery(25%), Personal Care(10%)
+4. category_l2:
+   - Electronics → Smartphones | Laptops | Appliances | Accessories
+   - Fashion → Men's Clothing | Women's Clothing | Footwear | Accessories
+   - Home Decor → Furniture | Kitchenware | Bedding | Lighting
+   - Grocery → Grains & Pulses | Beverages | Snacks | Dairy
+   - Personal Care → Skincare | Haircare | Fragrances
+5. brand: realistic brand names matching category (Samsung/Apple/LG for Electronics, Levis/Zara/Nike for Fashion, Nestle/Amul for Grocery, etc.)
+6. unit_of_measure: EA (each) for Electronics/Fashion/Personal Care, KG for Grocery by weight, LTR for liquids, PKT for packaged goods
+7. cost_price: realistic wholesale price (60-75% of MRP)
+8. mrp: realistic retail prices (Electronics: 5000-150000 INR, Fashion: 499-25000, Grocery: 50-2000, etc.)
+9. is_active: TRUE for 90%, FALSE for 10% (discontinued products)
+10. launch_date: between 2018-01-01 and 2025-03-31 (format: YYYY-MM-DD)
+
+INTENTIONAL DATA QUALITY ISSUES:
+- 3 rows where cost_price > mrp (data entry error)
+- 2 rows with NULL brand
+- 1 row with category_l1 = "Sports" (not in allowed list — schema drift simulation)
+- 4 rows with is_active = "Yes" instead of TRUE (type inconsistency)
+
+Output ONLY the CSV. Include header row. No explanation text.</div>
+    </div>
+  </div>
+
+  <!-- Prompt 5: Store Master -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">store_master.csv</span>
+      <span class="prompt-title">Store Master Reference Table</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p5', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p5">Generate a realistic CSV file named store_master.csv with exactly 50 rows simulating a retail store master data table for RetailPulse (a company with stores across India, UAE, and Singapore).
+
+COLUMNS:
+store_id, store_name, store_type, city, state, country, region, open_date, is_active, area_sqft
+
+RULES:
+1. store_id: "STR-XXX" format (e.g. STR-001 to STR-050, zero-padded 3 digits)
+2. store_name: realistic store names like "RetailPulse - Connaught Place", "RetailPulse - Dubai Mall", etc.
+3. store_type: FLAGSHIP(10%), STANDARD(50%), EXPRESS(30%), OUTLET(10%)
+4. city: 
+   - India (35 stores): Mumbai, Delhi, Bangalore, Hyderabad, Chennai, Pune, Ahmedabad, Kolkata, Jaipur, Surat
+   - UAE (10 stores): Dubai, Abu Dhabi, Sharjah
+   - Singapore (5 stores): Orchard, Marina Bay, Jurong, Tampines, Bugis
+5. state: correct state/emirate for city (Maharashtra for Mumbai, Karnataka for Bangalore, Dubai for Dubai stores, etc.)
+6. country: IND for India, UAE for UAE, SGP for Singapore
+7. region: NORTH(India north cities), SOUTH(India south cities), WEST(Mumbai/Ahmedabad), EAST(Kolkata), UAE, SG
+8. open_date: between 2010-01-01 and 2024-06-30 (FLAGSHIP stores have earlier dates)
+9. is_active: TRUE for 47 stores, FALSE for 3 (closed stores)
+10. area_sqft: FLAGSHIP: 15000-35000, STANDARD: 5000-12000, EXPRESS: 1000-4000, OUTLET: 8000-20000
+
+No intentional data quality issues in this file — it is a clean reference/dimension table.
+
+Output ONLY the CSV. Include header row. No explanation.</div>
+    </div>
+  </div>
+
+  <!-- Prompt 6: Watermark Control Table -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">watermark_control_setup.sql</span>
+      <span class="prompt-title">Azure SQL Watermark Control Table + Seed Data</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p6', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p6">Generate the complete Azure SQL setup script for a RetailPulse data platform watermark control system. This will be used in Azure Data Factory for incremental loading.
+
+Generate the following in a single SQL script:
+
+1. CREATE TABLE watermark_control with these columns:
+   - source_name VARCHAR(100) PRIMARY KEY
+   - table_name VARCHAR(200)
+   - watermark_column VARCHAR(100)
+   - last_loaded_ts DATETIME2
+   - last_run_rows_loaded INT
+   - last_pipeline_run_id VARCHAR(200)
+   - last_run_status VARCHAR(20) -- SUCCESS / FAILED / RUNNING
+   - updated_at DATETIME2 DEFAULT GETDATE()
+
+2. INSERT seed rows for these sources:
+   - source_name: 'SAP_SALES', table_name: 'VBRK JOIN VBRP', watermark_column: 'updated_at', last_loaded_ts: '2025-04-17 23:59:59'
+   - source_name: 'SALESFORCE_CUSTOMERS', table_name: 'Contact', watermark_column: 'LastModifiedDate', last_loaded_ts: '2025-04-17T23:59:59Z'
+   - source_name: 'POSTGRES_LOYALTY', table_name: 'loyalty_events', watermark_column: 'created_at', last_loaded_ts: '2025-04-17 23:59:59'
+   - source_name: 'SAP_PRODUCTS', table_name: 'MARA JOIN MAKT', watermark_column: 'LAEDA (last change date)', last_loaded_ts: '2025-04-13 23:59:59'
+
+3. CREATE STORED PROCEDURE sp_update_watermark with parameters:
+   @source_name, @new_watermark_ts, @rows_loaded, @pipeline_run_id, @status
+   That UPDATEs the watermark_control row for the given source.
+
+4. CREATE TABLE incident_log with columns:
+   - incident_id INT IDENTITY(1,1) PRIMARY KEY
+   - pipeline_name VARCHAR(200)
+   - run_id VARCHAR(200)
+   - failed_activity VARCHAR(200)
+   - error_message NVARCHAR(MAX)
+   - failure_ts DATETIME2
+   - resolved_ts DATETIME2 NULL
+   - resolution_notes NVARCHAR(500) NULL
+
+5. A SELECT query to view current watermark status (used by ADF Lookup Activity)
+
+Output ONLY the SQL script. No markdown formatting. No explanation text.</div>
+    </div>
+  </div>
+
+  <!-- Prompt 7: POS Stream Sample -->
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="prompt-file-badge">pos_events_sample.json</span>
+      <span class="prompt-title">Event Hub POS Streaming Events Sample</span>
+      <button class="prompt-copy-btn" onclick="copyPrompt('p7', this)">Copy Prompt</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-text" id="p7">Generate a realistic JSON file named pos_events_sample.json containing an array of 100 POS (Point of Sale) terminal events simulating messages that would come from Azure Event Hub for RetailPulse stores.
+
+Each event must have this exact nested structure:
+{
+  "event_id": "UUID format like evt_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "event_ts": "ISO-8601 timestamp like 2025-04-18T14:32:05.123Z",
+  "store_id": "STR-XXX format",
+  "terminal_id": "TERM-STR-XXX-YY (store_id + terminal number 01-08)",
+  "event_type": "SALE or RETURN or VOID",
+  "items": [
+    {
+      "product_id": "PROD-XXXXX",
+      "quantity": decimal,
+      "unit_price": decimal,
+      "line_total": decimal
+    }
+  ],
+  "total_amount": decimal (sum of all line_total),
+  "payment_method": "CASH or CARD or UPI or CREDIT",
+  "cashier_id": "EMP-XXXXX format",
+  "loyalty_card_scanned": boolean,
+  "customer_id": "CUST-XXXXX or null (null if no loyalty card)"
+}
+
+RULES:
+1. event_type: SALE(80%), RETURN(15%), VOID(5%)
+2. For RETURN: total_amount is negative, item quantities are negative
+3. items array: 1-6 items per transaction
+4. event_ts: all within 2025-04-18 10:00:00Z to 2025-04-18 22:00:00Z (business hours)
+5. loyalty_card_scanned: TRUE for 40% of transactions
+6. customer_id: present only when loyalty_card_scanned is TRUE (use CUST-10001 to CUST-10500 range)
+7. stores: use STR-001 to STR-050
+
+INTENTIONAL ISSUES:
+- 2 events where total_amount does not match sum of line_totals (calculation error)
+- 1 event with event_type = "EXCHANGE" (unknown type)
+- 3 events with empty items array []
+- 1 event with loyalty_card_scanned: true but customer_id: null
+
+Output ONLY the raw JSON array. No markdown code fences. No explanation.</div>
+    </div>
+  </div>
+
+  <div class="callout amber" style="margin-top: 24px;">
+    <strong>Pro Tip for Your Portfolio:</strong> After generating the files, actually implement the data quality checks in your Silver layer PySpark notebook. Document each issue you found (nulls, duplicates, referential failures, type mismatches) and how you handled them. This is exactly what interviewers ask — "what data quality issues did you encounter and how did you fix them?"
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function setActive(el) {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function togglePipeline(id) {
+  const body = document.getElementById('body-' + id);
+  const chev = document.getElementById('chev-' + id);
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  chev.classList.toggle('open', !open);
+}
+
+function copyPrompt(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy Prompt';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy Prompt'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// Scroll spy
+const sections = document.querySelectorAll('.content-section[id], .hero[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
