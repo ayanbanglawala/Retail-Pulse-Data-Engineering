@@ -1,0 +1,3248 @@
+[
+  {
+    "event_id": "evt_668118b4-4884-4a12-9b17-8e78597ab119",
+    "event_ts": "2025-04-18T17:05:22.000Z",
+    "store_id": "STR-048",
+    "terminal_id": "TERM-STR-048-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50064",
+        "quantity": 1.12,
+        "unit_price": 2354.83,
+        "line_total": 2637.41
+      },
+      {
+        "product_id": "PROD-50029",
+        "quantity": 3.6,
+        "unit_price": 4509.46,
+        "line_total": 16234.06
+      },
+      {
+        "product_id": "PROD-50098",
+        "quantity": 2.49,
+        "unit_price": 4348.81,
+        "line_total": 10828.54
+      },
+      {
+        "product_id": "PROD-50004",
+        "quantity": 3.18,
+        "unit_price": 2891.01,
+        "line_total": 9193.41
+      },
+      {
+        "product_id": "PROD-50047",
+        "quantity": 3.92,
+        "unit_price": 2070.35,
+        "line_total": 8115.77
+      }
+    ],
+    "total_amount": 47009.19,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10391",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_6b5ba0f2-5a29-4c73-b148-00ffd8181d3e",
+    "event_ts": "2025-04-18T21:23:27.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-08",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50043",
+        "quantity": 4.84,
+        "unit_price": 870.99,
+        "line_total": 4215.59
+      },
+      {
+        "product_id": "PROD-50139",
+        "quantity": 2.16,
+        "unit_price": 4809.32,
+        "line_total": 10388.13
+      }
+    ],
+    "total_amount": 14603.72,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10094",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_bdad96a8-7e1c-41c0-b74f-c15242b32340",
+    "event_ts": "2025-04-18T12:39:08.000Z",
+    "store_id": "STR-045",
+    "terminal_id": "TERM-STR-045-04",
+    "event_type": "RETURN",
+    "items": [],
+    "total_amount": 0,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10034",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10085"
+  },
+  {
+    "event_id": "evt_d5d133db-94d9-41ed-ae3e-916f0149ba9a",
+    "event_ts": "2025-04-18T10:24:58.000Z",
+    "store_id": "STR-039",
+    "terminal_id": "TERM-STR-039-01",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50079",
+        "quantity": 1.26,
+        "unit_price": 1808.99,
+        "line_total": 2279.33
+      },
+      {
+        "product_id": "PROD-50124",
+        "quantity": 2.92,
+        "unit_price": 1613.18,
+        "line_total": 4710.49
+      },
+      {
+        "product_id": "PROD-50066",
+        "quantity": 2.89,
+        "unit_price": 921.79,
+        "line_total": 2663.97
+      }
+    ],
+    "total_amount": 9653.79,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10433",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_0964cf22-47aa-4668-b9b2-d67107d84298",
+    "event_ts": "2025-04-18T13:34:39.000Z",
+    "store_id": "STR-036",
+    "terminal_id": "TERM-STR-036-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50160",
+        "quantity": 2.81,
+        "unit_price": 3553.4,
+        "line_total": 9985.05
+      }
+    ],
+    "total_amount": 9985.05,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10387",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_6ad9a811-c283-4bca-afe9-b08d6239672b",
+    "event_ts": "2025-04-18T21:07:11.000Z",
+    "store_id": "STR-030",
+    "terminal_id": "TERM-STR-030-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50192",
+        "quantity": 4.1,
+        "unit_price": 584.86,
+        "line_total": 2397.93
+      },
+      {
+        "product_id": "PROD-50076",
+        "quantity": 4.12,
+        "unit_price": 1868.12,
+        "line_total": 7696.65
+      },
+      {
+        "product_id": "PROD-50024",
+        "quantity": 1.15,
+        "unit_price": 4731.71,
+        "line_total": 5441.47
+      }
+    ],
+    "total_amount": 15536.05,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10471",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10263"
+  },
+  {
+    "event_id": "evt_4fe35a4b-47d8-433a-9924-cd3798cda9a7",
+    "event_ts": "2025-04-18T17:23:20.000Z",
+    "store_id": "STR-018",
+    "terminal_id": "TERM-STR-018-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50039",
+        "quantity": 1.71,
+        "unit_price": 437.07,
+        "line_total": 747.39
+      },
+      {
+        "product_id": "PROD-50124",
+        "quantity": 3.88,
+        "unit_price": 1581.05,
+        "line_total": 6134.47
+      },
+      {
+        "product_id": "PROD-50154",
+        "quantity": 1.65,
+        "unit_price": 290.33,
+        "line_total": 479.04
+      }
+    ],
+    "total_amount": 7360.9,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10122",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_f84043cc-f8f4-43eb-803b-2a464a06503d",
+    "event_ts": "2025-04-18T20:16:05.000Z",
+    "store_id": "STR-023",
+    "terminal_id": "TERM-STR-023-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50009",
+        "quantity": 1.22,
+        "unit_price": 4584.54,
+        "line_total": 5593.14
+      },
+      {
+        "product_id": "PROD-50054",
+        "quantity": 4.21,
+        "unit_price": 1704.22,
+        "line_total": 7174.77
+      }
+    ],
+    "total_amount": 12767.91,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10323",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10375"
+  },
+  {
+    "event_id": "evt_63adce7c-703a-438d-876c-9933d3aeae3c",
+    "event_ts": "2025-04-18T18:15:23.000Z",
+    "store_id": "STR-027",
+    "terminal_id": "TERM-STR-027-02",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50037",
+        "quantity": -1.24,
+        "unit_price": 2132.2,
+        "line_total": -2643.93
+      },
+      {
+        "product_id": "PROD-50044",
+        "quantity": -2.81,
+        "unit_price": 4996.53,
+        "line_total": -14040.25
+      }
+    ],
+    "total_amount": -16684.18,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10353",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_887da1d2-74eb-4ca1-8d81-95f927f4b006",
+    "event_ts": "2025-04-18T13:16:44.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50137",
+        "quantity": 1.45,
+        "unit_price": 4119.17,
+        "line_total": 5972.8
+      },
+      {
+        "product_id": "PROD-50128",
+        "quantity": 4.84,
+        "unit_price": 3153.48,
+        "line_total": 15262.84
+      }
+    ],
+    "total_amount": 21235.64,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10252",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_0104d877-126f-4a91-8478-e6a003937733",
+    "event_ts": "2025-04-18T18:25:39.000Z",
+    "store_id": "STR-036",
+    "terminal_id": "TERM-STR-036-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50079",
+        "quantity": 3.35,
+        "unit_price": 219.88,
+        "line_total": 736.6
+      },
+      {
+        "product_id": "PROD-50072",
+        "quantity": 2.45,
+        "unit_price": 3537.12,
+        "line_total": 8665.94
+      },
+      {
+        "product_id": "PROD-50177",
+        "quantity": 4.34,
+        "unit_price": 1361.05,
+        "line_total": 5906.96
+      },
+      {
+        "product_id": "PROD-50088",
+        "quantity": 3.86,
+        "unit_price": 4786.58,
+        "line_total": 18476.2
+      },
+      {
+        "product_id": "PROD-50003",
+        "quantity": 3.6,
+        "unit_price": 2924.27,
+        "line_total": 10527.37
+      },
+      {
+        "product_id": "PROD-50084",
+        "quantity": 2.9,
+        "unit_price": 3879.9,
+        "line_total": 11251.71
+      }
+    ],
+    "total_amount": 55564.78,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10419",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_4ac5c3dd-61d7-4551-a9a9-b4d1ad811291",
+    "event_ts": "2025-04-18T19:38:10.000Z",
+    "store_id": "STR-044",
+    "terminal_id": "TERM-STR-044-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50090",
+        "quantity": 3.95,
+        "unit_price": 4149.53,
+        "line_total": 16390.64
+      },
+      {
+        "product_id": "PROD-50177",
+        "quantity": 4.69,
+        "unit_price": 903.74,
+        "line_total": 4238.54
+      },
+      {
+        "product_id": "PROD-50086",
+        "quantity": 2.8,
+        "unit_price": 1853.16,
+        "line_total": 5188.85
+      }
+    ],
+    "total_amount": 25818.03,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10102",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_c84c83cf-5402-44e0-bfd5-088d0ee91bdf",
+    "event_ts": "2025-04-18T10:45:43.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-05",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50200",
+        "quantity": -3.92,
+        "unit_price": 900.54,
+        "line_total": -3530.12
+      },
+      {
+        "product_id": "PROD-50108",
+        "quantity": -4.74,
+        "unit_price": 2606.45,
+        "line_total": -12354.57
+      },
+      {
+        "product_id": "PROD-50164",
+        "quantity": -2.21,
+        "unit_price": 2788.38,
+        "line_total": -6162.32
+      },
+      {
+        "product_id": "PROD-50051",
+        "quantity": -2.08,
+        "unit_price": 4980.28,
+        "line_total": -10358.98
+      },
+      {
+        "product_id": "PROD-50167",
+        "quantity": -1.64,
+        "unit_price": 2233.29,
+        "line_total": -3662.6
+      },
+      {
+        "product_id": "PROD-50047",
+        "quantity": -1.72,
+        "unit_price": 3807.04,
+        "line_total": -6548.11
+      }
+    ],
+    "total_amount": -42616.7,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10116",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_243b4e83-3934-460d-a312-e2a6509011ef",
+    "event_ts": "2025-04-18T16:48:31.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50090",
+        "quantity": 3.19,
+        "unit_price": 2106.67,
+        "line_total": 6720.28
+      },
+      {
+        "product_id": "PROD-50152",
+        "quantity": 2.52,
+        "unit_price": 3078.38,
+        "line_total": 7757.52
+      }
+    ],
+    "total_amount": 14577.8,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10180",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10368"
+  },
+  {
+    "event_id": "evt_7f8b5710-3022-42f9-a0b1-8592590e4e03",
+    "event_ts": "2025-04-18T20:00:40.000Z",
+    "store_id": "STR-018",
+    "terminal_id": "TERM-STR-018-07",
+    "event_type": "SALE",
+    "items": [],
+    "total_amount": 0,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10049",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10019"
+  },
+  {
+    "event_id": "evt_625e0d88-2211-48a0-ad54-355c6b313555",
+    "event_ts": "2025-04-18T20:15:53.000Z",
+    "store_id": "STR-033",
+    "terminal_id": "TERM-STR-033-06",
+    "event_type": "SALE",
+    "items": [],
+    "total_amount": 18365.69,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10491",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_516edcb3-bf29-4db9-b4ff-1c96a8516b1f",
+    "event_ts": "2025-04-18T12:53:42.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50158",
+        "quantity": 1.43,
+        "unit_price": 2850.77,
+        "line_total": 4076.6
+      },
+      {
+        "product_id": "PROD-50145",
+        "quantity": 3.16,
+        "unit_price": 1660.93,
+        "line_total": 5248.54
+      },
+      {
+        "product_id": "PROD-50058",
+        "quantity": 2.5,
+        "unit_price": 2186.83,
+        "line_total": 5467.07
+      },
+      {
+        "product_id": "PROD-50182",
+        "quantity": 2.97,
+        "unit_price": 2423.9,
+        "line_total": 7198.98
+      }
+    ],
+    "total_amount": 21991.19,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10380",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10493"
+  },
+  {
+    "event_id": "evt_a0aca320-1e84-44be-ab89-c72192cbbc4d",
+    "event_ts": "2025-04-18T10:14:25.000Z",
+    "store_id": "STR-032",
+    "terminal_id": "TERM-STR-032-05",
+    "event_type": "VOID",
+    "items": [
+      {
+        "product_id": "PROD-50123",
+        "quantity": 2.97,
+        "unit_price": 1467.67,
+        "line_total": 4358.98
+      },
+      {
+        "product_id": "PROD-50114",
+        "quantity": 1.1,
+        "unit_price": 3317.29,
+        "line_total": 3649.02
+      },
+      {
+        "product_id": "PROD-50035",
+        "quantity": 1.98,
+        "unit_price": 247.88,
+        "line_total": 490.8
+      }
+    ],
+    "total_amount": 8498.8,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10273",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_0bea51b0-8279-4504-a23f-98b74de76bd9",
+    "event_ts": "2025-04-18T10:17:39.000Z",
+    "store_id": "STR-016",
+    "terminal_id": "TERM-STR-016-08",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50074",
+        "quantity": 4.38,
+        "unit_price": 3621.21,
+        "line_total": 15860.9
+      },
+      {
+        "product_id": "PROD-50122",
+        "quantity": 2.17,
+        "unit_price": 3059.79,
+        "line_total": 6639.74
+      },
+      {
+        "product_id": "PROD-50191",
+        "quantity": 3.07,
+        "unit_price": 4324.23,
+        "line_total": 13275.39
+      }
+    ],
+    "total_amount": 35776.03,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10154",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_7f4054f3-b78d-401a-aede-393cda5c77b8",
+    "event_ts": "2025-04-18T21:30:34.000Z",
+    "store_id": "STR-046",
+    "terminal_id": "TERM-STR-046-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50175",
+        "quantity": 1.11,
+        "unit_price": 1781.34,
+        "line_total": 1977.29
+      },
+      {
+        "product_id": "PROD-50010",
+        "quantity": 3.98,
+        "unit_price": 2974.48,
+        "line_total": 11838.43
+      },
+      {
+        "product_id": "PROD-50176",
+        "quantity": 1.01,
+        "unit_price": 2788.48,
+        "line_total": 2816.36
+      },
+      {
+        "product_id": "PROD-50140",
+        "quantity": 4.67,
+        "unit_price": 4445.31,
+        "line_total": 20759.6
+      },
+      {
+        "product_id": "PROD-50110",
+        "quantity": 1.76,
+        "unit_price": 2176.87,
+        "line_total": 3831.29
+      }
+    ],
+    "total_amount": 41222.97,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10440",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_8e7ae8ec-20ea-4a1d-ab3c-a1eebe136ea3",
+    "event_ts": "2025-04-18T20:35:49.000Z",
+    "store_id": "STR-025",
+    "terminal_id": "TERM-STR-025-08",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50195",
+        "quantity": -4.6,
+        "unit_price": 2352.17,
+        "line_total": -10819.98
+      },
+      {
+        "product_id": "PROD-50178",
+        "quantity": -1.26,
+        "unit_price": 4189.58,
+        "line_total": -5278.87
+      }
+    ],
+    "total_amount": -16098.85,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10332",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_e9c403c1-9983-45be-b25c-58fde713cedf",
+    "event_ts": "2025-04-18T19:03:36.000Z",
+    "store_id": "STR-020",
+    "terminal_id": "TERM-STR-020-03",
+    "event_type": "SALE",
+    "items": [],
+    "total_amount": 0,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10276",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_bae7e52e-14a2-43c7-86f1-78d705d90a4f",
+    "event_ts": "2025-04-18T12:14:45.000Z",
+    "store_id": "STR-038",
+    "terminal_id": "TERM-STR-038-01",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50170",
+        "quantity": 4.28,
+        "unit_price": 3969.17,
+        "line_total": 16988.05
+      },
+      {
+        "product_id": "PROD-50110",
+        "quantity": 4.77,
+        "unit_price": 1698.61,
+        "line_total": 8102.37
+      },
+      {
+        "product_id": "PROD-50180",
+        "quantity": 4.91,
+        "unit_price": 4991.76,
+        "line_total": 24509.54
+      }
+    ],
+    "total_amount": 49599.96,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10113",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_511cae1f-9dc8-40a4-bb13-77c269966ece",
+    "event_ts": "2025-04-18T11:18:38.000Z",
+    "store_id": "STR-008",
+    "terminal_id": "TERM-STR-008-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50042",
+        "quantity": 1.73,
+        "unit_price": 967.17,
+        "line_total": 1673.2
+      },
+      {
+        "product_id": "PROD-50143",
+        "quantity": 1.27,
+        "unit_price": 1105.04,
+        "line_total": 1403.4
+      }
+    ],
+    "total_amount": 3076.6,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10030",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10195"
+  },
+  {
+    "event_id": "evt_762e531a-fb12-47f5-9b24-baa6e39b5964",
+    "event_ts": "2025-04-18T20:06:05.000Z",
+    "store_id": "STR-008",
+    "terminal_id": "TERM-STR-008-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50126",
+        "quantity": 1.37,
+        "unit_price": 3443.11,
+        "line_total": 4717.06
+      },
+      {
+        "product_id": "PROD-50096",
+        "quantity": 2.96,
+        "unit_price": 4695.76,
+        "line_total": 13899.45
+      },
+      {
+        "product_id": "PROD-50076",
+        "quantity": 4.66,
+        "unit_price": 734.25,
+        "line_total": 3421.61
+      },
+      {
+        "product_id": "PROD-50130",
+        "quantity": 1.6,
+        "unit_price": 3175.16,
+        "line_total": 5080.26
+      }
+    ],
+    "total_amount": 27118.38,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10135",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10483"
+  },
+  {
+    "event_id": "evt_a09a6c0f-88a6-435a-8d70-e0012bd5c682",
+    "event_ts": "2025-04-18T11:33:06.000Z",
+    "store_id": "STR-016",
+    "terminal_id": "TERM-STR-016-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50117",
+        "quantity": 4.23,
+        "unit_price": 4324.34,
+        "line_total": 18291.96
+      },
+      {
+        "product_id": "PROD-50183",
+        "quantity": 3.95,
+        "unit_price": 937.64,
+        "line_total": 3703.68
+      }
+    ],
+    "total_amount": 21995.64,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10047",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10175"
+  },
+  {
+    "event_id": "evt_8832398f-15b0-4caa-b533-349262867c08",
+    "event_ts": "2025-04-18T18:56:47.000Z",
+    "store_id": "STR-033",
+    "terminal_id": "TERM-STR-033-08",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50136",
+        "quantity": -4.85,
+        "unit_price": 582.49,
+        "line_total": -2825.08
+      },
+      {
+        "product_id": "PROD-50014",
+        "quantity": -1.12,
+        "unit_price": 3638.78,
+        "line_total": -4075.43
+      },
+      {
+        "product_id": "PROD-50110",
+        "quantity": -4.39,
+        "unit_price": 4725.87,
+        "line_total": -20746.57
+      },
+      {
+        "product_id": "PROD-50030",
+        "quantity": -3.72,
+        "unit_price": 1154.29,
+        "line_total": -4293.96
+      }
+    ],
+    "total_amount": -31941.04,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10072",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10467"
+  },
+  {
+    "event_id": "evt_28924da0-aea4-43d0-8e05-d0739d918c2f",
+    "event_ts": "2025-04-18T13:23:32.000Z",
+    "store_id": "STR-025",
+    "terminal_id": "TERM-STR-025-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50097",
+        "quantity": 3.82,
+        "unit_price": 3990.41,
+        "line_total": 15243.37
+      },
+      {
+        "product_id": "PROD-50166",
+        "quantity": 1.55,
+        "unit_price": 4163.95,
+        "line_total": 6454.12
+      },
+      {
+        "product_id": "PROD-50093",
+        "quantity": 2.18,
+        "unit_price": 3175.14,
+        "line_total": 6921.81
+      },
+      {
+        "product_id": "PROD-50147",
+        "quantity": 3.07,
+        "unit_price": 2983.5,
+        "line_total": 9159.34
+      },
+      {
+        "product_id": "PROD-50017",
+        "quantity": 1.86,
+        "unit_price": 943.65,
+        "line_total": 1755.19
+      }
+    ],
+    "total_amount": 39533.83,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10101",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10017"
+  },
+  {
+    "event_id": "evt_7071165e-de67-4547-aa9b-48652bdad916",
+    "event_ts": "2025-04-18T18:32:59.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50110",
+        "quantity": 4.56,
+        "unit_price": 3116.35,
+        "line_total": 14210.56
+      },
+      {
+        "product_id": "PROD-50050",
+        "quantity": 2.29,
+        "unit_price": 2336.39,
+        "line_total": 5350.33
+      },
+      {
+        "product_id": "PROD-50096",
+        "quantity": 1.62,
+        "unit_price": 837.25,
+        "line_total": 1356.35
+      }
+    ],
+    "total_amount": 20917.24,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10283",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_a4224c44-b940-4c0f-9e6d-6804e295aab1",
+    "event_ts": "2025-04-18T18:18:47.000Z",
+    "store_id": "STR-018",
+    "terminal_id": "TERM-STR-018-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50089",
+        "quantity": 1.13,
+        "unit_price": 4486.97,
+        "line_total": 5070.28
+      },
+      {
+        "product_id": "PROD-50016",
+        "quantity": 4.7,
+        "unit_price": 1876.39,
+        "line_total": 8819.03
+      }
+    ],
+    "total_amount": 13889.31,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10435",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_4eaa3ac9-81a0-4691-92ee-e67daba4334b",
+    "event_ts": "2025-04-18T16:37:51.000Z",
+    "store_id": "STR-008",
+    "terminal_id": "TERM-STR-008-06",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50052",
+        "quantity": -3.92,
+        "unit_price": 857.98,
+        "line_total": -3363.28
+      },
+      {
+        "product_id": "PROD-50169",
+        "quantity": -3.86,
+        "unit_price": 2894.86,
+        "line_total": -11174.16
+      }
+    ],
+    "total_amount": -14537.44,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10095",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10206"
+  },
+  {
+    "event_id": "evt_356c7a21-3f49-446d-9042-8dbafa25ff55",
+    "event_ts": "2025-04-18T14:55:41.000Z",
+    "store_id": "STR-019",
+    "terminal_id": "TERM-STR-019-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50054",
+        "quantity": 4.1,
+        "unit_price": 919.45,
+        "line_total": 3769.74
+      },
+      {
+        "product_id": "PROD-50111",
+        "quantity": 4.76,
+        "unit_price": 3247.07,
+        "line_total": 15456.05
+      }
+    ],
+    "total_amount": 19225.79,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10237",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_9d6bc26c-58c0-45d2-8f8b-9ce72f33e5c0",
+    "event_ts": "2025-04-18T17:25:04.000Z",
+    "store_id": "STR-050",
+    "terminal_id": "TERM-STR-050-07",
+    "event_type": "SALE",
+    "items": [],
+    "total_amount": 37781.0,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10157",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10427"
+  },
+  {
+    "event_id": "evt_5e4f15c5-7a18-40e0-b627-49d7b8a8f9cf",
+    "event_ts": "2025-04-18T10:13:29.000Z",
+    "store_id": "STR-003",
+    "terminal_id": "TERM-STR-003-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50022",
+        "quantity": 2.61,
+        "unit_price": 2679.98,
+        "line_total": 6994.75
+      },
+      {
+        "product_id": "PROD-50023",
+        "quantity": 4.71,
+        "unit_price": 3964.46,
+        "line_total": 18672.61
+      },
+      {
+        "product_id": "PROD-50154",
+        "quantity": 3.17,
+        "unit_price": 4610.45,
+        "line_total": 14615.13
+      },
+      {
+        "product_id": "PROD-50160",
+        "quantity": 1.3,
+        "unit_price": 3664.2,
+        "line_total": 4763.46
+      },
+      {
+        "product_id": "PROD-50125",
+        "quantity": 1.07,
+        "unit_price": 2721.18,
+        "line_total": 2911.66
+      },
+      {
+        "product_id": "PROD-50134",
+        "quantity": 2.69,
+        "unit_price": 3852.19,
+        "line_total": 10362.39
+      }
+    ],
+    "total_amount": 58320.0,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10353",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_9ca8d1ba-0188-4c3e-8789-c4efca5f389c",
+    "event_ts": "2025-04-18T19:46:17.000Z",
+    "store_id": "STR-015",
+    "terminal_id": "TERM-STR-015-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50104",
+        "quantity": 4.12,
+        "unit_price": 1354.23,
+        "line_total": 5579.43
+      }
+    ],
+    "total_amount": 5579.43,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10242",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10067"
+  },
+  {
+    "event_id": "evt_3b196988-49f7-421d-93da-d2f768391214",
+    "event_ts": "2025-04-18T20:07:23.000Z",
+    "store_id": "STR-006",
+    "terminal_id": "TERM-STR-006-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50013",
+        "quantity": 1.25,
+        "unit_price": 3517.98,
+        "line_total": 4397.48
+      },
+      {
+        "product_id": "PROD-50096",
+        "quantity": 3.81,
+        "unit_price": 3991.1,
+        "line_total": 15206.09
+      },
+      {
+        "product_id": "PROD-50197",
+        "quantity": 4.54,
+        "unit_price": 405.78,
+        "line_total": 1842.24
+      }
+    ],
+    "total_amount": 21445.81,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10459",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10386"
+  },
+  {
+    "event_id": "evt_26a159d9-0c47-410d-a4e2-fabf00365da7",
+    "event_ts": "2025-04-18T16:57:41.000Z",
+    "store_id": "STR-049",
+    "terminal_id": "TERM-STR-049-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50005",
+        "quantity": 4.27,
+        "unit_price": 3294.52,
+        "line_total": 14067.6
+      },
+      {
+        "product_id": "PROD-50069",
+        "quantity": 3.91,
+        "unit_price": 3520.82,
+        "line_total": 13766.41
+      }
+    ],
+    "total_amount": 27834.01,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10165",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10413"
+  },
+  {
+    "event_id": "evt_41a48b35-1012-4889-bc51-5904d1b3f2fa",
+    "event_ts": "2025-04-18T14:41:59.000Z",
+    "store_id": "STR-011",
+    "terminal_id": "TERM-STR-011-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50196",
+        "quantity": 2.14,
+        "unit_price": 364.44,
+        "line_total": 779.9
+      },
+      {
+        "product_id": "PROD-50032",
+        "quantity": 3.96,
+        "unit_price": 188.07,
+        "line_total": 744.76
+      },
+      {
+        "product_id": "PROD-50092",
+        "quantity": 1.2,
+        "unit_price": 694.09,
+        "line_total": 832.91
+      }
+    ],
+    "total_amount": 2357.57,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10119",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_673b3a4f-5e70-43b6-8147-32210e3346f8",
+    "event_ts": "2025-04-18T11:44:05.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50042",
+        "quantity": 1.65,
+        "unit_price": 3115.09,
+        "line_total": 5139.9
+      }
+    ],
+    "total_amount": 5139.9,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10272",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_4e26299a-a778-4ccd-8499-8a58610f15c5",
+    "event_ts": "2025-04-18T17:38:09.000Z",
+    "store_id": "STR-041",
+    "terminal_id": "TERM-STR-041-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50059",
+        "quantity": 1.47,
+        "unit_price": 1619.52,
+        "line_total": 2380.69
+      },
+      {
+        "product_id": "PROD-50114",
+        "quantity": 2.84,
+        "unit_price": 2199.06,
+        "line_total": 6245.33
+      },
+      {
+        "product_id": "PROD-50042",
+        "quantity": 1.19,
+        "unit_price": 3356.51,
+        "line_total": 3994.25
+      },
+      {
+        "product_id": "PROD-50153",
+        "quantity": 3.13,
+        "unit_price": 4849.84,
+        "line_total": 15180.0
+      }
+    ],
+    "total_amount": 27800.27,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10107",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10065"
+  },
+  {
+    "event_id": "evt_3a2f1775-8c44-417d-a074-5ca965e03f48",
+    "event_ts": "2025-04-18T11:07:47.000Z",
+    "store_id": "STR-003",
+    "terminal_id": "TERM-STR-003-04",
+    "event_type": "VOID",
+    "items": [
+      {
+        "product_id": "PROD-50052",
+        "quantity": 2.86,
+        "unit_price": 1046.57,
+        "line_total": 2993.19
+      },
+      {
+        "product_id": "PROD-50196",
+        "quantity": 2.21,
+        "unit_price": 2603.33,
+        "line_total": 5753.36
+      },
+      {
+        "product_id": "PROD-50091",
+        "quantity": 4.0,
+        "unit_price": 1245.71,
+        "line_total": 4982.84
+      },
+      {
+        "product_id": "PROD-50170",
+        "quantity": 4.24,
+        "unit_price": 4080.45,
+        "line_total": 17301.11
+      }
+    ],
+    "total_amount": 31030.5,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10206",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_73095106-c642-4667-99f8-21da401fbe67",
+    "event_ts": "2025-04-18T13:37:42.000Z",
+    "store_id": "STR-010",
+    "terminal_id": "TERM-STR-010-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50184",
+        "quantity": 1.68,
+        "unit_price": 538.66,
+        "line_total": 904.95
+      }
+    ],
+    "total_amount": 904.95,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10245",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10472"
+  },
+  {
+    "event_id": "evt_088d7210-b03e-4629-8b26-3e2175127b9d",
+    "event_ts": "2025-04-18T10:24:16.000Z",
+    "store_id": "STR-035",
+    "terminal_id": "TERM-STR-035-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50159",
+        "quantity": 1.41,
+        "unit_price": 3046.39,
+        "line_total": 4295.41
+      }
+    ],
+    "total_amount": 4295.41,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10348",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10200"
+  },
+  {
+    "event_id": "evt_20a2a40a-d129-402a-bd08-6d2b59026f59",
+    "event_ts": "2025-04-18T17:31:13.000Z",
+    "store_id": "STR-020",
+    "terminal_id": "TERM-STR-020-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50149",
+        "quantity": 3.76,
+        "unit_price": 2276.26,
+        "line_total": 8558.74
+      },
+      {
+        "product_id": "PROD-50172",
+        "quantity": 4.7,
+        "unit_price": 3479.39,
+        "line_total": 16353.13
+      },
+      {
+        "product_id": "PROD-50107",
+        "quantity": 1.24,
+        "unit_price": 775.8,
+        "line_total": 961.99
+      },
+      {
+        "product_id": "PROD-50174",
+        "quantity": 2.45,
+        "unit_price": 2988.1,
+        "line_total": 7320.85
+      },
+      {
+        "product_id": "PROD-50074",
+        "quantity": 4.08,
+        "unit_price": 1073.6,
+        "line_total": 4380.29
+      },
+      {
+        "product_id": "PROD-50092",
+        "quantity": 1.31,
+        "unit_price": 481.98,
+        "line_total": 631.39
+      }
+    ],
+    "total_amount": 38206.39,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10496",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_20e19984-dc4b-41e2-bf4e-f1777ac295a5",
+    "event_ts": "2025-04-18T21:01:37.000Z",
+    "store_id": "STR-018",
+    "terminal_id": "TERM-STR-018-04",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50090",
+        "quantity": -3.68,
+        "unit_price": 4786.71,
+        "line_total": -17615.09
+      }
+    ],
+    "total_amount": -17615.09,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10248",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_3c2b4c05-c5fc-4b24-8756-085fe73c35c3",
+    "event_ts": "2025-04-18T16:48:31.000Z",
+    "store_id": "STR-008",
+    "terminal_id": "TERM-STR-008-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50097",
+        "quantity": 4.88,
+        "unit_price": 3372.22,
+        "line_total": 16456.43
+      },
+      {
+        "product_id": "PROD-50054",
+        "quantity": 1.71,
+        "unit_price": 3282.81,
+        "line_total": 5613.61
+      },
+      {
+        "product_id": "PROD-50099",
+        "quantity": 4.64,
+        "unit_price": 3086.97,
+        "line_total": 14323.54
+      },
+      {
+        "product_id": "PROD-50142",
+        "quantity": 2.3,
+        "unit_price": 4223.44,
+        "line_total": 9713.91
+      }
+    ],
+    "total_amount": 46107.49,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10455",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_c0ec33f1-3bed-45f9-a557-1736ad6f8a0d",
+    "event_ts": "2025-04-18T21:38:58.000Z",
+    "store_id": "STR-019",
+    "terminal_id": "TERM-STR-019-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50048",
+        "quantity": 1.31,
+        "unit_price": 2094.53,
+        "line_total": 2743.83
+      },
+      {
+        "product_id": "PROD-50145",
+        "quantity": 1.9,
+        "unit_price": 360.31,
+        "line_total": 684.59
+      }
+    ],
+    "total_amount": 3428.42,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10214",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_c86df613-e5dc-4ffd-994c-b8722007856b",
+    "event_ts": "2025-04-18T12:42:56.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50048",
+        "quantity": 3.42,
+        "unit_price": 4834.5,
+        "line_total": 16533.99
+      }
+    ],
+    "total_amount": 16533.99,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10152",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_f5e61af2-bf06-4c3d-abe7-ba43a2b44098",
+    "event_ts": "2025-04-18T18:40:41.000Z",
+    "store_id": "STR-039",
+    "terminal_id": "TERM-STR-039-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50085",
+        "quantity": 1.41,
+        "unit_price": 3944.42,
+        "line_total": 5561.63
+      },
+      {
+        "product_id": "PROD-50125",
+        "quantity": 3.92,
+        "unit_price": 353.89,
+        "line_total": 1387.25
+      },
+      {
+        "product_id": "PROD-50019",
+        "quantity": 1.55,
+        "unit_price": 2620.7,
+        "line_total": 4062.09
+      },
+      {
+        "product_id": "PROD-50166",
+        "quantity": 2.27,
+        "unit_price": 4259.17,
+        "line_total": 9668.32
+      },
+      {
+        "product_id": "PROD-50179",
+        "quantity": 2.54,
+        "unit_price": 4514.4,
+        "line_total": 11466.58
+      }
+    ],
+    "total_amount": 32145.87,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10001",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_5fd1987c-bbed-431d-a6f1-29769b94d377",
+    "event_ts": "2025-04-18T21:22:46.000Z",
+    "store_id": "STR-011",
+    "terminal_id": "TERM-STR-011-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50195",
+        "quantity": 3.46,
+        "unit_price": 569.26,
+        "line_total": 1969.64
+      },
+      {
+        "product_id": "PROD-50198",
+        "quantity": 2.76,
+        "unit_price": 1647.65,
+        "line_total": 4547.51
+      },
+      {
+        "product_id": "PROD-50141",
+        "quantity": 4.21,
+        "unit_price": 3579.84,
+        "line_total": 15071.13
+      }
+    ],
+    "total_amount": 21588.28,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10188",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_799b1557-dad8-401d-ac9f-37361970bbe0",
+    "event_ts": "2025-04-18T10:06:08.000Z",
+    "store_id": "STR-005",
+    "terminal_id": "TERM-STR-005-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50191",
+        "quantity": 2.83,
+        "unit_price": 3418.48,
+        "line_total": 9674.3
+      },
+      {
+        "product_id": "PROD-50140",
+        "quantity": 4.06,
+        "unit_price": 1266.98,
+        "line_total": 5143.94
+      }
+    ],
+    "total_amount": 14818.24,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10306",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_5f90805e-b73c-435e-b64e-69b45aae4c3c",
+    "event_ts": "2025-04-18T11:09:04.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-01",
+    "event_type": "VOID",
+    "items": [
+      {
+        "product_id": "PROD-50185",
+        "quantity": 1.29,
+        "unit_price": 3810.97,
+        "line_total": 4916.15
+      },
+      {
+        "product_id": "PROD-50123",
+        "quantity": 3.85,
+        "unit_price": 128.37,
+        "line_total": 494.22
+      },
+      {
+        "product_id": "PROD-50051",
+        "quantity": 5.0,
+        "unit_price": 3767.13,
+        "line_total": 18835.65
+      },
+      {
+        "product_id": "PROD-50075",
+        "quantity": 4.67,
+        "unit_price": 1941.36,
+        "line_total": 9066.15
+      },
+      {
+        "product_id": "PROD-50197",
+        "quantity": 4.62,
+        "unit_price": 3230.3,
+        "line_total": 14923.99
+      },
+      {
+        "product_id": "PROD-50076",
+        "quantity": 4.16,
+        "unit_price": 2899.62,
+        "line_total": 12062.42
+      }
+    ],
+    "total_amount": 60298.58,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10026",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_01d5ff4b-6764-4434-8924-2c916fe36f63",
+    "event_ts": "2025-04-18T14:27:38.000Z",
+    "store_id": "STR-016",
+    "terminal_id": "TERM-STR-016-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50123",
+        "quantity": 2.08,
+        "unit_price": 525.3,
+        "line_total": 1092.62
+      },
+      {
+        "product_id": "PROD-50099",
+        "quantity": 2.73,
+        "unit_price": 940.56,
+        "line_total": 2567.73
+      }
+    ],
+    "total_amount": 3660.35,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10232",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_e28b2f53-107e-4b2d-b9b0-ce7c6b9725ff",
+    "event_ts": "2025-04-18T11:25:38.000Z",
+    "store_id": "STR-006",
+    "terminal_id": "TERM-STR-006-01",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50099",
+        "quantity": 1.09,
+        "unit_price": 2833.53,
+        "line_total": 3088.55
+      }
+    ],
+    "total_amount": 3088.55,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10498",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_57b66723-4596-437f-ac66-20900f5759ca",
+    "event_ts": "2025-04-18T21:44:39.000Z",
+    "store_id": "STR-029",
+    "terminal_id": "TERM-STR-029-01",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50121",
+        "quantity": 3.39,
+        "unit_price": 4203.94,
+        "line_total": 14251.36
+      },
+      {
+        "product_id": "PROD-50101",
+        "quantity": 3.03,
+        "unit_price": 312.33,
+        "line_total": 946.36
+      },
+      {
+        "product_id": "PROD-50152",
+        "quantity": 4.08,
+        "unit_price": 2525.84,
+        "line_total": 10305.43
+      }
+    ],
+    "total_amount": 25503.15,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10111",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_53061b05-ce10-4011-9480-9d7a88bcf280",
+    "event_ts": "2025-04-18T13:01:56.000Z",
+    "store_id": "STR-050",
+    "terminal_id": "TERM-STR-050-07",
+    "event_type": "SALE",
+    "items": [],
+    "total_amount": 0,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10076",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_04a3e19b-e079-44c6-bd9f-658eb4a355bc",
+    "event_ts": "2025-04-18T12:43:22.000Z",
+    "store_id": "STR-013",
+    "terminal_id": "TERM-STR-013-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50121",
+        "quantity": 2.69,
+        "unit_price": 1390.98,
+        "line_total": 3741.74
+      },
+      {
+        "product_id": "PROD-50163",
+        "quantity": 2.45,
+        "unit_price": 61.82,
+        "line_total": 151.46
+      },
+      {
+        "product_id": "PROD-50118",
+        "quantity": 1.49,
+        "unit_price": 887.66,
+        "line_total": 1322.61
+      },
+      {
+        "product_id": "PROD-50010",
+        "quantity": 1.31,
+        "unit_price": 3452.79,
+        "line_total": 4523.15
+      }
+    ],
+    "total_amount": 9738.96,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10332",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_90fc5e61-fc50-4262-8d85-05900ab544e0",
+    "event_ts": "2025-04-18T20:09:01.000Z",
+    "store_id": "STR-032",
+    "terminal_id": "TERM-STR-032-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50159",
+        "quantity": 1.95,
+        "unit_price": 4604.89,
+        "line_total": 8979.54
+      },
+      {
+        "product_id": "PROD-50110",
+        "quantity": 1.12,
+        "unit_price": 964.77,
+        "line_total": 1080.54
+      },
+      {
+        "product_id": "PROD-50168",
+        "quantity": 1.34,
+        "unit_price": 700.2,
+        "line_total": 938.27
+      },
+      {
+        "product_id": "PROD-50039",
+        "quantity": 2.49,
+        "unit_price": 3887.17,
+        "line_total": 9679.05
+      }
+    ],
+    "total_amount": 20677.4,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10146",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10459"
+  },
+  {
+    "event_id": "evt_9550ad45-7774-448b-96d8-f28f5777dbba",
+    "event_ts": "2025-04-18T21:06:50.000Z",
+    "store_id": "STR-042",
+    "terminal_id": "TERM-STR-042-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50062",
+        "quantity": 3.33,
+        "unit_price": 4830.98,
+        "line_total": 16087.16
+      },
+      {
+        "product_id": "PROD-50005",
+        "quantity": 4.86,
+        "unit_price": 745.31,
+        "line_total": 3622.21
+      },
+      {
+        "product_id": "PROD-50035",
+        "quantity": 3.18,
+        "unit_price": 3670.67,
+        "line_total": 11672.73
+      },
+      {
+        "product_id": "PROD-50015",
+        "quantity": 1.95,
+        "unit_price": 3341.89,
+        "line_total": 6516.69
+      },
+      {
+        "product_id": "PROD-50108",
+        "quantity": 1.03,
+        "unit_price": 3867.1,
+        "line_total": 3983.11
+      }
+    ],
+    "total_amount": 41881.9,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10406",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10367"
+  },
+  {
+    "event_id": "evt_653d624c-f684-4926-945d-e64d8d08cd6c",
+    "event_ts": "2025-04-18T17:06:33.000Z",
+    "store_id": "STR-033",
+    "terminal_id": "TERM-STR-033-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50113",
+        "quantity": 4.11,
+        "unit_price": 2810.91,
+        "line_total": 11552.84
+      },
+      {
+        "product_id": "PROD-50095",
+        "quantity": 2.8,
+        "unit_price": 3291.64,
+        "line_total": 9216.59
+      },
+      {
+        "product_id": "PROD-50150",
+        "quantity": 3.27,
+        "unit_price": 1414.5,
+        "line_total": 4625.41
+      }
+    ],
+    "total_amount": 25394.84,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10155",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_89c95d2c-fb49-47b1-bda0-d56a8f25ee02",
+    "event_ts": "2025-04-18T16:48:41.000Z",
+    "store_id": "STR-038",
+    "terminal_id": "TERM-STR-038-02",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50026",
+        "quantity": -1.85,
+        "unit_price": 3115.37,
+        "line_total": -5763.43
+      },
+      {
+        "product_id": "PROD-50142",
+        "quantity": -4.7,
+        "unit_price": 1531.09,
+        "line_total": -7196.12
+      },
+      {
+        "product_id": "PROD-50117",
+        "quantity": -2.49,
+        "unit_price": 2073.12,
+        "line_total": -5162.07
+      },
+      {
+        "product_id": "PROD-50145",
+        "quantity": -2.4,
+        "unit_price": 2496.71,
+        "line_total": -5992.1
+      },
+      {
+        "product_id": "PROD-50011",
+        "quantity": -3.26,
+        "unit_price": 2855.8,
+        "line_total": -9309.91
+      },
+      {
+        "product_id": "PROD-50088",
+        "quantity": -1.24,
+        "unit_price": 485.23,
+        "line_total": -601.69
+      }
+    ],
+    "total_amount": -34025.32,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10135",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_d77df149-498f-432d-974c-8b3e15893013",
+    "event_ts": "2025-04-18T13:13:15.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-03",
+    "event_type": "RETURN",
+    "items": [],
+    "total_amount": -29161.29,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10290",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_3d287240-8602-4d66-9d83-7c298aa1d917",
+    "event_ts": "2025-04-18T12:01:16.000Z",
+    "store_id": "STR-048",
+    "terminal_id": "TERM-STR-048-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50127",
+        "quantity": 1.17,
+        "unit_price": 4129.05,
+        "line_total": 4830.99
+      },
+      {
+        "product_id": "PROD-50007",
+        "quantity": 3.7,
+        "unit_price": 3265.48,
+        "line_total": 12082.28
+      },
+      {
+        "product_id": "PROD-50185",
+        "quantity": 3.36,
+        "unit_price": 631.4,
+        "line_total": 2121.5
+      },
+      {
+        "product_id": "PROD-50148",
+        "quantity": 3.12,
+        "unit_price": 2241.42,
+        "line_total": 6993.23
+      }
+    ],
+    "total_amount": 26028.0,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10369",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10486"
+  },
+  {
+    "event_id": "evt_73c5cf4e-c9dc-48d7-88dd-cd7c25c884aa",
+    "event_ts": "2025-04-18T15:26:11.000Z",
+    "store_id": "STR-006",
+    "terminal_id": "TERM-STR-006-01",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50185",
+        "quantity": 3.6,
+        "unit_price": 4465.74,
+        "line_total": 16076.66
+      },
+      {
+        "product_id": "PROD-50175",
+        "quantity": 4.36,
+        "unit_price": 4784.33,
+        "line_total": 20859.68
+      },
+      {
+        "product_id": "PROD-50194",
+        "quantity": 4.37,
+        "unit_price": 646.59,
+        "line_total": 2825.6
+      }
+    ],
+    "total_amount": 39761.94,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10001",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10233"
+  },
+  {
+    "event_id": "evt_6d62ccb1-61c8-4360-87b7-d57128396627",
+    "event_ts": "2025-04-18T12:38:26.000Z",
+    "store_id": "STR-021",
+    "terminal_id": "TERM-STR-021-08",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50157",
+        "quantity": -1.87,
+        "unit_price": 1353.63,
+        "line_total": -2531.29
+      },
+      {
+        "product_id": "PROD-50091",
+        "quantity": -1.82,
+        "unit_price": 486.61,
+        "line_total": -885.63
+      },
+      {
+        "product_id": "PROD-50113",
+        "quantity": -4.98,
+        "unit_price": 3217.5,
+        "line_total": -16023.15
+      },
+      {
+        "product_id": "PROD-50045",
+        "quantity": -3.49,
+        "unit_price": 3270.59,
+        "line_total": -11414.36
+      },
+      {
+        "product_id": "PROD-50044",
+        "quantity": -1.79,
+        "unit_price": 4579.79,
+        "line_total": -8197.82
+      },
+      {
+        "product_id": "PROD-50147",
+        "quantity": -3.75,
+        "unit_price": 2263.4,
+        "line_total": -8487.75
+      }
+    ],
+    "total_amount": -47540.0,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10138",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10009"
+  },
+  {
+    "event_id": "evt_aaa0147c-f39b-4b43-84a0-59ebffbecc5e",
+    "event_ts": "2025-04-18T19:23:53.000Z",
+    "store_id": "STR-033",
+    "terminal_id": "TERM-STR-033-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50081",
+        "quantity": 2.68,
+        "unit_price": 3932.18,
+        "line_total": 10538.24
+      },
+      {
+        "product_id": "PROD-50067",
+        "quantity": 2.17,
+        "unit_price": 583.73,
+        "line_total": 1266.69
+      }
+    ],
+    "total_amount": 11804.93,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10250",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_eeac9b4f-0703-4d9e-a14a-fc469465f26b",
+    "event_ts": "2025-04-18T20:36:13.000Z",
+    "store_id": "STR-042",
+    "terminal_id": "TERM-STR-042-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50162",
+        "quantity": 2.35,
+        "unit_price": 559.62,
+        "line_total": 1315.11
+      }
+    ],
+    "total_amount": 1315.11,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10026",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10387"
+  },
+  {
+    "event_id": "evt_74f49896-ee37-42e4-bf77-2f417867c841",
+    "event_ts": "2025-04-18T11:18:19.000Z",
+    "store_id": "STR-035",
+    "terminal_id": "TERM-STR-035-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50085",
+        "quantity": 4.06,
+        "unit_price": 544.25,
+        "line_total": 2209.65
+      },
+      {
+        "product_id": "PROD-50075",
+        "quantity": 4.53,
+        "unit_price": 1594.05,
+        "line_total": 7221.05
+      },
+      {
+        "product_id": "PROD-50105",
+        "quantity": 3.87,
+        "unit_price": 2082.14,
+        "line_total": 8057.88
+      },
+      {
+        "product_id": "PROD-50047",
+        "quantity": 1.25,
+        "unit_price": 1542.07,
+        "line_total": 1927.59
+      },
+      {
+        "product_id": "PROD-50189",
+        "quantity": 1.16,
+        "unit_price": 517.83,
+        "line_total": 600.68
+      },
+      {
+        "product_id": "PROD-50027",
+        "quantity": 4.59,
+        "unit_price": 2556.56,
+        "line_total": 11734.61
+      }
+    ],
+    "total_amount": 31751.46,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10216",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_dc0b3bf1-91bc-42c9-8c4f-438313e110ea",
+    "event_ts": "2025-04-18T17:47:21.000Z",
+    "store_id": "STR-037",
+    "terminal_id": "TERM-STR-037-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50020",
+        "quantity": 2.29,
+        "unit_price": 1842.76,
+        "line_total": 4219.92
+      },
+      {
+        "product_id": "PROD-50197",
+        "quantity": 2.86,
+        "unit_price": 558.62,
+        "line_total": 1597.65
+      },
+      {
+        "product_id": "PROD-50025",
+        "quantity": 1.98,
+        "unit_price": 3094.49,
+        "line_total": 6127.09
+      },
+      {
+        "product_id": "PROD-50139",
+        "quantity": 1.33,
+        "unit_price": 4936.76,
+        "line_total": 6565.89
+      },
+      {
+        "product_id": "PROD-50079",
+        "quantity": 2.52,
+        "unit_price": 618.63,
+        "line_total": 1558.95
+      }
+    ],
+    "total_amount": 20069.5,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10108",
+    "loyalty_card_scanned": true,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_b0093ee8-c2ff-421f-9d35-b7f04e8dd186",
+    "event_ts": "2025-04-18T18:04:04.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-07",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50136",
+        "quantity": -2.3,
+        "unit_price": 4063.9,
+        "line_total": -9346.97
+      },
+      {
+        "product_id": "PROD-50165",
+        "quantity": -1.28,
+        "unit_price": 1565.42,
+        "line_total": -2003.74
+      }
+    ],
+    "total_amount": -11350.71,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10146",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_a73f2cc5-273c-4522-a5d1-da185cbfa3e5",
+    "event_ts": "2025-04-18T14:35:07.000Z",
+    "store_id": "STR-041",
+    "terminal_id": "TERM-STR-041-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50052",
+        "quantity": 3.42,
+        "unit_price": 714.27,
+        "line_total": 2442.8
+      },
+      {
+        "product_id": "PROD-50197",
+        "quantity": 2.83,
+        "unit_price": 4753.26,
+        "line_total": 13451.73
+      },
+      {
+        "product_id": "PROD-50035",
+        "quantity": 1.41,
+        "unit_price": 4987.69,
+        "line_total": 7032.64
+      },
+      {
+        "product_id": "PROD-50185",
+        "quantity": 2.0,
+        "unit_price": 3230.77,
+        "line_total": 6461.54
+      },
+      {
+        "product_id": "PROD-50174",
+        "quantity": 2.79,
+        "unit_price": 3117.16,
+        "line_total": 8696.88
+      },
+      {
+        "product_id": "PROD-50027",
+        "quantity": 1.65,
+        "unit_price": 3508.71,
+        "line_total": 5789.37
+      }
+    ],
+    "total_amount": 43874.96,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10358",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10454"
+  },
+  {
+    "event_id": "evt_3de05cc3-d6b1-4439-8037-d19e29790d2d",
+    "event_ts": "2025-04-18T15:21:22.000Z",
+    "store_id": "STR-047",
+    "terminal_id": "TERM-STR-047-02",
+    "event_type": "EXCHANGE",
+    "items": [
+      {
+        "product_id": "PROD-50126",
+        "quantity": 3.31,
+        "unit_price": 2432.28,
+        "line_total": 8050.85
+      },
+      {
+        "product_id": "PROD-50155",
+        "quantity": 4.5,
+        "unit_price": 2630.51,
+        "line_total": 11837.3
+      },
+      {
+        "product_id": "PROD-50074",
+        "quantity": 2.13,
+        "unit_price": 1702.28,
+        "line_total": 3625.86
+      }
+    ],
+    "total_amount": 23514.01,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10190",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10216"
+  },
+  {
+    "event_id": "evt_5fdf8993-d118-420f-a0ce-cd622f0aa34b",
+    "event_ts": "2025-04-18T21:52:07.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-05",
+    "event_type": "VOID",
+    "items": [
+      {
+        "product_id": "PROD-50041",
+        "quantity": 1.13,
+        "unit_price": 2463.05,
+        "line_total": 2783.25
+      },
+      {
+        "product_id": "PROD-50170",
+        "quantity": 2.25,
+        "unit_price": 4272.67,
+        "line_total": 9613.51
+      },
+      {
+        "product_id": "PROD-50152",
+        "quantity": 2.13,
+        "unit_price": 4117.63,
+        "line_total": 8770.55
+      },
+      {
+        "product_id": "PROD-50188",
+        "quantity": 3.7,
+        "unit_price": 1732.23,
+        "line_total": 6409.25
+      },
+      {
+        "product_id": "PROD-50177",
+        "quantity": 3.1,
+        "unit_price": 1672.84,
+        "line_total": 5185.8
+      },
+      {
+        "product_id": "PROD-50041",
+        "quantity": 3.46,
+        "unit_price": 3990.29,
+        "line_total": 13806.4
+      }
+    ],
+    "total_amount": 46568.76,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10276",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_f2cfff71-db4b-4a36-b05e-02838c009185",
+    "event_ts": "2025-04-18T20:35:03.000Z",
+    "store_id": "STR-050",
+    "terminal_id": "TERM-STR-050-08",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50189",
+        "quantity": 1.01,
+        "unit_price": 4857.82,
+        "line_total": 4906.4
+      },
+      {
+        "product_id": "PROD-50130",
+        "quantity": 1.81,
+        "unit_price": 4873.06,
+        "line_total": 8820.24
+      },
+      {
+        "product_id": "PROD-50167",
+        "quantity": 1.95,
+        "unit_price": 4154.15,
+        "line_total": 8100.59
+      },
+      {
+        "product_id": "PROD-50059",
+        "quantity": 1.41,
+        "unit_price": 2117.32,
+        "line_total": 2985.42
+      },
+      {
+        "product_id": "PROD-50053",
+        "quantity": 3.58,
+        "unit_price": 4604.46,
+        "line_total": 16483.97
+      }
+    ],
+    "total_amount": 41296.62,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10381",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_90602967-7e37-472b-b2a0-97a9723ba56c",
+    "event_ts": "2025-04-18T16:47:11.000Z",
+    "store_id": "STR-024",
+    "terminal_id": "TERM-STR-024-07",
+    "event_type": "RETURN",
+    "items": [],
+    "total_amount": 0,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10402",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_f425b23c-4dd6-479a-a5ca-5ed770fcd404",
+    "event_ts": "2025-04-18T21:21:02.000Z",
+    "store_id": "STR-004",
+    "terminal_id": "TERM-STR-004-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50197",
+        "quantity": 1.23,
+        "unit_price": 121.66,
+        "line_total": 149.64
+      },
+      {
+        "product_id": "PROD-50113",
+        "quantity": 1.76,
+        "unit_price": 902.35,
+        "line_total": 1588.14
+      },
+      {
+        "product_id": "PROD-50075",
+        "quantity": 4.6,
+        "unit_price": 2373.63,
+        "line_total": 10918.7
+      },
+      {
+        "product_id": "PROD-50179",
+        "quantity": 3.09,
+        "unit_price": 172.75,
+        "line_total": 533.8
+      }
+    ],
+    "total_amount": 13190.28,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10428",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_0c152c50-9b78-41ca-b431-cbcd9ed05153",
+    "event_ts": "2025-04-18T16:59:16.000Z",
+    "store_id": "STR-039",
+    "terminal_id": "TERM-STR-039-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50088",
+        "quantity": 1.81,
+        "unit_price": 377.05,
+        "line_total": 682.46
+      },
+      {
+        "product_id": "PROD-50023",
+        "quantity": 1.8,
+        "unit_price": 2693.74,
+        "line_total": 4848.73
+      },
+      {
+        "product_id": "PROD-50009",
+        "quantity": 1.69,
+        "unit_price": 2008.16,
+        "line_total": 3393.79
+      },
+      {
+        "product_id": "PROD-50187",
+        "quantity": 2.71,
+        "unit_price": 1535.03,
+        "line_total": 4159.93
+      },
+      {
+        "product_id": "PROD-50198",
+        "quantity": 4.49,
+        "unit_price": 1987.65,
+        "line_total": 8924.55
+      }
+    ],
+    "total_amount": 22009.46,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10112",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_b20bd8e4-4393-4e12-a6b7-10743e98a3ff",
+    "event_ts": "2025-04-18T20:12:26.000Z",
+    "store_id": "STR-029",
+    "terminal_id": "TERM-STR-029-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50177",
+        "quantity": 3.1,
+        "unit_price": 1046.6,
+        "line_total": 3244.46
+      },
+      {
+        "product_id": "PROD-50196",
+        "quantity": 4.44,
+        "unit_price": 3430.53,
+        "line_total": 15231.55
+      },
+      {
+        "product_id": "PROD-50109",
+        "quantity": 1.37,
+        "unit_price": 1201.77,
+        "line_total": 1646.42
+      },
+      {
+        "product_id": "PROD-50169",
+        "quantity": 4.17,
+        "unit_price": 2109.66,
+        "line_total": 8797.28
+      }
+    ],
+    "total_amount": 28919.71,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10376",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_e428f897-13f5-42ff-8d8d-971e592171b2",
+    "event_ts": "2025-04-18T21:01:28.000Z",
+    "store_id": "STR-021",
+    "terminal_id": "TERM-STR-021-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50042",
+        "quantity": 1.77,
+        "unit_price": 2690.69,
+        "line_total": 4762.52
+      }
+    ],
+    "total_amount": 4762.52,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10186",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10049"
+  },
+  {
+    "event_id": "evt_9498c7c6-f7a8-4875-bdcf-4df58297fa94",
+    "event_ts": "2025-04-18T11:27:11.000Z",
+    "store_id": "STR-041",
+    "terminal_id": "TERM-STR-041-05",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50191",
+        "quantity": -3.82,
+        "unit_price": 4743.3,
+        "line_total": -18119.41
+      },
+      {
+        "product_id": "PROD-50084",
+        "quantity": -1.02,
+        "unit_price": 2772.35,
+        "line_total": -2827.8
+      }
+    ],
+    "total_amount": -20947.21,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10078",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_4341d064-99c1-4234-bf36-0bb243b2ea54",
+    "event_ts": "2025-04-18T20:49:15.000Z",
+    "store_id": "STR-004",
+    "terminal_id": "TERM-STR-004-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50156",
+        "quantity": 2.81,
+        "unit_price": 4597.69,
+        "line_total": 12919.51
+      },
+      {
+        "product_id": "PROD-50101",
+        "quantity": 4.88,
+        "unit_price": 2091.55,
+        "line_total": 10206.76
+      },
+      {
+        "product_id": "PROD-50005",
+        "quantity": 2.71,
+        "unit_price": 2229.63,
+        "line_total": 6042.3
+      },
+      {
+        "product_id": "PROD-50132",
+        "quantity": 1.92,
+        "unit_price": 1508.55,
+        "line_total": 2896.42
+      },
+      {
+        "product_id": "PROD-50057",
+        "quantity": 1.28,
+        "unit_price": 2708.0,
+        "line_total": 3466.24
+      }
+    ],
+    "total_amount": 35631.23,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10049",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10336"
+  },
+  {
+    "event_id": "evt_d4d53b31-dce5-432d-a189-3a5583015e3d",
+    "event_ts": "2025-04-18T11:30:07.000Z",
+    "store_id": "STR-021",
+    "terminal_id": "TERM-STR-021-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50032",
+        "quantity": 2.24,
+        "unit_price": 3404.77,
+        "line_total": 7626.68
+      }
+    ],
+    "total_amount": 7626.68,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10021",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_35a97731-0de5-4516-a39c-0593b11274a4",
+    "event_ts": "2025-04-18T17:43:03.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50019",
+        "quantity": 2.11,
+        "unit_price": 2275.11,
+        "line_total": 4800.48
+      },
+      {
+        "product_id": "PROD-50075",
+        "quantity": 4.88,
+        "unit_price": 2607.5,
+        "line_total": 12724.6
+      },
+      {
+        "product_id": "PROD-50019",
+        "quantity": 4.33,
+        "unit_price": 2970.42,
+        "line_total": 12861.92
+      },
+      {
+        "product_id": "PROD-50025",
+        "quantity": 4.72,
+        "unit_price": 1494.53,
+        "line_total": 7054.18
+      }
+    ],
+    "total_amount": 37441.18,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10176",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10321"
+  },
+  {
+    "event_id": "evt_d9cf153b-1994-49a4-a01d-70d3dda59874",
+    "event_ts": "2025-04-18T11:42:08.000Z",
+    "store_id": "STR-023",
+    "terminal_id": "TERM-STR-023-02",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50116",
+        "quantity": -2.31,
+        "unit_price": 3446.04,
+        "line_total": -7960.35
+      },
+      {
+        "product_id": "PROD-50153",
+        "quantity": -3.8,
+        "unit_price": 4657.17,
+        "line_total": -17697.25
+      },
+      {
+        "product_id": "PROD-50068",
+        "quantity": -1.91,
+        "unit_price": 1463.84,
+        "line_total": -2795.93
+      },
+      {
+        "product_id": "PROD-50135",
+        "quantity": -2.84,
+        "unit_price": 4453.17,
+        "line_total": -12647.0
+      }
+    ],
+    "total_amount": -41100.53,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10212",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10260"
+  },
+  {
+    "event_id": "evt_cc1fde97-b2b9-4cd6-bf77-a108e4c1798e",
+    "event_ts": "2025-04-18T17:39:53.000Z",
+    "store_id": "STR-040",
+    "terminal_id": "TERM-STR-040-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50079",
+        "quantity": 2.76,
+        "unit_price": 4400.7,
+        "line_total": 12145.93
+      }
+    ],
+    "total_amount": 12145.93,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10090",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_0fedb33c-0c67-4819-862f-90d9bebe4b75",
+    "event_ts": "2025-04-18T17:11:50.000Z",
+    "store_id": "STR-010",
+    "terminal_id": "TERM-STR-010-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50018",
+        "quantity": 4.02,
+        "unit_price": 4530.92,
+        "line_total": 18214.3
+      },
+      {
+        "product_id": "PROD-50075",
+        "quantity": 4.69,
+        "unit_price": 1509.84,
+        "line_total": 7081.15
+      },
+      {
+        "product_id": "PROD-50009",
+        "quantity": 2.14,
+        "unit_price": 3299.78,
+        "line_total": 7061.53
+      },
+      {
+        "product_id": "PROD-50178",
+        "quantity": 2.73,
+        "unit_price": 1518.01,
+        "line_total": 4144.17
+      },
+      {
+        "product_id": "PROD-50131",
+        "quantity": 2.33,
+        "unit_price": 3483.02,
+        "line_total": 8115.44
+      }
+    ],
+    "total_amount": 44616.59,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10318",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_99bf5e0a-9629-4ab8-9b61-71d89548c079",
+    "event_ts": "2025-04-18T17:29:39.000Z",
+    "store_id": "STR-003",
+    "terminal_id": "TERM-STR-003-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50070",
+        "quantity": 1.35,
+        "unit_price": 2216.53,
+        "line_total": 2992.32
+      },
+      {
+        "product_id": "PROD-50161",
+        "quantity": 2.48,
+        "unit_price": 3929.59,
+        "line_total": 9745.38
+      },
+      {
+        "product_id": "PROD-50116",
+        "quantity": 4.76,
+        "unit_price": 1981.5,
+        "line_total": 9431.94
+      },
+      {
+        "product_id": "PROD-50192",
+        "quantity": 4.99,
+        "unit_price": 694.35,
+        "line_total": 3464.81
+      },
+      {
+        "product_id": "PROD-50092",
+        "quantity": 4.2,
+        "unit_price": 2734.32,
+        "line_total": 11484.14
+      }
+    ],
+    "total_amount": 37118.59,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10478",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10089"
+  },
+  {
+    "event_id": "evt_1474961b-f520-4805-97fc-2a8e09d6f498",
+    "event_ts": "2025-04-18T20:05:40.000Z",
+    "store_id": "STR-021",
+    "terminal_id": "TERM-STR-021-05",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50031",
+        "quantity": 4.64,
+        "unit_price": 2603.77,
+        "line_total": 12081.49
+      },
+      {
+        "product_id": "PROD-50050",
+        "quantity": 2.15,
+        "unit_price": 225.69,
+        "line_total": 485.23
+      },
+      {
+        "product_id": "PROD-50128",
+        "quantity": 3.64,
+        "unit_price": 1256.27,
+        "line_total": 4572.82
+      },
+      {
+        "product_id": "PROD-50007",
+        "quantity": 4.5,
+        "unit_price": 3355.76,
+        "line_total": 15100.92
+      }
+    ],
+    "total_amount": 32240.46,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10051",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_fedb80f7-4f15-4651-8529-4a4f7ddd4137",
+    "event_ts": "2025-04-18T14:01:25.000Z",
+    "store_id": "STR-040",
+    "terminal_id": "TERM-STR-040-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50135",
+        "quantity": 3.0,
+        "unit_price": 1403.1,
+        "line_total": 4209.3
+      },
+      {
+        "product_id": "PROD-50085",
+        "quantity": 1.82,
+        "unit_price": 4610.09,
+        "line_total": 8390.36
+      }
+    ],
+    "total_amount": 12599.66,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10234",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_2a32abd7-0ff6-4b26-9315-faf861237bfc",
+    "event_ts": "2025-04-18T15:32:50.000Z",
+    "store_id": "STR-045",
+    "terminal_id": "TERM-STR-045-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50017",
+        "quantity": 2.25,
+        "unit_price": 1276.15,
+        "line_total": 2871.34
+      },
+      {
+        "product_id": "PROD-50190",
+        "quantity": 3.54,
+        "unit_price": 3872.43,
+        "line_total": 13708.4
+      },
+      {
+        "product_id": "PROD-50090",
+        "quantity": 3.34,
+        "unit_price": 4612.97,
+        "line_total": 15407.32
+      },
+      {
+        "product_id": "PROD-50044",
+        "quantity": 4.13,
+        "unit_price": 1312.27,
+        "line_total": 5419.68
+      },
+      {
+        "product_id": "PROD-50101",
+        "quantity": 4.11,
+        "unit_price": 1565.97,
+        "line_total": 6436.14
+      },
+      {
+        "product_id": "PROD-50126",
+        "quantity": 1.7,
+        "unit_price": 3613.43,
+        "line_total": 6142.83
+      }
+    ],
+    "total_amount": 49985.71,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10435",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_f06e4df6-a742-4c70-a2ef-0273d85e1247",
+    "event_ts": "2025-04-18T12:11:14.000Z",
+    "store_id": "STR-004",
+    "terminal_id": "TERM-STR-004-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50067",
+        "quantity": 2.13,
+        "unit_price": 230.47,
+        "line_total": 490.9
+      }
+    ],
+    "total_amount": 490.9,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10474",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10076"
+  },
+  {
+    "event_id": "evt_f96c3bbc-e892-4152-bd5e-8ffdb336f239",
+    "event_ts": "2025-04-18T21:46:11.000Z",
+    "store_id": "STR-024",
+    "terminal_id": "TERM-STR-024-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50083",
+        "quantity": 3.98,
+        "unit_price": 2982.33,
+        "line_total": 11869.67
+      },
+      {
+        "product_id": "PROD-50069",
+        "quantity": 3.09,
+        "unit_price": 1798.69,
+        "line_total": 5557.95
+      },
+      {
+        "product_id": "PROD-50150",
+        "quantity": 3.54,
+        "unit_price": 4282.5,
+        "line_total": 15160.05
+      },
+      {
+        "product_id": "PROD-50003",
+        "quantity": 2.18,
+        "unit_price": 790.23,
+        "line_total": 1722.7
+      },
+      {
+        "product_id": "PROD-50002",
+        "quantity": 3.37,
+        "unit_price": 1033.48,
+        "line_total": 3482.83
+      },
+      {
+        "product_id": "PROD-50061",
+        "quantity": 3.26,
+        "unit_price": 491.2,
+        "line_total": 1601.31
+      }
+    ],
+    "total_amount": 39394.51,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10145",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10341"
+  },
+  {
+    "event_id": "evt_d44ce6f1-2bb7-4a57-9ee8-5cf1539c71e5",
+    "event_ts": "2025-04-18T19:30:09.000Z",
+    "store_id": "STR-009",
+    "terminal_id": "TERM-STR-009-04",
+    "event_type": "RETURN",
+    "items": [
+      {
+        "product_id": "PROD-50188",
+        "quantity": -3.37,
+        "unit_price": 3539.23,
+        "line_total": -11927.21
+      },
+      {
+        "product_id": "PROD-50113",
+        "quantity": -3.38,
+        "unit_price": 1148.19,
+        "line_total": -3880.88
+      },
+      {
+        "product_id": "PROD-50021",
+        "quantity": -3.52,
+        "unit_price": 3469.55,
+        "line_total": -12212.82
+      },
+      {
+        "product_id": "PROD-50140",
+        "quantity": -3.39,
+        "unit_price": 2969.58,
+        "line_total": -10066.88
+      },
+      {
+        "product_id": "PROD-50164",
+        "quantity": -3.6,
+        "unit_price": 3397.53,
+        "line_total": -12231.11
+      }
+    ],
+    "total_amount": -50318.9,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10155",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10244"
+  },
+  {
+    "event_id": "evt_53cbd8b7-0fc9-4475-a8c0-b05cd1bd6db5",
+    "event_ts": "2025-04-18T10:22:43.000Z",
+    "store_id": "STR-011",
+    "terminal_id": "TERM-STR-011-03",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50156",
+        "quantity": 4.35,
+        "unit_price": 4267.16,
+        "line_total": 18562.15
+      },
+      {
+        "product_id": "PROD-50115",
+        "quantity": 3.58,
+        "unit_price": 712.24,
+        "line_total": 2549.82
+      },
+      {
+        "product_id": "PROD-50190",
+        "quantity": 3.19,
+        "unit_price": 3173.29,
+        "line_total": 10122.8
+      }
+    ],
+    "total_amount": 31234.77,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10093",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10476"
+  },
+  {
+    "event_id": "evt_5a15bd9d-44bc-48e3-930c-02b4b1e79bb4",
+    "event_ts": "2025-04-18T16:53:40.000Z",
+    "store_id": "STR-002",
+    "terminal_id": "TERM-STR-002-04",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50021",
+        "quantity": 2.6,
+        "unit_price": 4553.53,
+        "line_total": 11839.18
+      },
+      {
+        "product_id": "PROD-50029",
+        "quantity": 3.56,
+        "unit_price": 1592.87,
+        "line_total": 5670.62
+      },
+      {
+        "product_id": "PROD-50059",
+        "quantity": 3.5,
+        "unit_price": 153.09,
+        "line_total": 535.82
+      }
+    ],
+    "total_amount": 18045.62,
+    "payment_method": "CREDIT",
+    "cashier_id": "EMP-10414",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_34ad3340-d2a6-47ba-afff-f17a8db17859",
+    "event_ts": "2025-04-18T14:11:51.000Z",
+    "store_id": "STR-031",
+    "terminal_id": "TERM-STR-031-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50138",
+        "quantity": 4.57,
+        "unit_price": 4932.8,
+        "line_total": 22542.9
+      },
+      {
+        "product_id": "PROD-50102",
+        "quantity": 1.25,
+        "unit_price": 4942.65,
+        "line_total": 6178.31
+      },
+      {
+        "product_id": "PROD-50130",
+        "quantity": 3.45,
+        "unit_price": 269.41,
+        "line_total": 929.46
+      },
+      {
+        "product_id": "PROD-50129",
+        "quantity": 4.09,
+        "unit_price": 1328.16,
+        "line_total": 5432.17
+      },
+      {
+        "product_id": "PROD-50158",
+        "quantity": 3.74,
+        "unit_price": 1870.63,
+        "line_total": 6996.16
+      },
+      {
+        "product_id": "PROD-50042",
+        "quantity": 4.23,
+        "unit_price": 3399.96,
+        "line_total": 14381.83
+      }
+    ],
+    "total_amount": 56460.83,
+    "payment_method": "CASH",
+    "cashier_id": "EMP-10145",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_01422db1-6016-497e-b561-1b47e005ec7f",
+    "event_ts": "2025-04-18T21:12:14.000Z",
+    "store_id": "STR-015",
+    "terminal_id": "TERM-STR-015-07",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50124",
+        "quantity": 1.7,
+        "unit_price": 4066.09,
+        "line_total": 6912.35
+      },
+      {
+        "product_id": "PROD-50146",
+        "quantity": 4.76,
+        "unit_price": 2242.86,
+        "line_total": 10676.01
+      },
+      {
+        "product_id": "PROD-50182",
+        "quantity": 1.95,
+        "unit_price": 1220.03,
+        "line_total": 2379.06
+      },
+      {
+        "product_id": "PROD-50022",
+        "quantity": 3.86,
+        "unit_price": 4783.89,
+        "line_total": 18465.82
+      },
+      {
+        "product_id": "PROD-50120",
+        "quantity": 1.49,
+        "unit_price": 2257.83,
+        "line_total": 3364.17
+      },
+      {
+        "product_id": "PROD-50173",
+        "quantity": 3.16,
+        "unit_price": 3958.37,
+        "line_total": 12508.45
+      }
+    ],
+    "total_amount": 54305.86,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10491",
+    "loyalty_card_scanned": true,
+    "customer_id": "CUST-10250"
+  },
+  {
+    "event_id": "evt_14df3e94-19c6-4af9-b13f-55590939f52c",
+    "event_ts": "2025-04-18T19:27:46.000Z",
+    "store_id": "STR-003",
+    "terminal_id": "TERM-STR-003-02",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50198",
+        "quantity": 4.02,
+        "unit_price": 1701.43,
+        "line_total": 6839.75
+      }
+    ],
+    "total_amount": 6839.75,
+    "payment_method": "UPI",
+    "cashier_id": "EMP-10366",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_f0e4e5a0-a411-4732-bd4e-cce46b395c0e",
+    "event_ts": "2025-04-18T18:40:48.000Z",
+    "store_id": "STR-011",
+    "terminal_id": "TERM-STR-011-08",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50151",
+        "quantity": 2.29,
+        "unit_price": 3860.8,
+        "line_total": 8841.23
+      },
+      {
+        "product_id": "PROD-50011",
+        "quantity": 2.27,
+        "unit_price": 2523.15,
+        "line_total": 5727.55
+      },
+      {
+        "product_id": "PROD-50065",
+        "quantity": 1.81,
+        "unit_price": 2764.68,
+        "line_total": 5004.07
+      },
+      {
+        "product_id": "PROD-50172",
+        "quantity": 2.11,
+        "unit_price": 1528.12,
+        "line_total": 3224.33
+      },
+      {
+        "product_id": "PROD-50146",
+        "quantity": 1.97,
+        "unit_price": 3354.03,
+        "line_total": 6607.44
+      }
+    ],
+    "total_amount": 29404.62,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10169",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  },
+  {
+    "event_id": "evt_1c3bcdce-9f5a-4f2f-9c69-36cd0ad57def",
+    "event_ts": "2025-04-18T16:26:57.000Z",
+    "store_id": "STR-014",
+    "terminal_id": "TERM-STR-014-06",
+    "event_type": "SALE",
+    "items": [
+      {
+        "product_id": "PROD-50074",
+        "quantity": 4.17,
+        "unit_price": 1224.91,
+        "line_total": 5107.87
+      }
+    ],
+    "total_amount": 5107.87,
+    "payment_method": "CARD",
+    "cashier_id": "EMP-10151",
+    "loyalty_card_scanned": false,
+    "customer_id": null
+  }
+]

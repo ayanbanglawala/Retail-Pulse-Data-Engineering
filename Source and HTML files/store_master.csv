@@ -1,0 +1,51 @@
+store_id,store_name,store_type,city,state,country,region,open_date,is_active,area_sqft
+STR-001,RetailPulse - Hyderabad,FLAGSHIP,Hyderabad,Telangana,IND,SOUTH,2016-10-20,True,18380
+STR-002,RetailPulse - Ahmedabad,FLAGSHIP,Ahmedabad,Gujarat,IND,WEST,2020-09-27,True,20078
+STR-003,RetailPulse - Delhi,FLAGSHIP,Delhi,Delhi,IND,NORTH,2011-06-29,True,15649
+STR-004,RetailPulse - Ahmedabad,FLAGSHIP,Ahmedabad,Gujarat,IND,WEST,2022-04-28,False,24482
+STR-005,RetailPulse - Mumbai,FLAGSHIP,Mumbai,Maharashtra,IND,WEST,2014-12-24,True,32050
+STR-006,RetailPulse - Jaipur,STANDARD,Jaipur,Rajasthan,IND,NORTH,2018-01-30,True,7266
+STR-007,RetailPulse - Bangalore,STANDARD,Bangalore,Karnataka,IND,SOUTH,2012-05-19,True,7144
+STR-008,RetailPulse - Hyderabad,STANDARD,Hyderabad,Telangana,IND,SOUTH,2010-07-30,True,11790
+STR-009,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2016-02-05,True,6584
+STR-010,RetailPulse - Bangalore,STANDARD,Bangalore,Karnataka,IND,SOUTH,2016-12-13,True,7372
+STR-011,RetailPulse - Pune,STANDARD,Pune,Maharashtra,IND,NORTH,2011-12-12,False,11920
+STR-012,RetailPulse - Surat,STANDARD,Surat,Gujarat,IND,WEST,2017-07-27,True,10502
+STR-013,RetailPulse - Ahmedabad,STANDARD,Ahmedabad,Gujarat,IND,WEST,2021-05-07,True,7038
+STR-014,RetailPulse - Bangalore,STANDARD,Bangalore,Karnataka,IND,SOUTH,2015-07-20,True,8879
+STR-015,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2012-01-02,True,11700
+STR-016,RetailPulse - Jaipur,STANDARD,Jaipur,Rajasthan,IND,NORTH,2016-09-25,True,5059
+STR-017,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2022-11-02,True,10774
+STR-018,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2021-05-27,True,6598
+STR-019,RetailPulse - Ahmedabad,STANDARD,Ahmedabad,Gujarat,IND,WEST,2019-07-04,True,9906
+STR-020,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2019-09-02,True,8697
+STR-021,RetailPulse - Bangalore,STANDARD,Bangalore,Karnataka,IND,SOUTH,2015-03-26,True,7499
+STR-022,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2010-12-21,True,5664
+STR-023,RetailPulse - Mumbai,STANDARD,Mumbai,Maharashtra,IND,WEST,2020-05-18,True,10131
+STR-024,RetailPulse - Chennai,STANDARD,Chennai,Tamil Nadu,IND,SOUTH,2021-08-21,True,9379
+STR-025,RetailPulse - Kolkata,STANDARD,Kolkata,West Bengal,IND,EAST,2017-09-09,True,6188
+STR-026,RetailPulse - Hyderabad,STANDARD,Hyderabad,Telangana,IND,SOUTH,2011-06-29,True,8381
+STR-027,RetailPulse - Hyderabad,STANDARD,Hyderabad,Telangana,IND,SOUTH,2024-03-30,True,10182
+STR-028,RetailPulse - Kolkata,STANDARD,Kolkata,West Bengal,IND,EAST,2016-03-13,True,6504
+STR-029,RetailPulse - Pune,STANDARD,Pune,Maharashtra,IND,NORTH,2019-10-12,True,11118
+STR-030,RetailPulse - Surat,STANDARD,Surat,Gujarat,IND,WEST,2017-03-11,True,10197
+STR-031,RetailPulse - Jaipur,EXPRESS,Jaipur,Rajasthan,IND,NORTH,2014-06-16,True,2325
+STR-032,RetailPulse - Delhi,EXPRESS,Delhi,Delhi,IND,NORTH,2011-05-20,True,3900
+STR-033,RetailPulse - Hyderabad,EXPRESS,Hyderabad,Telangana,IND,SOUTH,2016-03-23,True,3384
+STR-034,RetailPulse - Surat,EXPRESS,Surat,Gujarat,IND,WEST,2015-04-29,True,1500
+STR-035,RetailPulse - Pune,EXPRESS,Pune,Maharashtra,IND,NORTH,2013-12-25,True,2191
+STR-036,RetailPulse - Abu Dhabi,EXPRESS,Abu Dhabi,Abu Dhabi,UAE,UAE,2010-07-30,True,1175
+STR-037,RetailPulse - Abu Dhabi,EXPRESS,Abu Dhabi,Abu Dhabi,UAE,UAE,2011-11-08,True,2170
+STR-038,RetailPulse - Sharjah,EXPRESS,Sharjah,Sharjah,UAE,UAE,2017-05-03,True,1074
+STR-039,RetailPulse - Abu Dhabi,EXPRESS,Abu Dhabi,Abu Dhabi,UAE,UAE,2016-06-25,True,2317
+STR-040,RetailPulse - Dubai,EXPRESS,Dubai,Dubai,UAE,UAE,2019-03-17,True,3541
+STR-041,RetailPulse - Sharjah,EXPRESS,Sharjah,Sharjah,UAE,UAE,2011-09-29,True,2201
+STR-042,RetailPulse - Sharjah,EXPRESS,Sharjah,Sharjah,UAE,UAE,2014-04-18,True,2819
+STR-043,RetailPulse - Abu Dhabi,EXPRESS,Abu Dhabi,Abu Dhabi,UAE,UAE,2013-01-22,True,2024
+STR-044,RetailPulse - Abu Dhabi,EXPRESS,Abu Dhabi,Abu Dhabi,UAE,UAE,2023-06-07,True,1650
+STR-045,RetailPulse - Abu Dhabi,EXPRESS,Abu Dhabi,Abu Dhabi,UAE,UAE,2022-11-08,True,1038
+STR-046,RetailPulse - Jurong,OUTLET,Jurong,Singapore,SGP,SG,2011-01-02,True,15451
+STR-047,RetailPulse - Marina Bay,OUTLET,Marina Bay,Singapore,SGP,SG,2018-03-11,True,13942
+STR-048,RetailPulse - Jurong,OUTLET,Jurong,Singapore,SGP,SG,2022-10-26,False,9590
+STR-049,RetailPulse - Tampines,OUTLET,Tampines,Singapore,SGP,SG,2014-08-25,True,14946
+STR-050,RetailPulse - Marina Bay,OUTLET,Marina Bay,Singapore,SGP,SG,2012-07-19,True,8972

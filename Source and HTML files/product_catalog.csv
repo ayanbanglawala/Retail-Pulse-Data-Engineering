@@ -1,0 +1,151 @@
+product_id,product_name,category_l1,category_l2,brand,unit_of_measure,cost_price,mrp,is_active,launch_date
+PROD-50061,Sony Appliances Item 50061,Electronics,Appliances,Sony,EA,68444.32,97514,True,2021-02-16
+PROD-50152,Nestle Grains & Pulses Item 50152,Grocery,Grains & Pulses,Nestle,KG,1534.0,1434,True,2023-02-13
+PROD-50140,Zara Footwear Item 50140,Fashion,Footwear,Zara,EA,7800.25,12425,True,2024-09-05
+PROD-50034,Levis Accessories Item 50034,Fashion,Accessories,Levis,EA,1029.82,1381,True,2019-06-23
+PROD-50095,Nike Women's Clothing Item 50095,Fashion,Women's Clothing,Nike,EA,5401.08,8320,True,2019-02-02
+PROD-50155,LG Appliances Item 50155,Electronics,Appliances,LG,EA,42502.41,63840,True,2019-11-25
+PROD-50122,Sony Laptops Item 50122,Electronics,Laptops,Sony,EA,48124.76,75936,True,2023-12-10
+PROD-50161,Dove Haircare Item 50161,Personal Care,Haircare,Dove,EA,1242.44,1703,True,2025-03-14
+PROD-50149,Apple Appliances Item 50149,Electronics,Appliances,Apple,EA,74315.42,115434,True,2021-01-15
+PROD-50017,Home Centre Lighting Item 50017,Home Decor,Lighting,Home Centre,EA,19193.85,28010,True,2022-08-20
+PROD-50156,Sony Smartphones Item 50156,Electronics,Smartphones,Sony,EA,92276.65,138730,False,2020-06-28
+PROD-50004,LG Accessories Item 50004,Electronics,Accessories,LG,EA,96091.08,147569,True,2018-10-06
+PROD-50121,Nestle Snacks Item 50121,Grocery,Snacks,Nestle,KG,1036.96,1709,False,2023-09-30
+PROD-50067,Dove Haircare Item 50067,Personal Care,Haircare,Dove,EA,363.59,604,True,2019-12-05
+PROD-50142,Nilkamal Kitchenware Item 50142,Home Decor,Kitchenware,Nilkamal,EA,1221.74,1800,True,2024-11-12
+PROD-50060,LG Laptops Item 50060,Electronics,Laptops,LG,EA,98597.29,146814,True,2021-12-12
+PROD-50050,Levis Men's Clothing Item 50050,Fashion,Men's Clothing,Levis,EA,3886.73,6112,True,2019-06-11
+PROD-50188,Aashirvaad Grains & Pulses Item 50188,Grocery,Grains & Pulses,Aashirvaad,PKT,975.19,1337,True,2021-01-16
+PROD-50139,Levis Accessories Item 50139,Fashion,Accessories,Levis,EA,10371.59,15994,True,2018-08-13
+PROD-50141,Nestle Grains & Pulses Item 50141,Grocery,Grains & Pulses,Nestle,KG,102.21,152,True,2018-12-19
+PROD-50194,Home Centre Lighting Item 50194,Home Decor,Lighting,Home Centre,EA,6983.79,10791,True,2022-05-15
+PROD-50102,Home Centre Bedding Item 50102,Home Decor,Bedding,Home Centre,EA,9743.1,13022,True,2019-06-07
+PROD-50164,Ikea Lighting Item 50164,Home Decor,Lighting,Ikea,EA,23592.75,37641,True,2024-10-11
+PROD-50039,Nestle Dairy Item 50039,Grocery,Dairy,Nestle,LTR,805.55,1325,True,2021-07-14
+PROD-50185,Adidas Accessories Item 50185,Fashion,Accessories,Adidas,EA,691.52,1086,True,2024-08-13
+PROD-50163,Apple Accessories Item 50163,Electronics,Accessories,Apple,EA,72261.78,116635,True,2021-08-26
+PROD-50177,Levis Footwear Item 50177,Fashion,Footwear,Levis,EA,11051.89,15708,False,2023-12-12
+PROD-50134,Tata Grains & Pulses Item 50134,Grocery,Grains & Pulses,Tata,PKT,741.03,1204,True,2018-01-21
+PROD-50100,Home Centre Kitchenware Item 50100,Home Decor,Kitchenware,Home Centre,EA,2311.59,3404,True,2022-03-20
+PROD-50189,LG Smartphones Item 50189,Electronics,Smartphones,LG,EA,22216.35,36793,True,2023-05-28
+PROD-50191,Tata Snacks Item 50191,Grocery,Snacks,Tata,KG,1020.17,1685,True,2023-09-26
+PROD-50041,Ikea Kitchenware Item 50041,Home Decor,Kitchenware,Ikea,EA,26240.64,36837,False,2018-09-08
+PROD-50199,Ikea Kitchenware Item 50199,Home Decor,Kitchenware,Ikea,EA,12271.2,16367,True,2023-02-04
+PROD-50011,Home Centre Lighting Item 50011,Home Decor,Lighting,Home Centre,EA,16959.57,24582,False,2024-03-29
+PROD-50078,Adidas Men's Clothing Item 50078,Fashion,Men's Clothing,Adidas,EA,10731.95,16893,False,2019-10-20
+PROD-50008,Zara Accessories Item 50008,Fashion,Accessories,Zara,EA,14237.62,21567,Yes,2019-10-28
+PROD-50069,Sony Accessories Item 50069,Electronics,Accessories,Sony,EA,33371.75,53787,True,2019-08-24
+PROD-50180,Ikea Bedding Item 50180,Home Decor,Bedding,Ikea,EA,31172.21,45794,True,2022-08-20
+PROD-50153,Ikea Bedding Item 50153,Home Decor,Bedding,Ikea,EA,12451.97,20634,True,2022-04-17
+PROD-50172,Zara Footwear Item 50172,Fashion,Footwear,Zara,EA,7430.57,11051,True,2022-09-10
+PROD-50110,Dove Haircare Item 50110,Personal Care,Haircare,Dove,EA,1263.34,1885,True,2024-03-31
+PROD-50179,Sony Smartphones Item 50179,Electronics,Smartphones,Sony,EA,11403.92,17018,True,2020-08-19
+PROD-50148,Ikea Furniture Item 50148,Home Decor,Furniture,Ikea,EA,10917.24,17157,True,2020-11-25
+PROD-50114,LG Smartphones Item 50114,Electronics,Smartphones,LG,EA,36114.6,49488,True,2022-09-30
+PROD-50035,Samsung Smartphones Item 50035,Electronics,Smartphones,Samsung,EA,18731.46,29285,False,2018-05-28
+PROD-50094,Levis Footwear Item 50094,Fashion,Footwear,Levis,EA,949.97,1461,True,2023-06-14
+PROD-50025,Sony Accessories Item 50025,Electronics,Accessories,Sony,EA,25820.35,37879,True,2021-01-30
+PROD-50010,Samsung Accessories Item 50010,Electronics,Accessories,,EA,87916.62,119928,False,2019-02-01
+PROD-50190,Nilkamal Bedding Item 50190,Home Decor,Bedding,Nilkamal,EA,17586.64,24645,True,2020-12-23
+PROD-50127,Samsung Appliances Item 50127,Electronics,Appliances,Samsung,EA,90940.36,134467,True,2021-04-20
+PROD-50056,Amul Beverages Item 50056,Grocery,Beverages,Amul,LTR,305.13,416,True,2019-05-20
+PROD-50187,LG Laptops Item 50187,Electronics,Laptops,LG,EA,78665.36,115136,True,2023-02-18
+PROD-50112,Nilkamal Kitchenware Item 50112,Home Decor,Kitchenware,Nilkamal,EA,3077.49,4995,Yes,2024-03-18
+PROD-50166,Home Centre Lighting Item 50166,Home Decor,Lighting,Home Centre,EA,4507.29,7044,True,2019-07-14
+PROD-50108,Apple Appliances Item 50108,Electronics,Appliances,Apple,EA,91391.23,139931,True,2022-07-11
+PROD-50130,Nike Men's Clothing Item 50130,Fashion,Men's Clothing,Nike,EA,12226.51,16817,True,2021-01-12
+PROD-50099,Nilkamal Furniture Item 50099,Home Decor,Furniture,Nilkamal,EA,29707.61,48163,True,2024-05-11
+PROD-50090,Zara Accessories Item 50090,Fashion,Accessories,Zara,EA,13750.42,19894,True,2020-03-04
+PROD-50137,Nilkamal Kitchenware Item 50137,Home Decor,Kitchenware,Nilkamal,EA,7704.3,12223,True,2021-04-15
+PROD-50105,Sony Accessories Item 50105,Electronics,Accessories,Sony,EA,68260.38,105439,False,2021-06-22
+PROD-50176,Nilkamal Bedding Item 50176,Home Decor,Bedding,Nilkamal,EA,19480.25,32224,True,2025-02-10
+PROD-50087,Sony Laptops Item 50087,Electronics,Laptops,Sony,EA,34184.47,50379,True,2020-03-03
+PROD-50165,Nestle Beverages Item 50165,Grocery,Beverages,Nestle,PKT,1266.49,1714,False,2019-04-03
+PROD-50072,Ikea Kitchenware Item 50072,Home Decor,Kitchenware,Ikea,EA,22371.53,31121,True,2018-07-27
+PROD-50042,Samsung Laptops Item 50042,Electronics,Laptops,Samsung,EA,92391.63,135704,False,2021-08-16
+PROD-50084,Zara Footwear Item 50084,Fashion,Footwear,Zara,EA,2286.07,3137,True,2018-05-20
+PROD-50027,Amul Snacks Item 50027,Grocery,Snacks,Amul,KG,1427.81,1958,True,2020-06-23
+PROD-50055,Ikea Furniture Item 50055,Home Decor,Furniture,Ikea,EA,16680.21,27269,True,2019-10-21
+PROD-50178,Levis Accessories Item 50178,Fashion,Accessories,Levis,EA,13179.15,18109,True,2023-06-27
+PROD-50073,Adidas Accessories Item 50073,Fashion,Accessories,Adidas,EA,15284.72,23151,True,2018-06-02
+PROD-50032,Tata Snacks Item 50032,Sports,Snacks,Tata,PKT,631.99,966,True,2018-01-12
+PROD-50170,Tata Snacks Item 50170,Grocery,Snacks,Tata,LTR,233.27,343,True,2018-04-02
+PROD-50124,Apple Accessories Item 50124,Electronics,Accessories,Apple,EA,7577.33,12204,True,2022-12-19
+PROD-50160,Ikea Furniture Item 50160,Home Decor,Furniture,Ikea,EA,17959.78,26918,True,2018-07-29
+PROD-50082,Adidas Men's Clothing Item 50082,Fashion,Men's Clothing,Adidas,EA,10063.24,16661,False,2020-06-15
+PROD-50062,Adidas Accessories Item 50062,Fashion,Accessories,Adidas,EA,4214.32,6746,True,2021-11-19
+PROD-50012,L'Oreal Fragrances Item 50012,Personal Care,Fragrances,L'Oreal,EA,1655.74,2582,True,2023-03-22
+PROD-50045,Aashirvaad Snacks Item 50045,Grocery,Snacks,Aashirvaad,PKT,358.97,561,True,2025-01-20
+PROD-50103,L'Oreal Haircare Item 50103,Personal Care,Haircare,L'Oreal,EA,466.37,664,False,2024-08-22
+PROD-50009,Ikea Furniture Item 50009,Home Decor,Furniture,Ikea,EA,27684.12,45119,True,2018-05-30
+PROD-50053,Nilkamal Kitchenware Item 50053,Home Decor,Kitchenware,Nilkamal,EA,24921.71,33905,True,2023-05-08
+PROD-50115,Nike Accessories Item 50115,Fashion,Accessories,Nike,EA,13361.31,22080,True,2024-10-21
+PROD-50020,Ikea Lighting Item 50020,Home Decor,Lighting,Ikea,EA,12382.88,19730,True,2023-09-10
+PROD-50003,Adidas Footwear Item 50003,Fashion,Footwear,Adidas,EA,4514.08,6221,True,2022-04-30
+PROD-50038,Amul Snacks Item 50038,Grocery,Snacks,Amul,LTR,527.95,793,True,2023-05-23
+PROD-50133,Adidas Women's Clothing Item 50133,Fashion,Women's Clothing,Adidas,EA,9981.51,16460,True,2018-04-05
+PROD-50144,Nestle Grains & Pulses Item 50144,Grocery,Grains & Pulses,Nestle,KG,486.52,705,True,2018-08-20
+PROD-50054,Aashirvaad Grains & Pulses Item 50054,Grocery,Grains & Pulses,Aashirvaad,PKT,700.47,1005,False,2018-01-07
+PROD-50158,Samsung Accessories Item 50158,Electronics,Accessories,Samsung,EA,64234.32,93727,True,2018-11-28
+PROD-50016,Amul Beverages Item 50016,Grocery,Beverages,Amul,KG,1089.36,1459,False,2019-08-10
+PROD-50006,Ikea Furniture Item 50006,Home Decor,Furniture,Ikea,EA,10012.17,15568,True,2024-04-22
+PROD-50147,Nilkamal Bedding Item 50147,Home Decor,Bedding,Nilkamal,EA,8598.34,12831,True,2018-06-19
+PROD-50079,Nestle Grains & Pulses Item 50079,Grocery,Grains & Pulses,Nestle,KG,1138.84,1808,True,2018-12-18
+PROD-50098,Apple Accessories Item 50098,Electronics,Accessories,Apple,EA,23347.35,33532,True,2021-11-18
+PROD-50151,Levis Accessories Item 50151,Fashion,Accessories,Levis,EA,7298.04,10062,True,2022-04-04
+PROD-50049,Adidas Men's Clothing Item 50049,Fashion,Men's Clothing,Adidas,EA,7308.32,10305,True,2021-11-18
+PROD-50092,LG Smartphones Item 50092,Electronics,Smartphones,LG,EA,83134.41,115848,True,2023-10-26
+PROD-50076,Levis Footwear Item 50076,Fashion,Footwear,Levis,EA,11582.0,11482,True,2020-10-24
+PROD-50043,Zara Women's Clothing Item 50043,Fashion,Women's Clothing,Zara,EA,15377.29,24300,True,2024-11-12
+PROD-50071,Home Centre Lighting Item 50071,Home Decor,Lighting,Home Centre,EA,9580.15,13026,Yes,2023-06-07
+PROD-50036,Aashirvaad Dairy Item 50036,Grocery,Dairy,Aashirvaad,KG,806.69,1253,False,2020-01-27
+PROD-50065,Amul Grains & Pulses Item 50065,Grocery,Grains & Pulses,Amul,PKT,442.0,652,True,2018-06-16
+PROD-50031,LG Laptops Item 50031,Electronics,Laptops,LG,EA,89031.29,133910,True,2020-03-16
+PROD-50005,Amul Snacks Item 50005,Grocery,Snacks,Amul,LTR,168.32,261,True,2018-11-14
+PROD-50040,Nike Accessories Item 50040,Fashion,Accessories,Nike,EA,9551.22,12787,True,2022-03-07
+PROD-50001,Nivea Haircare Item 50001,Personal Care,Haircare,Nivea,EA,2680.43,3994,False,2020-06-30
+PROD-50162,Nike Footwear Item 50162,Fashion,Footwear,Nike,EA,978.77,1462,True,2021-05-03
+PROD-50014,Nestle Grains & Pulses Item 50014,Grocery,Grains & Pulses,Nestle,PKT,216.8,319,True,2019-11-10
+PROD-50077,L'Oreal Skincare Item 50077,Personal Care,Skincare,L'Oreal,EA,2622.74,4015,False,2022-01-26
+PROD-50132,Nivea Skincare Item 50132,Personal Care,Skincare,Nivea,EA,1090.42,1715,True,2021-10-17
+PROD-50097,Aashirvaad Grains & Pulses Item 50097,Grocery,Grains & Pulses,Aashirvaad,LTR,438.31,688,True,2022-09-10
+PROD-50026,Nestle Snacks Item 50026,Grocery,Snacks,Nestle,LTR,66.62,110,False,2019-11-10
+PROD-50120,L'Oreal Fragrances Item 50120,Personal Care,Fragrances,L'Oreal,EA,932.84,1311,True,2022-08-17
+PROD-50116,Nilkamal Bedding Item 50116,Home Decor,Bedding,Nilkamal,EA,5946.28,9263,True,2018-03-11
+PROD-50146,Home Centre Furniture Item 50146,Home Decor,Furniture,Home Centre,EA,21116.19,31137,True,2024-10-04
+PROD-50197,Nilkamal Bedding Item 50197,Home Decor,Bedding,Nilkamal,EA,26230.94,41928,True,2019-07-26
+PROD-50118,L'Oreal Fragrances Item 50118,Personal Care,Fragrances,L'Oreal,EA,2537.23,3543,True,2021-02-14
+PROD-50106,Tata Dairy Item 50106,Grocery,Dairy,Tata,KG,779.27,1135,True,2018-06-04
+PROD-50044,Adidas Women's Clothing Item 50044,Fashion,Women's Clothing,Adidas,EA,13618.76,19684,True,2024-06-11
+PROD-50169,Home Centre Furniture Item 50169,Home Decor,Furniture,Home Centre,EA,5589.06,8706,True,2021-01-01
+PROD-50047,LG Smartphones Item 50047,Electronics,Smartphones,LG,EA,9359.84,13821,True,2025-03-20
+PROD-50018,Nike Footwear Item 50018,Fashion,Footwear,,EA,4491.45,6434,False,2022-06-13
+PROD-50181,Zara Footwear Item 50181,Fashion,Footwear,Zara,EA,1290.33,1740,True,2022-05-27
+PROD-50109,Ikea Furniture Item 50109,Home Decor,Furniture,Ikea,EA,17756.59,27852,False,2018-11-21
+PROD-50059,Nilkamal Kitchenware Item 50059,Home Decor,Kitchenware,Nilkamal,EA,4025.41,5712,True,2025-02-02
+PROD-50192,Tata Grains & Pulses Item 50192,Grocery,Grains & Pulses,Tata,KG,1567.0,1467,False,2023-03-07
+PROD-50184,Zara Men's Clothing Item 50184,Fashion,Men's Clothing,Zara,EA,5538.69,8230,True,2019-09-06
+PROD-50186,Dove Skincare Item 50186,Personal Care,Skincare,Dove,EA,2824.39,4028,True,2019-08-06
+PROD-50093,Zara Women's Clothing Item 50093,Fashion,Women's Clothing,Zara,EA,6717.39,10689,True,2019-08-25
+PROD-50157,Apple Laptops Item 50157,Electronics,Laptops,Apple,EA,75437.84,105240,True,2020-01-15
+PROD-50168,L'Oreal Haircare Item 50168,Personal Care,Haircare,L'Oreal,EA,787.01,1275,Yes,2022-04-21
+PROD-50150,Zara Men's Clothing Item 50150,Fashion,Men's Clothing,Zara,EA,549.75,742,False,2023-05-14
+PROD-50107,Adidas Footwear Item 50107,Fashion,Footwear,Adidas,EA,2751.5,3900,True,2018-03-29
+PROD-50174,Aashirvaad Dairy Item 50174,Grocery,Dairy,Aashirvaad,PKT,680.72,1000,True,2023-12-30
+PROD-50091,Ikea Lighting Item 50091,Home Decor,Lighting,Ikea,EA,25417.8,39448,True,2020-01-06
+PROD-50085,Nike Women's Clothing Item 50085,Fashion,Women's Clothing,Nike,EA,6687.11,9211,True,2024-10-08
+PROD-50075,Dove Haircare Item 50075,Personal Care,Haircare,Dove,EA,1022.68,1657,True,2019-05-17
+PROD-50193,Tata Snacks Item 50193,Grocery,Snacks,Tata,LTR,162.77,239,True,2019-08-23
+PROD-50022,Home Centre Kitchenware Item 50022,Home Decor,Kitchenware,Home Centre,EA,20548.45,30399,True,2021-07-27
+PROD-50196,Nilkamal Bedding Item 50196,Home Decor,Bedding,Nilkamal,EA,14705.85,22870,False,2021-01-09
+PROD-50051,LG Laptops Item 50051,Electronics,Laptops,LG,EA,45076.89,70174,False,2023-01-30
+PROD-50173,Apple Appliances Item 50173,Electronics,Appliances,Apple,EA,97342.58,143537,False,2018-07-31
+PROD-50182,LG Accessories Item 50182,Electronics,Accessories,LG,EA,13063.71,20558,True,2020-05-15
+PROD-50021,Dove Haircare Item 50021,Personal Care,Haircare,Dove,EA,1191.06,1958,True,2019-04-27
+PROD-50002,Nike Accessories Item 50002,Fashion,Accessories,Nike,EA,572.84,888,True,2022-06-23
+PROD-50154,Adidas Men's Clothing Item 50154,Fashion,Men's Clothing,Adidas,EA,3429.94,5289,True,2018-09-21
+PROD-50096,Ikea Kitchenware Item 50096,Home Decor,Kitchenware,Ikea,EA,9206.21,14205,True,2018-05-01
+PROD-50058,Sony Appliances Item 50058,Electronics,Appliances,Sony,EA,72727.47,100416,True,2020-05-22
+PROD-50081,Adidas Men's Clothing Item 50081,Fashion,Men's Clothing,Adidas,EA,5281.14,7867,True,2021-03-20
+PROD-50183,Ikea Furniture Item 50183,Home Decor,Furniture,Ikea,EA,29109.25,39746,True,2021-12-09
